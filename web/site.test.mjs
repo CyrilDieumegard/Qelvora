@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { articles, linkFor, searchTopics } from './articles.mjs';
 import { guides } from './guides.mjs';
+import { pageRedirect } from './page-redirect.mjs';
 import { release, dmg, origin } from './shell.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -120,6 +121,20 @@ function tracker(hostname = 'qelvora.app', referrer = '', webdriver = false, pat
   };
   return { listeners, scripts, goals, click };
 }
+
+test('The www alias passes the original path and campaign to the canonical host', () => {
+  for (const method of ['GET', 'HEAD']) {
+    for (const path of ['/', '/blog/', '/blog/local-grammar-checker-macos/?utm_source=qa%20test&x=1&x=2', '//path/']) {
+      const response = pageRedirect(new URL('https://www.qelvora.app'+path),method);
+      assert.equal(response.status,301);
+      assert.equal(response.headers.get('Location'),origin+path);
+    }
+  }
+  for (const host of ['qelvora.app', 'quality.qelvora.pages.dev', 'www.qelvora.app.example.org', 'localhost']) {
+    assert.equal(pageRedirect(new URL(`https://${host}/`), 'GET'),null);
+  }
+  assert.equal(pageRedirect(new URL('https://www.qelvora.app/'), 'POST'),null);
+});
 
 test('Previews and automation never load DataFast', () => {
   for (const host of ['127.0.0.1','localhost','qelvora.pages.dev','qelvora.app.example.org']) {
