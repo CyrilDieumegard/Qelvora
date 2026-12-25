@@ -93,6 +93,7 @@ final class HotkeyManager: ObservableObject {
     }
 
     private func register() {
+        guard eventHandlerRef != nil else { return }
         unregisterHotkeyOnly()
 
         let hotKeyID = EventHotKeyID(signature: 0x5156484B, id: 1)

@@ -1,12 +1,71 @@
 import Foundation
 import NaturalLanguage
 
+/// A prompt alone cannot guarantee that a model keeps literal details intact.
+/// Compare the written forms locally. A flag requests review, not a verdict.
+enum WritingChecks {
+    private static let addresses = try! NSRegularExpression(
+        pattern: #"(?i)\b(?:https?://|www\.)[^\s<>"'“”]+|[\p{L}\p{N}._%+-]{0,64}@[\p{L}\p{N}_.-]{1,255}"#
+    )
+    private static let numbers = try! NSRegularExpression(pattern: #"\p{Nd}+(?:[.,:]\p{Nd}+)*"#)
+
+    private static let clockTime = try! NSRegularExpression(
+        pattern: #"(?i)(?<![\p{Nd}:.,])([01]?\d|2[0-3])(?::([0-5]\d))?\h*(?:([ap])\.?\h*m\.?(?![\p{L}\p{Nd}])|h(?:eures?)?(?!\p{L})(?:\h*([0-5]\d))?(?!\p{Nd}))"#
+    )
+
+    /// Compare common French and English clock times by value. Keep all other
+    /// numeric tokens literal, so changing an amount or a reference still shows up.
+    private static func numericDetails(in text: String) -> [String] {
+        let source = text as NSString
+        let clocks = clockTime.matches(in: text, range: NSRange(location: 0, length: source.length))
+        guard !clocks.isEmpty else { return matches(numbers, in: text) }
+        let normalized = NSMutableString(string: text)
+        for match in clocks.reversed() {
+            func group(_ index: Int) -> String? {
+                let range = match.range(at: index)
+                return range.location == NSNotFound ? nil : source.substring(with: range)
+            }
+            guard let hour = group(1).flatMap(Int.init) else { continue }
+            var value = hour
+            if let period = group(3)?.lowercased() {
+                guard (1...12).contains(hour) else { continue }
+                value = hour % 12 + (period == "p" ? 12 : 0)
+            }
+            let minute = group(2) ?? group(4) ?? "00"
+            normalized.replaceCharacters(in: match.range, with: " \(value):\(minute) ")
+        }
+        return matches(numbers, in: normalized as String)
+    }
+
+    static func warning(original: String, output: String) -> String? {
+        guard original != output else { return nil }
+        var changes: [String] = []
+        if numericDetails(in: original) != numericDetails(in: output) {
+            changes.append("numbers")
+        }
+        if matches(addresses, in: original) != matches(addresses, in: output) {
+            changes.append("links or addresses")
+        }
+        guard !changes.isEmpty else { return nil }
+        return "Check the \(changes.joined(separator: " and ")). They differ from the original."
+    }
+
+    private static func matches(_ regex: NSRegularExpression, in text: String) -> [String] {
+        let source = text as NSString
+        let punctuation = CharacterSet(charactersIn: ".,!?;:)]}。！？")
+        return regex.matches(in: text, range: NSRange(location: 0, length: source.length)).map {
+            source.substring(with: $0.range).trimmingCharacters(in: punctuation)
+        }
+    }
+}
+
 struct CorrectionAnalysis: Equatable {
     let wordCount: Int
     let detectedLanguage: DetectedLanguage?
     let correctnessPercentage: Int?
     let correctionCount: Int
     let highlightedSourceRuns: [CorrectionHighlightRun]
+    private(set) var highlightedResultRuns: [CorrectionHighlightRun] = []
     let replacements: [CorrectionReplacement]
 
     var hasHighlightedErrors: Bool {
@@ -37,6 +96,15 @@ struct CorrectionAnalysis: Equatable {
 
         let sourceTokens = Self.wordTokens(in: sourceText)
         let correctedTokens = Self.wordTokens(in: correctedText)
+        // Bound quadratic comparison work for pasted documents. The full
+        // original and output remain available even without word highlights.
+        if !correctedTokens.isEmpty, sourceTokens.count > 1_000_000 / correctedTokens.count {
+            self.correctnessPercentage = nil
+            self.correctionCount = 0
+            self.highlightedSourceRuns = []
+            self.replacements = []
+            return
+        }
         let matches = Self.longestCommonSubsequence(
             sourceTokens: sourceTokens,
             correctedTokens: correctedTokens
@@ -59,6 +127,12 @@ struct CorrectionAnalysis: Equatable {
             sourceTokens: sourceTokens,
             changedSourceIndexes: changedSourceIndexes
         )
+        let matchedResultIndexes = Set(matches.map { $0.correctedIndex })
+        self.highlightedResultRuns = Self.highlightRuns(
+            sourceText: correctedText,
+            sourceTokens: correctedTokens,
+            changedSourceIndexes: Set(correctedTokens.indices).subtracting(matchedResultIndexes)
+        )
         self.replacements = Self.replacements(
             sourceTokens: sourceTokens,
             correctedTokens: correctedTokens,
@@ -67,7 +141,7 @@ struct CorrectionAnalysis: Equatable {
     }
 
     static func wordCount(in text: String) -> Int {
-        wordTokens(in: text).count
+        wordPattern?.numberOfMatches(in: text, range: NSRange(text.startIndex..., in: text)) ?? 0
     }
 
     private static func longestCommonSubsequence(
@@ -232,11 +306,12 @@ struct CorrectionAnalysis: Equatable {
         return runs.mergingAdjacentRuns()
     }
 
+    private static let wordPattern = try? NSRegularExpression(
+        pattern: #"[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[’'\-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*"#
+    )
+
     private static func wordTokens(in text: String) -> [WordToken] {
-        let pattern = #"[\p{L}\p{N}]+(?:[’'\-][\p{L}\p{N}]+)*"#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else {
-            return []
-        }
+        guard let regex = wordPattern else { return [] }
 
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         return regex.matches(in: text, range: range).compactMap { match in

@@ -2,274 +2,178 @@ import AppKit
 import SwiftUI
 
 struct MenuBarView: View {
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var state: AppState
+    private var models: ModelManager { state.modelManager }
+    private var busy: Bool { state.coordinator.isProcessing }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            header
-            actions
-            if !appState.modelManager.isOllamaAvailable {
-                ollamaSetupPanel
-            }
-            statusPanel
-            modelPanel
-            footer
-        }
-        .padding(16)
-        .frame(width: 340)
-        .background(Color(nsColor: .windowBackgroundColor))
-    }
-
-    private var header: some View {
-        HStack(spacing: 12) {
-            QelvoraLogoMark(size: 42)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Qelvora")
-                    .font(.system(size: 20, weight: .semibold))
-
-                Text("\(appState.hotkeyManager.hotkey.displayString) · Select area")
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer()
-
-            QelvoraStatusDot(tint: statusTint)
-        }
-    }
-
-    private var actions: some View {
-        VStack(spacing: 8) {
-            Button {
-                Task {
-                    await appState.coordinator.correctScreenRegion()
-                }
-            } label: {
-                Label("Select screen area", systemImage: "viewfinder")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(appState.coordinator.isProcessing)
-
-            HStack(spacing: 8) {
-                Button {
-                    Task {
-                        await appState.coordinator.correctSelection()
-                    }
-                } label: {
-                    Label("Correct selection", systemImage: "text.cursor")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .disabled(appState.coordinator.isProcessing)
-
-                Button {
-                    appState.coordinator.showComposer()
-                } label: {
-                    Label("Write", systemImage: "square.and.pencil")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-            }
-        }
-    }
-
-    private var statusPanel: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            QelvoraStatusBadge(
-                title: appState.coordinator.status.menuTitle,
-                systemImage: appState.coordinator.status.systemImageName,
-                tint: statusTint
-            )
-
-            permissionRow(
-                title: "Accessibility",
-                isGranted: appState.canControlComputer,
-                action: appState.requestAccessibilityPermission
-            )
-
-            permissionRow(
-                title: "Screen",
-                isGranted: appState.canCaptureScreen,
-                action: appState.requestScreenCapturePermission
-            )
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-    }
-
-    private var modelPanel: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Picker("Model", selection: modelSelection) {
-                ForEach(appState.modelManager.availableModels) { model in
-                    Text(model.displayName)
-                        .tag(model.name)
-                }
-            }
-
-            HStack(spacing: 8) {
-                if !appState.modelManager.missingModels.isEmpty {
-                    Menu {
-                        ForEach(appState.modelManager.missingModels) { model in
-                            Button(model.displayName) {
-                                Task {
-                                    await appState.modelManager.download(model: model)
-                                }
-                            }
-                            .disabled(appState.modelManager.downloadingModelName != nil)
-                        }
-                    } label: {
-                        Label("Download", systemImage: "arrow.down.circle")
-                    }
-                }
-
-                Button {
-                    Task {
-                        await appState.modelManager.refreshInstalledModels()
-                    }
-                } label: {
-                    Label("Refresh", systemImage: "arrow.clockwise")
-                }
-                .disabled(appState.modelManager.isRefreshing)
-
+        VStack(alignment: .leading, spacing: 13) {
+            HStack(spacing: 10) {
+                QelvoraLogoMark(size: 36)
+                Text(QelvoraRuntime.name).font(.system(size: 18, weight: .semibold))
                 Spacer()
+                switch state.coordinator.action {
+                case .translate, .translateOriginal:
+                    QelvoraStatusBadge(title: "Translating…", systemImage: "translate", tint: .accentColor)
+                default:
+                    ReadinessBadge(models: models, coordinator: state.coordinator)
+                }
             }
-            .font(.caption)
 
-            if let statusMessage = appState.modelManager.statusMessage {
-                Text(statusMessage)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+            if !models.isReady && models.downloadingModelName == nil {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text(models.statusMessage ?? "Checking your local writing model…")
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Button("Set up Qelvora") { state.showSettingsWindow(tab: .setup) }
+                            .buttonStyle(.borderedProminent)
+                        RefreshModelsButton(models: models)
+                    }
+                }
+                .padding(12)
+                .background(Color.orange.opacity(0.09), in: RoundedRectangle(cornerRadius: 11))
             }
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-    }
 
-    private var ollamaSetupPanel: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Ollama required", systemImage: "exclamationmark.triangle.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.orange)
-
-            Text("Install and launch Ollama before downloading models or correcting text.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            HStack(spacing: 8) {
-                Button {
-                    appState.openOllamaDownloadPage()
-                } label: {
-                    Label("Download Ollama", systemImage: "arrow.down.circle")
+            VStack(spacing: 6) {
+                Button { state.coordinator.showComposer() } label: {
+                    row("Write or translate", symbol: "square.and.pencil", tip: "Type or paste", prominent: true)
                 }
                 .buttonStyle(.borderedProminent)
-
-                Button {
-                    Task {
-                        await appState.modelManager.refreshInstalledModels()
+                action("Correct selection", symbol: "text.cursor",
+                       tip: state.canControlComputer ? "Review first" : "Set up") {
+                    guard state.canControlComputer else { state.showSettingsWindow(tab: .capture); return }
+                    Task { await state.coordinator.correctSelection() }
+                }
+                action("Select screen area", symbol: "viewfinder",
+                       tip: state.canCaptureScreen ? (QelvoraRuntime.isPreview || state.hotkeyManager.registrationError != nil ? "Capture" : state.hotkeyManager.hotkey.displayString) : "Set up") {
+                    guard state.canCaptureScreen else { state.showSettingsWindow(tab: .capture); return }
+                    Task { await state.coordinator.correctScreenRegion() }
+                }
+                Menu {
+                    translationSource("Selected text", allowed: state.canControlComputer) { language in
+                        await state.coordinator.translateSelection(to: language)
+                    }
+                    translationSource("Screen area", allowed: state.canCaptureScreen) { language in
+                        await state.coordinator.translateScreenRegion(to: language)
                     }
                 } label: {
-                    Label("Refresh", systemImage: "arrow.clockwise")
+                    row("Translate original", symbol: "character.bubble", tip: "Choose source")
+                        .padding(.horizontal, 6)
                 }
-                .disabled(appState.modelManager.isRefreshing)
+                .menuStyle(.borderlessButton)
+                .frame(maxWidth: .infinity, minHeight: 34)
+                .padding(.trailing, 8)
+                .background(.quaternary.opacity(0.65), in: RoundedRectangle(cornerRadius: 7))
+                .help("Translate a selection or screen area without correcting it first.")
             }
-            .controlSize(.small)
+            .disabled(busy)
+            if busy {
+                Button("Stop") { state.coordinator.cancel() }
+                    .keyboardShortcut(.cancelAction)
+            }
+
+            Divider()
+            if let name = models.downloadingModelName {
+                ModelProgressView(models: models, name: name)
+            } else if !models.installedModels.isEmpty {
+                HStack {
+                    Text("Model").foregroundStyle(.secondary)
+                    Spacer()
+                    Picker("Active model", selection: Binding(
+                        get: { models.selectedModelName },
+                        set: { models.selectModel(named: $0) }
+                    )) {
+                        if !models.selectedModelIsInstalled {
+                            Text("Select a model").tag(models.selectedModelName).disabled(true)
+                        }
+                        ForEach(models.installedModels) { model in
+                            Text(model.displayName).tag(model.name)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: 205)
+                    .disabled(busy || models.isRefreshing)
+                    Button { state.showSettingsWindow(tab: .model) } label: {
+                        Label("Manage models", systemImage: "slider.horizontal.3").labelStyle(.iconOnly)
+                    }
+                    .help("Manage local models")
+                }
+            }
+
+            HStack {
+                Button { state.showSettingsWindow(tab: .history) } label: {
+                    Label(state.coordinator.keepsHistory ? "History on" : "History off",
+                          systemImage: state.coordinator.keepsHistory ? "clock.arrow.circlepath" : "lock")
+                }
+                Spacer()
+                Button("Start here") { state.showSettingsWindow(tab: .setup) }
+            }
+            .buttonStyle(.borderless)
+            .font(.callout)
+            .foregroundStyle(.secondary)
+
+            Divider()
+            HStack(spacing: 15) {
+                Button { state.showSettingsWindow(tab: .general) } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+                .keyboardShortcut(",", modifiers: .command)
+                if QelvoraRuntime.isPreview {
+                    Text("Preview").foregroundStyle(.secondary)
+                } else {
+                    Button("Updates") { state.checkForUpdates() }
+                }
+                Spacer()
+                Button("Quit") { NSApp.terminate(nil) }
+                    .keyboardShortcut("q", modifiers: .command)
+            }
+            .buttonStyle(.borderless)
         }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+        .frame(width: 326)
+        .padding(16)
+        .task {
+            state.refreshAccessibilityPermission()
+            if !models.isRefreshing && models.downloadingModelName == nil {
+                await models.refreshInstalledModels()
+            }
+        }
     }
 
-    private var footer: some View {
-        HStack(spacing: 8) {
-            Button {
-                appState.checkForUpdates()
-            } label: {
-                Label("Updates", systemImage: "arrow.triangle.2.circlepath")
-            }
-
-            Button {
-                appState.showSettingsWindow()
-            } label: {
-                Label("Settings", systemImage: "gearshape")
-            }
-
-            Spacer()
-
-            Button {
-                NSApp.terminate(nil)
-            } label: {
-                Label("Quit", systemImage: "power")
-            }
-        }
-        .buttonStyle(.borderless)
-        .foregroundStyle(.secondary)
-    }
-
-    private func permissionRow(
-        title: String,
-        isGranted: Bool,
-        action: @escaping () -> Void
+    @ViewBuilder
+    private func translationSource(
+        _ title: String, allowed: Bool, translate: @escaping @MainActor (TranslationLanguage) async -> Void
     ) -> some View {
-        HStack(spacing: 8) {
-            Label(title, systemImage: isGranted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(isGranted ? Color.green : Color.orange)
-
-            Spacer()
-
-            if isGranted {
-                Text("OK")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            } else {
-                Button("Allow", action: action)
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+        if allowed {
+            Menu(title) {
+                ForEach(TranslationLanguage.allCases) { language in
+                    Button(language.promptName) { Task { await translate(language) } }
+                }
             }
-        }
-        .font(.system(size: 13, weight: .medium))
-    }
-
-    private var statusTint: Color {
-        switch appState.coordinator.status {
-        case .idle, .completed:
-            return .green
-        case .capturing, .correcting, .pasting:
-            return .accentColor
-        case .noSelection:
-            return .orange
-        case .missingAccessibility, .failed:
-            return .red
+        } else {
+            Button("\(title) · Set up…") { state.showSettingsWindow(tab: .capture) }
         }
     }
 
-    private var modelSelection: Binding<String> {
-        Binding(
-            get: { appState.modelManager.selectedModelName },
-            set: { appState.modelManager.selectModel(named: $0) }
-        )
+    private func action(_ title: String, symbol: String, tip: String, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) { row(title, symbol: symbol, tip: tip) }
+            .buttonStyle(.bordered)
     }
-}
 
-private struct QelvoraStatusDot: View {
-    let tint: Color
-
-    var body: some View {
-        Circle()
-            .fill(tint)
-            .frame(width: 10, height: 10)
-            .overlay {
-                Circle().stroke(.white.opacity(0.5), lineWidth: 1)
-            }
-            .shadow(color: tint.opacity(0.35), radius: 6)
-            .accessibilityHidden(true)
+    private func row(_ title: String, symbol: String, tip: String, prominent: Bool = false) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .foregroundStyle(prominent ? Color.white : Color.accentColor)
+                .frame(width: 20)
+            Text(title).fontWeight(.medium)
+            Spacer(minLength: 4)
+            Text(tip)
+                .foregroundStyle(prominent ? Color.white : Color.secondary)
+                .font(.caption)
+                .lineLimit(1)
+                .truncationMode(.middle)
+        }
+        .frame(maxWidth: .infinity, minHeight: 30)
+        .contentShape(Rectangle())
     }
 }

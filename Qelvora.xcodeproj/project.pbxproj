@@ -14,6 +14,9 @@
 		A00000000000000000000422 /* UserServicesInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000321 /* UserServicesInstaller.swift */; };
 		A00000000000000000000404 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000304 /* MenuBarView.swift */; };
 		A00000000000000000000405 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000305 /* SettingsView.swift */; };
+		A00000000000000000000427 /* CorrectionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000326 /* CorrectionHistoryView.swift */; };
+		A0000000000000000000042A /* WritingSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000032A /* WritingSessionView.swift */; };
+		A00000000000000000000429 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000329 /* SetupView.swift */; };
 		A00000000000000000000406 /* AccessibilityStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000306 /* AccessibilityStatusView.swift */; };
 		A00000000000000000000407 /* ModelPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000307 /* ModelPickerView.swift */; };
 		A00000000000000000000408 /* HotkeySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000308 /* HotkeySettingsView.swift */; };
@@ -36,6 +39,7 @@
 		A00000000000000000000412 /* HardwareProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000312 /* HardwareProfile.swift */; };
 		A00000000000000000000413 /* OllamaModelRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000313 /* OllamaModelRegistry.swift */; };
 		A00000000000000000000414 /* ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000314 /* ModelManager.swift */; };
+		A00000000000000000000428 /* LocalModelCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000328 /* LocalModelCheck.swift */; };
 		A00000000000000000000415 /* Hotkey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000315 /* Hotkey.swift */; };
 		A00000000000000000000416 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000316 /* HotkeyManager.swift */; };
 		A00000000000000000000417 /* HotkeyRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000317 /* HotkeyRecorder.swift */; };
@@ -52,6 +56,9 @@
 		A00000000000000000000454 /* CorrectionAnalysisTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000354 /* CorrectionAnalysisTests.swift */; };
 		A00000000000000000000455 /* SelectionHighlightDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000355 /* SelectionHighlightDetectorTests.swift */; };
 		A00000000000000000000456 /* ScreenRegionSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000356 /* ScreenRegionSelectionTests.swift */; };
+		A00000000000000000000457 /* CorrectionHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000357 /* CorrectionHistoryTests.swift */; };
+		A00000000000000000000459 /* WorkspaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000359 /* WorkspaceTests.swift */; };
+		A00000000000000000000458 /* LocalWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000358 /* LocalWorkflowTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,6 +81,9 @@
 		A00000000000000000000321 /* UserServicesInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserServicesInstaller.swift; sourceTree = "<group>"; };
 		A00000000000000000000304 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		A00000000000000000000305 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A00000000000000000000326 /* CorrectionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionHistoryView.swift; sourceTree = "<group>"; };
+		A0000000000000000000032A /* WritingSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingSessionView.swift; sourceTree = "<group>"; };
+		A00000000000000000000329 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		A00000000000000000000306 /* AccessibilityStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityStatusView.swift; sourceTree = "<group>"; };
 		A00000000000000000000307 /* ModelPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelPickerView.swift; sourceTree = "<group>"; };
 		A00000000000000000000308 /* HotkeySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeySettingsView.swift; sourceTree = "<group>"; };
@@ -96,6 +106,7 @@
 		A00000000000000000000312 /* HardwareProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareProfile.swift; sourceTree = "<group>"; };
 		A00000000000000000000313 /* OllamaModelRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OllamaModelRegistry.swift; sourceTree = "<group>"; };
 		A00000000000000000000314 /* ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelManager.swift; sourceTree = "<group>"; };
+		A00000000000000000000328 /* LocalModelCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelCheck.swift; sourceTree = "<group>"; };
 		A00000000000000000000315 /* Hotkey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hotkey.swift; sourceTree = "<group>"; };
 		A00000000000000000000316 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		A00000000000000000000317 /* HotkeyRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyRecorder.swift; sourceTree = "<group>"; };
@@ -112,6 +123,9 @@
 		A00000000000000000000354 /* CorrectionAnalysisTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionAnalysisTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000355 /* SelectionHighlightDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionHighlightDetectorTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000356 /* ScreenRegionSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRegionSelectionTests.swift; sourceTree = "<group>"; };
+		A00000000000000000000357 /* CorrectionHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionHistoryTests.swift; sourceTree = "<group>"; };
+		A00000000000000000000359 /* WorkspaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceTests.swift; sourceTree = "<group>"; };
+		A00000000000000000000358 /* LocalWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWorkflowTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -183,6 +197,9 @@
 			children = (
 				A00000000000000000000304 /* MenuBarView.swift */,
 				A00000000000000000000305 /* SettingsView.swift */,
+				A00000000000000000000326 /* CorrectionHistoryView.swift */,
+				A0000000000000000000032A /* WritingSessionView.swift */,
+				A00000000000000000000329 /* SetupView.swift */,
 				A00000000000000000000306 /* AccessibilityStatusView.swift */,
 				A00000000000000000000307 /* ModelPickerView.swift */,
 				A00000000000000000000308 /* HotkeySettingsView.swift */,
@@ -226,6 +243,7 @@
 				A00000000000000000000312 /* HardwareProfile.swift */,
 				A00000000000000000000313 /* OllamaModelRegistry.swift */,
 				A00000000000000000000314 /* ModelManager.swift */,
+				A00000000000000000000328 /* LocalModelCheck.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -270,6 +288,9 @@
 				A00000000000000000000354 /* CorrectionAnalysisTests.swift */,
 				A00000000000000000000355 /* SelectionHighlightDetectorTests.swift */,
 				A00000000000000000000356 /* ScreenRegionSelectionTests.swift */,
+				A00000000000000000000357 /* CorrectionHistoryTests.swift */,
+				A00000000000000000000359 /* WorkspaceTests.swift */,
+				A00000000000000000000358 /* LocalWorkflowTests.swift */,
 			);
 			path = QelvoraTests;
 			sourceTree = "<group>";
@@ -386,6 +407,9 @@
 				A00000000000000000000422 /* UserServicesInstaller.swift in Sources */,
 				A00000000000000000000404 /* MenuBarView.swift in Sources */,
 				A00000000000000000000405 /* SettingsView.swift in Sources */,
+				A00000000000000000000427 /* CorrectionHistoryView.swift in Sources */,
+				A0000000000000000000042A /* WritingSessionView.swift in Sources */,
+				A00000000000000000000429 /* SetupView.swift in Sources */,
 				A00000000000000000000406 /* AccessibilityStatusView.swift in Sources */,
 				A00000000000000000000407 /* ModelPickerView.swift in Sources */,
 				A00000000000000000000408 /* HotkeySettingsView.swift in Sources */,
@@ -408,6 +432,7 @@
 				A00000000000000000000412 /* HardwareProfile.swift in Sources */,
 				A00000000000000000000413 /* OllamaModelRegistry.swift in Sources */,
 				A00000000000000000000414 /* ModelManager.swift in Sources */,
+				A00000000000000000000428 /* LocalModelCheck.swift in Sources */,
 				A00000000000000000000415 /* Hotkey.swift in Sources */,
 				A00000000000000000000416 /* HotkeyManager.swift in Sources */,
 				A00000000000000000000417 /* HotkeyRecorder.swift in Sources */,
@@ -429,6 +454,9 @@
 				A00000000000000000000454 /* CorrectionAnalysisTests.swift in Sources */,
 				A00000000000000000000455 /* SelectionHighlightDetectorTests.swift in Sources */,
 				A00000000000000000000456 /* ScreenRegionSelectionTests.swift in Sources */,
+				A00000000000000000000457 /* CorrectionHistoryTests.swift in Sources */,
+				A00000000000000000000459 /* WorkspaceTests.swift in Sources */,
+				A00000000000000000000458 /* LocalWorkflowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -565,7 +593,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 29;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_APP_INTENTS_METADATA_EXTRACTION = NO;
@@ -575,7 +603,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.28;
 				PRODUCT_BUNDLE_IDENTIFIER = io.qelvora.Qelvora;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -589,7 +617,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 29;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_APP_INTENTS_METADATA_EXTRACTION = NO;
@@ -599,7 +627,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.28;
 				PRODUCT_BUNDLE_IDENTIFIER = io.qelvora.Qelvora;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -612,7 +640,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 29;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -620,7 +648,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.28;
 				PRODUCT_BUNDLE_IDENTIFIER = io.qelvora.QelvoraTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -634,7 +662,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 29;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -642,7 +670,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.28;
 				PRODUCT_BUNDLE_IDENTIFIER = io.qelvora.QelvoraTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

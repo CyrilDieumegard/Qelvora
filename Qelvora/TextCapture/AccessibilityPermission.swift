@@ -6,14 +6,6 @@ enum AccessibilityPermission {
         AXIsProcessTrusted()
     }
 
-    static var canPostEvents: Bool {
-        if #available(macOS 10.15, *) {
-            return CGPreflightPostEventAccess()
-        }
-
-        return isTrusted
-    }
-
     static var canReadUIElements: Bool {
         let systemWideElement = AXUIElementCreateSystemWide()
         var focusedApplication: CFTypeRef?
@@ -27,7 +19,7 @@ enum AccessibilityPermission {
     }
 
     static var canControlComputer: Bool {
-        isTrusted || canPostEvents || canReadUIElements
+        isTrusted || canReadUIElements
     }
 
     static var runningAppPath: String {
@@ -44,12 +36,6 @@ enum AccessibilityPermission {
                 kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true
             ] as CFDictionary
             _ = AXIsProcessTrustedWithOptions(options)
-        }
-
-        if #available(macOS 10.15, *) {
-            if !canPostEvents {
-                _ = CGRequestPostEventAccess()
-            }
         }
 
         openSettings()

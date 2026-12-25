@@ -9,6 +9,11 @@ enum CorrectionEngineError: LocalizedError, Equatable {
     case emptyInput
     case invalidResponse
     case implausibleCorrection
+    case incompleteResponse
+    case timedOut
+    case remoteModel
+    case unverifiedModel
+    case notWritingModel
     case ollamaUnavailable
     case ollamaModelMissing(String)
     case ollamaError(String)
@@ -16,15 +21,25 @@ enum CorrectionEngineError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .emptyInput:
-            return "The text to correct is empty."
+            return "Enter some text first."
         case .invalidResponse:
-            return "Ollama returned an invalid response."
+            return "Ollama returned no usable text. Try again or choose another local model."
         case .implausibleCorrection:
-            return "Correction ignored: the model response was inconsistent."
+            return "The result appears incomplete or repetitive. Try a shorter selection or a different model."
+        case .incompleteResponse:
+            return "The model reached its limit. Try one paragraph at a time."
+        case .timedOut:
+            return "Ollama took too long. Try again with a shorter passage or a smaller model."
+        case .remoteModel:
+            return "Cloud models are off limits. Select a model stored on this Mac."
+        case .unverifiedModel:
+            return "Qelvora couldn’t verify this model runs locally. Check Ollama or choose another model."
+        case .notWritingModel:
+            return "This model can’t generate text. Select a local writing model."
         case .ollamaUnavailable:
-            return "Ollama is required. Install and launch Ollama, then try again."
+            return "Qelvora can’t reach Ollama. Open Ollama on this Mac and try again."
         case .ollamaModelMissing(let modelName):
-            return "\(modelName) is not installed in Ollama. Download the model from Qelvora settings first."
+            return "\(modelName) isn’t installed. Choose or download a local model in Settings."
         case .ollamaError(let message):
             return message
         }

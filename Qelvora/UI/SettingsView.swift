@@ -2,8 +2,10 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
-    @State private var selectedTab: SettingsTab = .general
     @State private var serviceStatusMessage: String?
+    @State private var serviceSucceeded = false
+    @State private var repairing = false
+    @AppStorage(KeyboardSimulator.copyPreference) private var allowTemporaryCopy = false
     @State private var serviceDiagnostic = UserServicesInstaller.diagnostics()
 
     var body: some View {
@@ -24,7 +26,7 @@ struct SettingsView: View {
             QelvoraLogoMark(size: 46)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Qelvora")
+                Text(QelvoraRuntime.name)
                     .font(.system(size: 24, weight: .semibold))
 
                 Text("Local settings")
@@ -34,11 +36,7 @@ struct SettingsView: View {
 
             Spacer()
 
-            QelvoraStatusBadge(
-                title: appState.coordinator.status.menuTitle,
-                systemImage: appState.coordinator.status.systemImageName,
-                tint: statusTint
-            )
+            ReadinessBadge(models: appState.modelManager, coordinator: appState.coordinator)
         }
         .padding(.horizontal, 24)
         .padding(.top, 22)
@@ -47,12 +45,12 @@ struct SettingsView: View {
 
     private var tabBar: some View {
         HStack(spacing: 8) {
-            ForEach(SettingsTab.allCases) { tab in
+            ForEach(SettingsTab.allCases.filter { !QelvoraRuntime.isPreview || $0 != .services }) { tab in
                 SettingsTabButton(
                     tab: tab,
-                    isSelected: selectedTab == tab
+                    isSelected: appState.selectedSettingsTab == tab
                 ) {
-                    selectedTab = tab
+                    appState.selectedSettingsTab = tab
                 }
             }
 
@@ -65,7 +63,9 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var tabContent: some View {
-        switch selectedTab {
+        switch appState.selectedSettingsTab {
+        case .setup:
+            settingsScroll { SetupView() }
         case .general:
             generalTab
         case .capture:
@@ -89,7 +89,12 @@ struct SettingsView: View {
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 14) {
                     actionsCard
-                    hotkeyCard
+                    if QelvoraRuntime.isPreview {
+                        Text("The global shortcut and right-click service are reserved for the installed app. Use the menu for screen capture in this preview.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    } else {
+                        hotkeyCard
+                    }
                 }
                 .frame(width: 330)
 
@@ -105,7 +110,7 @@ struct SettingsView: View {
         settingsScroll {
             SettingsPageTitle(
                 title: "Capture",
-                subtitle: "Permissions and selection-reading strategy."
+                subtitle: "Choose how Qelvora reads text outside the editor."
             )
 
             HStack(alignment: .top, spacing: 14) {
@@ -159,41 +164,7 @@ struct SettingsView: View {
 
     private var historyTab: some View {
         settingsScroll {
-            VStack(alignment: .leading, spacing: 14) {
-                historyHeader
-
-                if appState.coordinator.historyItems.isEmpty {
-                    emptyHistoryCard
-                } else {
-                    SettingsCard(title: "\(appState.coordinator.historyItems.count) corrections", systemImage: "clock.arrow.circlepath") {
-                        VStack(alignment: .leading, spacing: 10) {
-                            ForEach(appState.coordinator.historyItems) { item in
-                                historyRow(item)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private var historyHeader: some View {
-        HStack(alignment: .top, spacing: 16) {
-            SettingsPageTitle(
-                title: "History",
-                subtitle: "Recent corrections stored locally on this Mac."
-            )
-
-            Spacer()
-
-            if !appState.coordinator.historyItems.isEmpty {
-                Button(role: .destructive) {
-                    appState.coordinator.clearHistory()
-                } label: {
-                    Label("Clear history", systemImage: "trash")
-                }
-                .buttonStyle(.bordered)
-            }
+            CorrectionHistoryView(coordinator: appState.coordinator)
         }
     }
 
@@ -319,7 +290,14 @@ struct SettingsView: View {
                     isHealthy: true
                 )
 
-                Text("The global shortcut opens a rectangle you draw with the mouse. Correct selection remains available separately for highlighted editable text.")
+                Text("Correct selection uses Accessibility. You can review changes before replacing a selection in a supported editor.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Divider()
+                Toggle("Allow temporary Copy", isOn: $allowTemporaryCopy)
+                Text("If a selection is hidden, try the active app’s Copy command. Clipboard managers can keep a copy. Leave this off for sensitive text.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -333,7 +311,7 @@ struct SettingsView: View {
                 SettingsInfoBlock(
                     systemImage: "viewfinder",
                     title: "Rectangle selection",
-                    description: "Choose exactly which visible text Qelvora should read instead of relying on an inferred OCR zone."
+                    description: "Draw around the words you want to read. Press Escape to cancel without losing the previous review."
                 )
 
                 SettingsInfoBlock(
@@ -344,8 +322,8 @@ struct SettingsView: View {
 
                 SettingsInfoBlock(
                     systemImage: "doc.on.doc",
-                    title: "Copy-safe result",
-                    description: "Area capture returns a copyable correction and never pastes into an uncertain cursor position."
+                    title: "Review and copy",
+                    description: "Check names, numbers and line breaks. Use Copy to move the result to another app."
                 )
             }
         }
@@ -373,19 +351,28 @@ struct SettingsView: View {
                     Spacer()
 
                     Button {
-                        let report = UserServicesInstaller.installOrRefresh()
-                        serviceDiagnostic = report.diagnostic
-                        serviceStatusMessage = report.summary
+                        repairing = true
+                        serviceStatusMessage = nil
+                        Task {
+                            let report = await Task.detached(priority: .userInitiated) {
+                                UserServicesInstaller.installOrRefresh()
+                            }.value
+                            serviceDiagnostic = report.diagnostic
+                            serviceStatusMessage = report.summary
+                            serviceSucceeded = report.isComplete
+                            repairing = false
+                        }
                     } label: {
-                        Label("Reinstall", systemImage: "arrow.clockwise")
+                        Label(repairing ? "Repairing…" : "Reinstall", systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(.bordered)
+                    .disabled(repairing)
                 }
 
                 if let serviceStatusMessage {
-                    Label(serviceStatusMessage, systemImage: "checkmark.circle.fill")
+                    Label(serviceStatusMessage, systemImage: serviceSucceeded ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .font(.caption)
-                        .foregroundStyle(.green)
+                        .foregroundStyle(serviceSucceeded ? Color.green : Color.orange)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -408,7 +395,7 @@ struct SettingsView: View {
                 )
 
                 diagnosticRow(
-                    title: "Action Automator",
+                    title: "Automator action",
                     value: serviceDiagnostic.documentWorkflowExists ? "Present" : "Missing",
                     isHealthy: serviceDiagnostic.documentWorkflowExists
                 )
@@ -440,28 +427,6 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-        }
-    }
-
-    private var emptyHistoryCard: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "clock.badge.questionmark")
-                .font(.system(size: 32, weight: .semibold))
-                .foregroundStyle(.secondary)
-
-            Text("No saved corrections")
-                .font(.system(size: 16, weight: .semibold))
-
-            Text("Corrections will appear here with their mode and quick actions.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity, minHeight: 210)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color(nsColor: .separatorColor).opacity(0.55), lineWidth: 1)
         }
     }
 
@@ -522,66 +487,6 @@ struct SettingsView: View {
         .background((isHealthy ? Color.green : Color.orange).opacity(0.10), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
     }
 
-    private func historyRow(_ item: CorrectionHistoryItem) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 8) {
-                Label(item.mode.title, systemImage: item.mode.systemImage)
-                    .font(.system(size: 12, weight: .semibold))
-
-                Text("\(item.wordCount) \(item.wordCount == 1 ? "word" : "words")")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                if item.correctionCount > 0 {
-                    Text("\(item.correctionCount) \(item.correctionCount == 1 ? "correction" : "corrections")")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.red)
-                }
-
-                Spacer()
-
-                Button {
-                    appState.coordinator.showComposer(initialText: item.sourceText)
-                } label: {
-                    Label("Resume", systemImage: "arrow.uturn.left")
-                }
-                .buttonStyle(.borderless)
-
-                Button {
-                    NSPasteboard.general.clearContents()
-                    NSPasteboard.general.setString(item.correctedText, forType: .string)
-                } label: {
-                    Label("Copy", systemImage: "doc.on.doc")
-                }
-                .buttonStyle(.borderless)
-            }
-
-            Text(item.correctedText)
-                .font(.system(size: 13))
-                .lineLimit(3)
-                .textSelection(.enabled)
-        }
-        .padding(12)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(Color(nsColor: .separatorColor).opacity(0.55), lineWidth: 1)
-        }
-    }
-
-    private var statusTint: Color {
-        switch appState.coordinator.status {
-        case .idle, .completed:
-            return .green
-        case .capturing, .correcting, .pasting:
-            return .accentColor
-        case .noSelection:
-            return .orange
-        case .missingAccessibility, .failed:
-            return .red
-        }
-    }
-
     private var hotkeyBinding: Binding<Hotkey> {
         Binding(
             get: { appState.hotkeyManager.hotkey },
@@ -594,7 +499,8 @@ struct SettingsView: View {
     }
 }
 
-private enum SettingsTab: String, CaseIterable, Identifiable {
+enum SettingsTab: String, CaseIterable, Identifiable {
+    case setup
     case general
     case capture
     case model
@@ -605,6 +511,8 @@ private enum SettingsTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
+        case .setup:
+            return "Start here"
         case .general:
             return "General"
         case .capture:
@@ -620,6 +528,8 @@ private enum SettingsTab: String, CaseIterable, Identifiable {
 
     var systemImage: String {
         switch self {
+        case .setup:
+            return "sparkles"
         case .general:
             return "switch.2"
         case .capture:
@@ -646,7 +556,7 @@ private struct SettingsTabButton: View {
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .frame(minWidth: 112)
+                .frame(minWidth: 98)
                 .foregroundStyle(isSelected ? Color.white : Color.primary)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -658,6 +568,7 @@ private struct SettingsTabButton: View {
                 }
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

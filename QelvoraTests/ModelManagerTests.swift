@@ -6,25 +6,25 @@ final class ModelManagerTests: XCTestCase {
         let models = ModelManager.models(for: HardwareProfile(physicalMemoryGB: 8))
             .map(\.name)
 
-        XCTAssertEqual(models, ["gemma4:e4b", "qwen2.5:3b", "gemma2:2b"])
+        XCTAssertEqual(models, ["qwen2.5:3b", "gemma2:2b"])
     }
 
     func testStandardModelShortlistForSixteenToThirtyTwoGBMacs() {
         let models = ModelManager.models(for: HardwareProfile(physicalMemoryGB: 16))
             .map(\.name)
 
-        XCTAssertEqual(models, ["gemma4:e4b", "qwen2.5:3b", "gemma2:2b", "qwen2.5:7b", "mistral:7b"])
+        XCTAssertEqual(models, ["qwen2.5:3b", "gemma2:2b", "qwen3:4b-instruct", "gemma4:e4b", "qwen2.5:7b", "mistral:7b"])
     }
 
-    func testGemma4IsPreferredForAllMacs() {
+    func testPreferredDownloadReflectsMacMemory() {
         XCTAssertEqual(
             ModelManager.preferredModelName(for: HardwareProfile(physicalMemoryGB: 8)),
-            "gemma4:e4b"
+            "qwen2.5:3b"
         )
 
         XCTAssertEqual(
             ModelManager.preferredModelName(for: HardwareProfile(physicalMemoryGB: 16)),
-            "gemma4:e4b"
+            "qwen3:4b-instruct"
         )
     }
 
@@ -34,6 +34,15 @@ final class ModelManagerTests: XCTestCase {
 
         XCTAssertTrue(models.contains("qwen2.5:14b"))
         XCTAssertTrue(models.contains("mistral-nemo:12b"))
+    }
+
+    func testEverySuggestedDownloadShowsItsApproximateSize() {
+        for memory in [8, 16, 32, 64] {
+            let profile = HardwareProfile(physicalMemoryGB: memory)
+            let models = ModelManager.models(for: profile)
+            XCTAssertTrue(models.allSatisfy { $0.downloadSize != nil })
+            XCTAssertTrue(models.contains { $0.name == ModelManager.preferredModelName(for: profile) })
+        }
     }
 
     func testInstalledOllamaModelsAreMergedWithRecommendations() {

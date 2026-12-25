@@ -1,215 +1,83 @@
 <p align="center">
-  <img src="Qelvora/Resources/Assets.xcassets/QelvoraLogo.imageset/QelvoraLogo.png" width="96" alt="Qelvora logo">
+  <img src="Qelvora/Resources/Assets.xcassets/QelvoraLogo.imageset/QelvoraLogo.png" width="84" alt="">
 </p>
-
 <h1 align="center">Qelvora</h1>
-
 <p align="center">
-  Local-first writing correction and translation for macOS.
+  Proofread, rewrite and translate locally on your Mac.
   <br>
-  Select text anywhere, correct it locally, keep control of your words.
+  <a href="https://qelvora.app/#download">Install on Mac</a> ·
+  <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">Release notes</a> ·
+  <a href="https://qelvora.app/blog/">Writing guides</a> ·
+  <a href="https://qelvora.app/blog/correcteur-orthographique-local-llm/" lang="fr">Guide en français</a>
 </p>
+
+Qelvora is a free, open-source macOS menu bar app. Write in the editor, highlight a sentence in another app or draw a rectangle around words on the screen. Qelvora uses a downloaded [Ollama](https://ollama.com/) model and shows the changes before you copy the result or replace a selection.
 
 <p align="center">
-  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-0ea5e9"></a>
-  <img alt="Platform macOS" src="https://img.shields.io/badge/platform-macOS-111827">
-  <img alt="Local first" src="https://img.shields.io/badge/privacy-local--first-22c55e">
-  <img alt="Ollama" src="https://img.shields.io/badge/models-Ollama-f97316">
+  <img src="site/assets/qelvora-review-0.1.28.png" width="680" alt="Qelvora highlights a single change from start to starts, keeping the meeting time and the request to bring notes.">
 </p>
 
-<p align="center">
-  <img src="docs/assets/qelvora-product-overview-v2.svg" alt="Qelvora product overview">
-</p>
+## Make your first correction
 
-## What It Does
+1. On macOS 14 or later, [install Ollama](https://ollama.com/download/mac) and open it.
+2. [Download Qelvora 0.1.28](https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg), open the disk image and drag Qelvora to Applications. Launch the app from there. The official download is free, signed and notarized.
+3. Open the feather in the menu bar and choose **Start here**. Select an installed writing model or download the suggestion. For a small first download, try [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b) (about 1.9 GB). [Qwen3 4B Instruct](https://ollama.com/library/qwen3:4b-instruct) takes about 2.5 GB to download. Both need additional memory to run.
+4. Choose **English** or **Français**, then **Correct sample**. Compare the highlighted words. The sample stays out of history. No Accessibility or Screen Recording access is needed for this step.
 
-Qelvora is a native macOS menu bar app that corrects spelling, grammar, and tone from selected text in other apps. It uses a local Ollama model, so the selected text stays on the user's Mac.
+If the model list is empty, check that Ollama is running on this Mac and choose **Refresh**. See the [setup guide](https://qelvora.app/blog/ollama-setup-writing-assistant-macos/) and [connection checks](https://qelvora.app/blog/local-ollama-text-correction/).
 
-It is designed for writers, founders, builders, students, and anyone who wants a fast correction layer across browsers, chat apps, notes, and editors without sending drafts to a remote service.
+## Work with your own text
 
-## Why Qelvora
-
-- **Local by design**: text is processed through the user's local Ollama instance.
-- **Works across apps**: uses Accessibility, clipboard, and OCR fallbacks for difficult apps.
-- **Correction and translation**: supports correction modes plus language switching from the result panel.
-- **Flexible models**: recommended models are included, installed Ollama models are detected, and custom `model:tag` names are supported.
-- **Open source**: the public repository is the source of truth.
-
-## How It Works
-
-<p align="center">
-  <img src="docs/assets/qelvora-how-it-works.svg" alt="How Qelvora works">
-</p>
-
-1. Press the global hotkey to open Qelvora's rectangular screen-area selector.
-2. Drag with the mouse around exactly the visible text you want to process.
-3. Qelvora reads that rectangle locally with OCR, then the selected Ollama model corrects or translates the recognized text.
-4. Review the result, detected source language, word count, highlighted issues, and copy the final version.
-
-For editable text, Qelvora also keeps a separate **Correct selection** action in the menu bar and macOS Services. This path uses the highlighted text directly and does not open the rectangle selector.
-
-## Product Tour
-
-| Surface | Purpose |
+| Task | How to use Qelvora |
 | --- | --- |
-| Menu bar panel | Fast access to correction, writing mode, model selection, and updates |
-| Result panel | Correction output, detected language, error highlights, word count, copy button, translation actions |
-| Settings | Hotkey, macOS permissions, output style, model management, right-click service repair |
-| Screen-area selector | The global hotkey opens a precise mouse-drawn rectangle for local OCR |
-| Correct selection | Uses highlighted editable text from the menu bar or macOS Services |
+| Fix a draft or change the tone | Choose **Write or translate**, type or paste a draft and select **Correct** or a rewrite mode. Review the result, then copy it or go back to edit. |
+| Translate | Choose **Translate original** for the source, or **Translate** in a result to choose between the source and your correction. Targets include English, French, Spanish, German, Italian, Chinese and Japanese. |
+| Edit a sentence in another app | Select the sentence and choose **Correct selection**. **Replace selection** is available in compatible editors when Qelvora can verify the selection. Otherwise copy the result yourself. |
+| Read text in an image | Press **Option + Space** and draw a rectangle. macOS recognizes the text. Check the extracted words before using the result. Screen captures are review-only. |
+| Use macOS Services | Choose **Correct with Qelvora** to review first. **Replace with Qelvora** is an explicit request to edit the selected text directly. |
 
-## Product Model
+Models can miss errors or change meaning. Qelvora flags some changes to numbers and links. Always read the result, especially names, dates, negations and commitments.
 
-The code is open source and free to build.
+## Privacy and permissions
 
-The official DMG is the paid convenience build: signed, notarized, packaged, tested, and easier to install for non-technical users.
+- The editor and translations work without access to other apps. Qelvora checks model metadata and sends writing requests to Ollama at `127.0.0.1:11434`. Use a local installation and a model you trust. Remote and embedding-only models are rejected.
+- Accessibility lets Qelvora read a selection in supported apps. **Allow temporary Copy** in Capture settings is optional and off by default. Clipboard managers can retain copies. Screen Recording is only needed for screen capture.
+- Saving corrections is off by default. Enable **Settings → History** to keep up to 20 corrections on this Mac. Turning it off leaves earlier entries in place. You can remove them individually or clear the history.
+- Model downloads and Sparkle update checks use the network. The app has no DataFast telemetry. The public website measures visits and actions such as download clicks. Its interactive examples are recorded results.
 
-| Distribution | Audience | What it includes |
-| --- | --- | --- |
-| Source code | Developers | Full Swift/Xcode project under MIT |
-| Official DMG | Users | Signed app, clean installer, support, updates |
+## Develop the Mac app
 
-## Current Release
-
-- Latest public build: `0.1.27`
-- Update feed: `https://qelvora.app/appcast.xml`
-- DMG delivery: [GitHub Releases](https://github.com/CyrilDieumegard/Qelvora/releases/latest)
-- Distribution status: signed, notarized, stapled, and delivered through Sparkle.
-
-## Workflow Preview
-
-<p align="center">
-  <img src="docs/assets/qelvora-flow.svg" alt="Qelvora workflow diagram">
-</p>
-
-## Requirements
-
-- macOS 14 Sonoma or newer
-- Xcode 15 or newer for source builds
-- Ollama installed and running locally
-- At least one Ollama model pulled locally, preferably `gemma4:e4b`
-- Accessibility permission enabled for Qelvora
-- Screen Recording permission enabled for OCR fallback in apps that do not expose selected text
-
-Qelvora is intentionally not sandboxed. It needs Accessibility access to read and replace selected text across other applications.
-
-## Quick Start
-
-Install Ollama:
+Use a current Xcode with the macOS SDK. The app uses SwiftUI, AppKit, Vision and Sparkle. Open `Qelvora.xcodeproj` and select the `Qelvora` scheme, or run the scripts from the repository root.
 
 ```sh
-brew install ollama
+bash script/build_and_run.sh --test
+bash script/build_and_run.sh --build
+bash scripts/build-preview.sh
+open "dist/Qelvora Preview.app"
 ```
 
-Or use the official macOS installer:
+The preview has its own bundle identifier. It skips update checks and Services registration. Use it to try changes alongside an installed copy. The regular run script without a flag relaunches the app under the production identifier.
 
-```text
-https://ollama.com/download/mac
-```
+## Edit the website
 
-Launch Ollama once, then pull the recommended default model:
+Use Node.js 22 or newer, npm and Python 3. Edit `web/home.mjs`, `web/guides.mjs` and the shared templates in `web/`. The styles and browser scripts live in `site/`. Commit the generated pages with their source.
 
 ```sh
-ollama pull gemma4:e4b
+npm ci
+npm run build:site
+npm run check:site
+npm run preview
 ```
 
-Build a local DMG:
+Open [localhost](http://127.0.0.1:8787/). Tracking is disabled on local and branch previews. The website checks cover routes, links, metadata, screenshots, download URLs and analytics behavior.
 
-```sh
-./scripts/build-dmg.sh
-```
+## Publish a release
 
-Open the generated DMG from `dist/`, drag Qelvora to Applications, then grant the macOS permissions requested by the app.
-
-## Models
-
-Qelvora ships with a small recommended model catalog, but it is not locked to that list.
-
-- Recommended models are shown first.
-- Installed Ollama models are detected through `/api/tags`.
-- Custom model names such as `llama3.1:8b` or `my-model:latest` can be selected manually.
-
-This keeps the app useful as local models improve.
-
-## Architecture
-
-```text
-Qelvora/
-├─ App/                  App lifecycle and shared state
-├─ UI/                   Menu bar UI, settings, result panel
-├─ TextCapture/          Clipboard, Accessibility, OCR capture
-├─ CorrectionEngine/     Correction and translation engine abstraction
-├─ Models/               Recommended models, custom models, Ollama registry
-├─ Hotkeys/              Global configurable hotkey
-├─ Workflow/             End-to-end correction coordinator
-└─ Resources/            Info.plist and app assets
-```
-
-The correction backend sits behind this protocol:
-
-```swift
-protocol CorrectionEngine {
-    func correct(text: String, model: String, mode: CorrectionMode) async throws -> String
-    func translate(text: String, model: String, targetLanguage: TranslationLanguage) async throws -> String
-}
-```
-
-The current implementation is `OllamaEngine`.
-
-## Development
-
-Run tests:
-
-```sh
-xcodebuild test -project Qelvora.xcodeproj -scheme Qelvora -destination platform=macOS
-```
-
-Build the release DMG:
-
-```sh
-./scripts/build-dmg.sh
-```
-
-Generate the Sparkle appcast for in-app updates:
-
-```sh
-./scripts/generate-appcast.sh
-```
-
-By default, Qelvora checks `https://qelvora.app/appcast.xml`. Upload the generated `dist/appcast.xml` to that URL, and upload the matching DMG to GitHub Releases. The default appcast download prefix points to:
-
-```text
-https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/
-```
-
-Set `MAXIMUM_VERSIONS=3 ./scripts/generate-appcast.sh` if you want the feed to keep older signed builds. The default keeps only the newest build so pre-Sparkle DMGs do not appear as unsigned update entries.
-
-The Sparkle private signing key is stored in the macOS Keychain under the `qelvora` account. Do not export or commit it.
-
-Distribution artifacts are ignored by Git:
-
-```text
-dist/
-*.dmg
-*.app
-```
-
-## Current Limits
-
-- Ollama must already be installed and running.
-- Recommended model downloads are delegated to the local Ollama API.
-- Custom models must be available in Ollama before they can produce corrections.
-- Some apps require OCR fallback because they do not expose selected text cleanly.
-- Very large selections may take longer depending on the selected local model.
-
-## Roadmap
-
-- Better onboarding for Ollama, model setup, and macOS permissions.
-- Model health checks before correction and translation.
-- More compatibility tests for browsers, Discord, Slack, editors, and office apps.
-- Public changelog page for official builds.
-- Clearer troubleshooting for macOS Services, Accessibility, Screen Recording, and Sparkle updates.
+1. Increment the version and build in `Qelvora/Resources/Info.plist`. Run the tests. Build with a Developer ID Application identity and set `NOTARY_PROFILE` to a stored notarytool profile when running `bash scripts/build-dmg.sh`. Use `QELVORA_DIST_DIR` to choose a fresh archive directory. Without the profile the script skips notarization.
+2. Verify the stapled app and disk image. Place the final DMG, matching HTML release notes and previous signed DMGs in the archive directory. Run `bash scripts/generate-appcast.sh /path/to/archive` with the existing Sparkle signing key in Keychain. Keep the private key and notarization receipts out of the repository and release.
+3. Copy the new appcast to `site/appcast.xml`. Update `web/release.json` with the final file size and SHA-256 digest, then regenerate the site. Run `npm run check:site` and `npm run check:release -- /path/to/archive`. The latter verifies the feed, pinned download URLs and signatures against the app’s public key.
+4. Publish the DMG, checksum and referenced deltas to the corresponding versioned GitHub release. Verify each public file before deploying the feed. Preview and deploy the checked site with Cloudflare Pages. The production command is `npm run deploy -- --branch main`. Verify [the public feed](https://qelvora.app/appcast.xml) after deployment.
 
 ## License
 
-Qelvora is released under the [MIT License](LICENSE).
+[MIT](LICENSE). Each model has its own license.

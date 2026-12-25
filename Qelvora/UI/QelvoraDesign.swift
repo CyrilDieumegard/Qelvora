@@ -13,8 +13,9 @@ struct QelvoraLogoMark: View {
             .renderingMode(.original)
             .resizable()
             .scaledToFit()
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 

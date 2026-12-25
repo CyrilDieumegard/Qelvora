@@ -8,6 +8,8 @@
     "/favicon.ico",
     "/robots.txt",
     "/sitemap.xml",
+    "/appcast.xml",
+    "/llms.txt",
     "/*.css",
     "/*.js",
     "/*.png",

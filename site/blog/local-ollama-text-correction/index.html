@@ -1,88 +1,103 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Local Ollama text correction on Mac - Qelvora</title>
-    <meta name="description" content="How local Ollama text correction works on macOS with Qelvora: select text, run a local model, and copy the cleaned result.">
-    <meta name="robots" content="index,follow,max-image-preview:large">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Qelvora">
-    <meta property="og:title" content="Local Ollama text correction on Mac">
-    <meta property="og:description" content="How local Ollama text correction works on macOS with Qelvora: select text, run a local model, and copy the cleaned result.">
-    <meta property="og:url" content="https://qelvora.app/blog/local-ollama-text-correction/">
-    <meta property="og:image" content="https://qelvora.app/assets/qelvora-flow.svg">
-    <link rel="canonical" href="https://qelvora.app/blog/local-ollama-text-correction/">
-    <link rel="icon" href="/assets/qelvora-logo.png">
-    <link rel="stylesheet" href="/styles.css">
-    <script defer data-website-id="dfid_W7eRzb8fvbMBhDLkI1X2d" data-domain="qelvora.app" src="https://datafa.st/js/script.js"></script>
-    <script defer src="/analytics.js"></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Local Ollama text correction on Mac",
-        "description": "How local Ollama text correction works on macOS with Qelvora.",
-        "image": "https://qelvora.app/assets/qelvora-flow.svg",
-        "datePublished": "2026-07-01",
-        "dateModified": "2026-07-01",
-        "author": {"@type": "Person", "name": "Cyril Dieumegard", "url": "https://github.com/CyrilDieumegard"},
-        "publisher": {"@type": "Organization", "name": "Qelvora", "logo": "https://qelvora.app/assets/qelvora-logo.png"},
-        "about": ["Ollama text correction", "local LLM workflow", "macOS writing"],
-        "mentions": ["Qelvora", "Ollama", "macOS Services", "local models"],
-        "isPartOf": {"@type": "Blog", "name": "Qelvora Blog", "url": "https://qelvora.app/blog/"},
-        "mainEntityOfPage": "https://qelvora.app/blog/local-ollama-text-correction/"
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" aria-label="Site navigation">
-      <a class="brand" href="/" aria-label="Qelvora home"><img src="/assets/qelvora-logo.png" width="36" height="36" alt=""><span>Qelvora</span></a>
-      <nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/#download">Download</a></nav>
-      <a class="nav-cta" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download</a>
-    </header>
-    <main id="main" class="article-page">
-      <article class="article-body">
-        <p class="kicker">Ollama workflow</p>
-        <h1>Local Ollama text correction on Mac</h1>
-        <p class="article-lead">Ollama makes it possible to run useful language models locally. Qelvora turns that local runtime into a practical macOS writing workflow.</p>
-        <h2>The workflow</h2>
-        <p>First, select text in a macOS app. Then trigger Qelvora from the menu bar, hotkey, or Services entry where available. Qelvora sends the selected text to the configured local Ollama model and returns a corrected, rewritten, or translated result.</p>
-        <ol>
-          <li>Select a sentence, paragraph, support reply, issue comment, or note in a Mac app.</li>
-          <li>Run Qelvora from the available macOS entry point.</li>
-          <li>Let the configured Ollama model process the selected text locally.</li>
-          <li>Review the result, then copy the cleaned version back into your workflow.</li>
-        </ol>
-        <h2>Why this is different from a web editor</h2>
-        <p>A web editor asks you to move text into another surface. Qelvora is designed to stay close to the original app, so you can clean a support answer, GitHub issue, email draft, or note without changing context.</p>
-        <p>That smaller workflow matters when you correct text many times a day. You keep the original app, the surrounding conversation, and the local model setup in place instead of repeatedly switching to a hosted writing tab.</p>
-        <h2>Model choice</h2>
-        <p>For short correction tasks, a smaller local model can be enough. For nuance, translation, or longer rewrites, a stronger model may produce better output. Qelvora supports installed Ollama tags, so you can experiment without changing the app workflow.</p>
-        <p>Start with a model that feels fast on your Mac, then test whether it preserves meaning. For more context on model families, read the <a href="/blog/best-local-llms-for-writing/">guide to local LLMs for writing correction</a>.</p>
-        <h2>Where it works best</h2>
-        <p>Local Ollama correction is strongest for short to medium writing tasks: cleaning grammar, tightening tone, translating a sentence, or rewriting a rough answer. For very long documents, you should still review the output carefully and choose a model with enough context length for the task.</p>
-        <p>If your main concern is privacy, the <a href="/blog/private-ai-writing-assistant-macos/">private AI writing assistant guide</a> explains why keeping the correction step local can be useful for sensitive drafts.</p>
-        <h2>Quick takeaway</h2>
-        <p>Qelvora provides local Ollama text correction on Mac by taking selected text from macOS apps, processing it with an installed local model, and returning a clean result for the user to copy back.</p>
-        <aside class="article-cta">
-          <div>
-            <strong>Try Qelvora on your Mac.</strong>
-            <p>Install the notarized DMG and connect it to the Ollama models you already use.</p>
-          </div>
-          <a class="button button-primary" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download Qelvora</a>
-        </aside>
-        <aside class="article-related">
-          <strong>Related guides</strong>
-          <nav aria-label="Related Qelvora guides">
-            <a href="/blog/private-ai-writing-assistant-macos/">Privacy guide</a>
-            <a href="/blog/best-local-llms-for-writing/">Model guide</a>
-            <a href="/#workflow">Workflow section</a>
-          </nav>
-        </aside>
-      </article>
-    </main>
-    <footer class="site-footer"><div class="footer-links"><a href="/blog/">All guides</a><a href="/llms.txt">LLMs.txt</a><a href="https://github.com/CyrilDieumegard/Qelvora" rel="noopener noreferrer">GitHub</a></div></footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Ollama text correction on Mac — connection checks | Qelvora</title>
+  <meta name="description" content="Check the connection, the installed model and the writing task separately. Each failure has a different fix.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#e6f4ff">
+  <link rel="canonical" href="https://qelvora.app/blog/local-ollama-text-correction/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Qelvora">
+  <meta property="og:title" content="Local Ollama text correction on Mac — connection checks | Qelvora">
+  <meta property="og:description" content="Check the connection, the installed model and the writing task separately. Each failure has a different fix.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://qelvora.app/blog/local-ollama-text-correction/">
+  <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local Ollama text correction on Mac — connection checks | Qelvora">
+  <meta name="twitter:description" content="Check the connection, the installed model and the writing task separately. Each failure has a different fix.">
+  <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <link rel="icon" href="/assets/feather.webp">
+  <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
+  <link rel="stylesheet" href="/styles.css?v=0.1.28">
+  <script src="/site.js?v=0.1.28" defer></script>
+  <script src="/analytics.js?v=0.1.28" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Find out why Ollama isn’t correcting text","description":"Check the connection, the installed model and the writing task separately. Each failure has a different fix.","image":"https://qelvora.app/assets/qelvora-preview.png","datePublished":"2026-07-01","dateModified":"2026-12-25","author":{"@type":"Person","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","name":"Qelvora","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"}},"mainEntityOfPage":"https://qelvora.app/blog/local-ollama-text-correction/","inLanguage":"en","isPartOf":{"@type":"Blog","name":"Qelvora guides","url":"https://qelvora.app/blog/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Find out why Ollama isn’t correcting text","item":"https://qelvora.app/blog/local-ollama-text-correction/"}]}]}</script>
+</head>
+<body class="article">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-placement="nav">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Primary">
+        <a href="/#workflow">How it works</a>
+        <a href="/#privacy">Privacy</a>
+        <a href="/blog/" aria-current="location">Guides</a>
+      </nav>
+      <a class="setup-link" href="/#download">Set up on Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="container article-layout" tabindex="-1">
+    <article class="article-body" data-placement="article">
+      <a class="text-link back" href="/blog/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>All guides</a>
+      <h1>Find out why Ollama isn’t correcting text</h1>
+      <p class="article-lead">Check the connection, the installed model and the writing task separately. Each failure has a different fix.</p>
+
+      <h2>Can Qelvora reach Ollama?</h2>
+      <p>Open Ollama on your Mac and choose Start here → Refresh in Qelvora. To check the local service in Terminal, run <code>curl http://127.0.0.1:11434/api/tags</code>. This <a href="https://docs.ollama.com/api/tags">lists model metadata</a> and requires no message text.</p>
+      <ul>
+        <li><strong>Connection refused.</strong> Relaunch Ollama and let it finish starting. Qelvora expects its local service on port 11434.</li>
+        <li><strong>Empty list.</strong> Download a writing model under Settings → Model.</li>
+        <li><strong>Other models listed.</strong> Pick an installed text generation model. An embedding model alone will not produce a corrected sentence.</li>
+        <li><strong>Model unavailable.</strong> Qelvora filters cloud models and checks local model details before sending text. If it cannot verify a model, choose a downloaded writing model in Start here.</li>
+      </ul>
+      <h2>Does the model finish a short request?</h2>
+      <p>Open Write or translate and use Correct on a line you can inspect. This removes capture permissions and screen recognition from the test.</p>
+      <dl class="sample"><dt>Draft</dt><dd>She have the notes.</dd><dt>Check for</dt><dd>She has the notes.</dd></dl>
+      <p>If the first run is slow, let the model load. If short passages work but a long one stops mid-sentence, split the draft at a paragraph boundary. If the editor works but another app does not, check the <a href="/blog/macos-text-correction-workflow-any-app/">capture method</a>.</p>
+    </article>
+    <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
+    <div class="rail-contents">
+      <svg class="icon icon-feather" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 12-12M5 19C3 12 12 2 21 2c1 3-2 8-5 10l-4 1 2 1c-2 3-6 5-9 5Z"/></svg>
+      <h2>Try Qelvora</h2>
+      <p>Free for macOS 14+. Requires Ollama and a local model.</p>
+      <span class="download-action adaptive">
+    <a class="button download" href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer"><img src="/assets/logo-apple.svg" width="24" height="24" alt="">Download for Mac</a>
+    <button type="button" class="button transfer" data-copy="mac"><svg class="icon icon-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M14 5l1-1a4.24 4.24 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6 0M10 19l-1 1a4.24 4.24 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg><span>Copy Mac link</span></button>
+  </span>
+      <a class="text-link" href="/#download">Setup guide <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <nav class="related" data-placement="related" aria-label="Related guides">
+        <h3>Related guides</h3>
+        <a href="/blog/ollama-setup-writing-assistant-macos/" lang="en">Set up Ollama on macOS</a>
+        <a href="/blog/macos-ai-text-correction-without-cloud/" lang="en">Check that proofreading works offline</a>
+        <a href="/blog/best-ollama-models-for-mac-writing/" lang="en">Pick an Ollama model that fits your Mac</a>
+      </nav>
+    </div>
+  </aside>
+  </main>
+  <footer class="site-footer" data-placement="footer">
+    <div class="container footer-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Report an issue <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/blog/correcteur-orthographique-local-llm/" lang="fr">Français</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="sr-only" role="status" id="announcement"></div>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copy manually</h2>
+      <p>Your browser blocked clipboard access. Select and copy the text below.</p>
+      <textarea readonly aria-labelledby="copy-title" rows="3"></textarea>
+      <button class="button">Close</button>
+    </form>
+  </dialog>
+</body>
 </html>

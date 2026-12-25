@@ -15,23 +15,18 @@ final class AppState: ObservableObject {
 
     private var settingsWindow: NSWindow?
     private var cancellables: Set<AnyCancellable> = []
-    private var permissionTimer: Timer?
-    private var didShowOllamaSetupAlert = false
+    @Published var selectedSettingsTab: SettingsTab = .general
+    @Published private(set) var hasCompletedFirstDraft: Bool
+    private let userDefaults: UserDefaults
+    private static let firstDraftKey = "hasCompletedFirstDraft"
+    private static let shownSetupKey = "hasSeenSetupGuide"
 
-    var menuBarSystemImage: String {
-        if coordinator.isProcessing {
-            return "wand.and.stars"
-        }
+    var isOllamaInstalled: Bool { Self.ollamaApplicationURL != nil }
 
-        if !canControlComputer || !canCaptureScreen {
-            return "exclamationmark.triangle"
-        }
-
-        return "feather"
-    }
-
-    init() {
-        let modelManager = ModelManager()
+    init(userDefaults: UserDefaults = .standard, modelManager: ModelManager? = nil) {
+        self.userDefaults = userDefaults
+        hasCompletedFirstDraft = userDefaults.bool(forKey: Self.firstDraftKey)
+        let modelManager = modelManager ?? ModelManager(userDefaults: userDefaults)
         let targetApplicationTracker = TargetApplicationTracker()
         let textCapture = TextCaptureService(
             targetApplicationProvider: {
@@ -42,30 +37,41 @@ final class AppState: ObservableObject {
         let coordinator = CorrectionCoordinator(
             textCapture: textCapture,
             correctionEngine: correctionEngine,
-            modelManager: modelManager
+            modelManager: modelManager,
+            historyStore: CorrectionHistoryStore(userDefaults: userDefaults)
         )
-        let hotkeyManager = HotkeyManager()
+        let hotkeyManager = HotkeyManager(userDefaults: userDefaults)
 
         hotkeyManager.onPressed = { [weak coordinator] in
             Task { @MainActor in
                 await coordinator?.correctScreenRegion()
             }
         }
-        hotkeyManager.start()
+        if !QelvoraRuntime.isTestHost && !QelvoraRuntime.isPreview { hotkeyManager.start() }
 
         self.modelManager = modelManager
         self.coordinator = coordinator
         self.hotkeyManager = hotkeyManager
         self.targetApplicationTracker = targetApplicationTracker
 
-        bridgeNestedObjectChanges()
-        startPermissionMonitoring()
-        observeIncomingServiceURLs()
-
-        Task {
-            await modelManager.refreshInstalledModels()
-            showOllamaSetupAlertIfNeeded()
+        coordinator.onOpenSetup = { [weak self] in self?.showSettingsWindow(tab: .setup) }
+        coordinator.onOpenCaptureSettings = { [weak self] in self?.showSettingsWindow(tab: .capture) }
+        coordinator.onServiceNotice = { CorrectionResultPanel.showServiceNotice($0) }
+        coordinator.onFirstResult = { [weak self] in
+            guard let self, !self.hasCompletedFirstDraft else { return }
+            self.hasCompletedFirstDraft = true
+            userDefaults.set(true, forKey: Self.firstDraftKey)
         }
+        bridgeNestedObjectChanges()
+        guard !QelvoraRuntime.isTestHost else { return }
+        startPermissionMonitoring()
+        if !QelvoraRuntime.isPreview { observeIncomingServiceURLs() }
+
+        if QelvoraRuntime.isPreview || !userDefaults.bool(forKey: Self.shownSetupKey) {
+            userDefaults.set(true, forKey: Self.shownSetupKey)
+            showSettingsWindow(tab: .setup)
+        }
+        Task { await modelManager.refreshInstalledModels() }
     }
 
     func requestAccessibilityPermission() {
@@ -77,6 +83,7 @@ final class AppState: ObservableObject {
         canControlComputer = AccessibilityPermission.canControlComputer
         canCaptureScreen = ScreenCapturePermission.canCaptureScreen
         runningAppPath = AccessibilityPermission.runningAppPath
+        coordinator.permissionsRefreshed(accessibility: canControlComputer, screen: canCaptureScreen)
     }
 
     func requestScreenCapturePermission() {
@@ -84,15 +91,17 @@ final class AppState: ObservableObject {
         refreshAccessibilityPermission()
     }
 
-    func showSettingsWindow() {
-        let contentSize = NSSize(width: 920, height: 660)
+    func showSettingsWindow(tab: SettingsTab? = nil) {
+        if let tab { selectedSettingsTab = tab }
+        let contentSize = NSSize(width: 920, height: 690)
         let minimumSize = NSSize(width: 840, height: 600)
 
         if let settingsWindow {
             if settingsWindow.frame.width < minimumSize.width || settingsWindow.frame.height < minimumSize.height {
                 settingsWindow.setContentSize(contentSize)
             }
-            settingsWindow.minSize = minimumSize
+            if settingsWindow.isMiniaturized { settingsWindow.deminiaturize(nil) }
+            settingsWindow.contentMinSize = minimumSize
             settingsWindow.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
             return
@@ -109,10 +118,10 @@ final class AppState: ObservableObject {
             defer: false
         )
 
-        window.title = "Qelvora Settings"
+        window.title = QelvoraRuntime.name + " Settings"
         window.contentViewController = hostingController
         window.setContentSize(contentSize)
-        window.minSize = minimumSize
+        window.contentMinSize = minimumSize
         window.isReleasedWhenClosed = false
         window.tabbingMode = .disallowed
         window.collectionBehavior = [.moveToActiveSpace]
@@ -156,26 +165,13 @@ final class AppState: ObservableObject {
             .store(in: &cancellables)
     }
 
-    private func showOllamaSetupAlertIfNeeded() {
-        guard !didShowOllamaSetupAlert,
-              !modelManager.isOllamaAvailable else {
-            return
-        }
-
-        didShowOllamaSetupAlert = true
-
-        let alert = NSAlert()
-        alert.messageText = "Ollama is required"
-        alert.informativeText = """
-        Qelvora corrects text with local Ollama models. Install Ollama, launch it once, then download the recommended Gemma 4 4B model from Qelvora.
-        """
-        alert.alertStyle = .informational
-        alert.addButton(withTitle: "Download Ollama")
-        alert.addButton(withTitle: "Later")
-
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
-            openOllamaDownloadPage()
+    func connectOllama() async {
+        if !modelManager.isOllamaAvailable { openOllamaOrDownloadPage() }
+        guard isOllamaInstalled else { return }
+        for delay in [0, 1, 2, 3] {
+            if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }
+            if Task.isCancelled || modelManager.isOllamaAvailable { break }
+            await modelManager.refreshInstalledModels()
         }
     }
 
@@ -192,22 +188,9 @@ final class AppState: ObservableObject {
     }
 
     private func handleIncomingServiceURL(_ url: URL) async {
-        guard url.scheme == "qelvora",
-              url.host == "correct-file",
-              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              let path = components.queryItems?.first(where: { $0.name == "path" })?.value else {
-            return
-        }
-
-        let fileURL = URL(fileURLWithPath: path)
-
-        guard let text = try? String(contentsOf: fileURL, encoding: .utf8) else {
-            coordinator.showComposer(message: "Unable to read the text from the macOS service.")
-            return
-        }
-
-        try? FileManager.default.removeItem(at: fileURL)
-        await coordinator.correctTypedText(text, mode: coordinator.selectedMode)
+        guard url.scheme == "qelvora", url.host == "correct-file" else { return }
+        // Consume the one-use file even if the current draft prevents opening it.
+        await coordinator.receiveServiceText(ServiceHandoff.consume(url), sourceApplication: nil)
     }
 
     private func bridgeNestedObjectChanges() {
@@ -235,19 +218,13 @@ final class AppState: ObservableObject {
 
         NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
             .sink { [weak self] _ in
-                self?.refreshAccessibilityPermission()
+                guard let self else { return }
+                self.refreshAccessibilityPermission()
+                if !self.modelManager.isReady && self.modelManager.downloadingModelName == nil {
+                    Task { await self.modelManager.refreshInstalledModels() }
+                }
             }
             .store(in: &cancellables)
-
-        permissionTimer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                self?.refreshAccessibilityPermission()
-            }
-        }
-    }
-
-    deinit {
-        permissionTimer?.invalidate()
     }
 }
 

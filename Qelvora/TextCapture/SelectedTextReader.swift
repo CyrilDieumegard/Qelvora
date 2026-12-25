@@ -2,59 +2,59 @@ import ApplicationServices
 import Foundation
 
 struct SelectedTextReader {
-    func selectedTextFromFocusedElement() -> String? {
-        selectedText(processIdentifier: nil)
+    struct Selection {
+        let text: String
+        let element: AXUIElement
+        let range: CFRange?
+        let isEditable: Bool
     }
 
-    func replaceSelectionInFocusedElement(with text: String) -> Bool {
-        replaceSelection(processIdentifier: nil, with: text)
-    }
-
-    func selectedText(processIdentifier: pid_t?) -> String? {
-        for element in candidateTextElements(processIdentifier: processIdentifier) {
-            if let selectedText = selectedText(in: element) {
-                return selectedText
-            }
+    func selection(in process: pid_t) -> Selection? {
+        for (index, element) in focusedTextCandidates(processIdentifier: process).enumerated() {
+            guard !isSecure(element), let text = selectedText(in: element) else { continue }
+            var settable = DarwinBoolean(false)
+            let check = AXUIElementIsAttributeSettable(element, kAXSelectedTextAttribute as CFString, &settable)
+            let range = selectedTextRange(in: element)
+            return Selection(text: text, element: element, range: range,
+                             isEditable: index == 0 && check == .success && settable.boolValue
+                                && range?.length == text.utf16.count)
         }
-
         return nil
     }
 
-    func replaceSelection(processIdentifier: pid_t?, with text: String) -> Bool {
-        for element in candidateTextElements(processIdentifier: processIdentifier) {
-            if replaceSelection(in: element, with: text) {
-                return true
-            }
-        }
-
-        return false
+    // Never send a delayed paste or select the entire field. Only the exact
+    // range captured in the same focused control is eligible for replacement.
+    func replace(_ selection: Selection, in process: pid_t, with text: String) -> Bool {
+        guard selection.isEditable, let range = selection.range, !text.isEmpty,
+              let current = self.selection(in: process),
+              CFEqual(current.element, selection.element),
+              current.range?.location == range.location, current.range?.length == range.length,
+              current.isEditable, current.text.utf16.elementsEqual(selection.text.utf16) else { return false }
+        return AXUIElementSetAttributeValue(
+            selection.element, kAXSelectedTextAttribute as CFString, text as CFTypeRef
+        ) == .success
     }
 
-    func focusedTextValue(processIdentifier: pid_t?) -> String? {
-        for element in focusedTextCandidates(processIdentifier: processIdentifier) {
-            if let text = stringAttribute(kAXValueAttribute, from: element),
-               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return text
-            }
-        }
-
-        return nil
+    func allowsMenuCopy(in process: pid_t) -> Bool {
+        let application = AXUIElementCreateApplication(process)
+        guard let focused = elementAttribute(kAXFocusedUIElementAttribute, from: application) else { return false }
+        return !isSecure(focused)
     }
 
-    func replaceFocusedTextValue(processIdentifier: pid_t?, with text: String) -> Bool {
-        for element in focusedTextCandidates(processIdentifier: processIdentifier) {
-            let result = AXUIElementSetAttributeValue(
-                element,
-                kAXValueAttribute as CFString,
-                text as CFTypeRef
-            )
+    private func isSecure(_ element: AXUIElement) -> Bool {
+        stringAttribute(kAXSubroleAttribute, from: element) == kAXSecureTextFieldSubrole
+            || (attribute("AXProtectedContent", from: element) as? Bool == true)
+    }
 
-            if result == .success {
-                return true
-            }
-        }
-
-        return false
+    /// Validate ranges from other applications before bridging to NSString.
+    static func selectionText(in text: String, range: CFRange) -> String? {
+        let length = text.utf16.count
+        guard range.location >= 0, range.length > 0, range.location < length,
+              range.length <= length - range.location,
+              let selection = Range(NSRange(location: range.location, length: range.length), in: text)
+        else { return nil }
+        let value = String(text[selection])
+        return value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
     }
 
     private func selectedText(in element: AXUIElement) -> String? {
@@ -70,148 +70,17 @@ struct SelectedTextReader {
             return nil
         }
 
-        let nsText = currentText as NSString
-        let range = NSRange(location: selectedRange.location, length: selectedRange.length)
-        guard range.location >= 0, range.length >= 0, NSMaxRange(range) <= nsText.length else {
-            return nil
-        }
-
-        let selectedText = nsText.substring(with: range)
-        return selectedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : selectedText
+        return Self.selectionText(in: currentText, range: selectedRange)
     }
 
-    private func replaceSelection(in element: AXUIElement, with text: String) -> Bool {
-        let directSetResult = AXUIElementSetAttributeValue(
-            element,
-            kAXSelectedTextAttribute as CFString,
-            text as CFTypeRef
-        )
-
-        if directSetResult == .success {
-            return true
-        }
-
-        guard let selectedRange = selectedTextRange(in: element) else {
-            return false
-        }
-
-        guard selectedRange.location != kCFNotFound, selectedRange.length > 0 else {
-            return false
-        }
-
-        guard let currentText = stringAttribute(kAXValueAttribute, from: element) else {
-            return false
-        }
-
-        let nsText = currentText as NSString
-        let range = NSRange(location: selectedRange.location, length: selectedRange.length)
-        guard range.location >= 0, range.length >= 0, NSMaxRange(range) <= nsText.length else {
-            return false
-        }
-
-        let updatedText = nsText.replacingCharacters(in: range, with: text)
-        let setResult = AXUIElementSetAttributeValue(
-            element,
-            kAXValueAttribute as CFString,
-            updatedText as CFTypeRef
-        )
-
-        guard setResult == .success else {
-            return false
-        }
-
-        var insertedRange = CFRange(location: selectedRange.location, length: (text as NSString).length)
-        if let insertedRangeValue = AXValueCreate(.cfRange, &insertedRange) {
-            _ = AXUIElementSetAttributeValue(
-                element,
-                kAXSelectedTextRangeAttribute as CFString,
-                insertedRangeValue
-            )
-        }
-
-        return true
-    }
-
-    private func candidateTextElements(processIdentifier: pid_t?) -> [AXUIElement] {
-        if let processIdentifier {
-            return candidateTextElements(in: AXUIElementCreateApplication(processIdentifier))
-        }
-
-        var candidates: [AXUIElement] = []
-
-        if let focusedElement = focusedElement() {
-            candidates.append(focusedElement)
-            candidates.append(contentsOf: descendants(of: focusedElement, maxDepth: 3, limit: 80))
-        }
-
-        if let focusedApplication = focusedApplication() {
-            if let focusedElement = elementAttribute(kAXFocusedUIElementAttribute, from: focusedApplication) {
-                candidates.append(focusedElement)
-                candidates.append(contentsOf: descendants(of: focusedElement, maxDepth: 3, limit: 80))
-            }
-
-            if let focusedWindow = elementAttribute(kAXFocusedWindowAttribute, from: focusedApplication) {
-                candidates.append(focusedWindow)
-                candidates.append(contentsOf: descendants(of: focusedWindow, maxDepth: 6, limit: 180))
-            }
-        }
-
-        return candidates
-    }
-
-    private func focusedTextCandidates(processIdentifier: pid_t?) -> [AXUIElement] {
-        var candidates: [AXUIElement] = []
-
-        if let processIdentifier {
-            let application = AXUIElementCreateApplication(processIdentifier)
-
-            if let focusedElement = elementAttribute(kAXFocusedUIElementAttribute, from: application) {
-                candidates.append(focusedElement)
-                candidates.append(contentsOf: descendants(of: focusedElement, maxDepth: 2, limit: 40))
-            }
-
-            return candidates
-        }
-
-        if let focusedElement = focusedElement() {
-            candidates.append(focusedElement)
-            candidates.append(contentsOf: descendants(of: focusedElement, maxDepth: 2, limit: 40))
-        }
-
-        return candidates
-    }
-
-    private func candidateTextElements(in application: AXUIElement) -> [AXUIElement] {
-        var candidates: [AXUIElement] = []
-
-        if let focusedElement = elementAttribute(kAXFocusedUIElementAttribute, from: application) {
-            candidates.append(focusedElement)
-            candidates.append(contentsOf: descendants(of: focusedElement, maxDepth: 4, limit: 100))
-        }
-
-        if let focusedWindow = elementAttribute(kAXFocusedWindowAttribute, from: application) {
-            candidates.append(focusedWindow)
-            candidates.append(contentsOf: descendants(of: focusedWindow, maxDepth: 7, limit: 220))
-        }
-
-        if let windows = elementArrayAttribute(kAXWindowsAttribute, from: application) {
-            for window in windows.prefix(3) {
-                candidates.append(window)
-                candidates.append(contentsOf: descendants(of: window, maxDepth: 6, limit: 140))
-            }
-        }
-
-        return candidates
-    }
-
-    private func focusedApplication() -> AXUIElement? {
-        let systemWideElement = AXUIElementCreateSystemWide()
-        return elementAttribute(kAXFocusedApplicationAttribute, from: systemWideElement)
-    }
-
-    private func focusedElement() -> AXUIElement? {
-        let systemWideElement = AXUIElementCreateSystemWide()
-        return elementAttribute(kAXFocusedUIElementAttribute, from: systemWideElement)
+    private func focusedTextCandidates(processIdentifier: pid_t) -> [AXUIElement] {
+        let application = AXUIElementCreateApplication(processIdentifier)
+        AXUIElementSetMessagingTimeout(application, 0.5)
+        guard let focused = elementAttribute(kAXFocusedUIElementAttribute, from: application),
+              !isSecure(focused) else { return [] }
+        // Descendant selections may be readable in web views. Only the actual
+        // focused control can ever be written to.
+        return [focused] + descendants(of: focused, maxDepth: 2, limit: 20)
     }
 
     private func descendants(of element: AXUIElement, maxDepth: Int, limit: Int) -> [AXUIElement] {
@@ -250,7 +119,9 @@ struct SelectedTextReader {
 
         let rangeValue = rangeAttribute as! AXValue
         var selectedRange = CFRange()
-        guard AXValueGetValue(rangeValue, .cfRange, &selectedRange) else {
+        guard AXValueGetValue(rangeValue, .cfRange, &selectedRange),
+              selectedRange.location >= 0, selectedRange.length > 0,
+              selectedRange.length <= Int.max - selectedRange.location else {
             return nil
         }
 

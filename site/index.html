@@ -1,703 +1,208 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Qelvora - Local spell checker and Discord OCR for macOS</title>
-    <meta
-      name="description"
-      content="Correct or translate text in Discord and other Mac apps by selecting it or drawing a rectangle. Qelvora runs OCR and Ollama locally on macOS."
-    >
-    <meta name="robots" content="index,follow,max-image-preview:large">
-    <meta name="theme-color" content="#f7fbff">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Qelvora">
-    <meta property="og:title" content="Qelvora - Local spell checker and Discord OCR for macOS">
-    <meta property="og:description" content="Correct or translate text in Discord and other Mac apps by selecting it or drawing a rectangle. OCR and Ollama stay local.">
-    <meta property="og:image" content="https://qelvora.app/assets/qelvora-product-overview.svg">
-    <meta property="og:url" content="https://qelvora.app/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Qelvora - Local spell checker and Discord OCR for macOS">
-    <meta name="twitter:description" content="Draw a rectangle around text in Discord or another Mac app, then correct or translate it locally with OCR and Ollama.">
-    <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-product-overview.svg">
-    <link rel="canonical" href="https://qelvora.app/">
-    <link rel="icon" href="/assets/qelvora-logo.png">
-    <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
-    <link rel="stylesheet" href="/styles.css">
-    <script
-      defer
-      data-website-id="dfid_W7eRzb8fvbMBhDLkI1X2d"
-      data-domain="qelvora.app"
-      src="https://datafa.st/js/script.js">
-    </script>
-    <script defer src="/analytics.js"></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://qelvora.app/#organization",
-            "name": "Qelvora",
-            "url": "https://qelvora.app/",
-            "logo": "https://qelvora.app/assets/qelvora-logo.png",
-            "sameAs": [
-              "https://github.com/CyrilDieumegard/Qelvora",
-              "https://github.com/CyrilDieumegard"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://qelvora.app/#website",
-            "name": "Qelvora",
-            "url": "https://qelvora.app/",
-            "publisher": {
-              "@id": "https://qelvora.app/#organization"
-            }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://qelvora.app/#software",
-            "name": "Qelvora",
-            "url": "https://qelvora.app/",
-            "downloadUrl": "https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg",
-            "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "macOS 14+",
-            "softwareVersion": "0.1.27",
-            "description": "Local macOS spell checker and translator for selected text or rectangular screen areas, using local OCR and Ollama models in Discord and other apps.",
-            "featureList": [
-              "Selected-text spelling and grammar correction",
-              "Rectangular-area OCR for visible screen text",
-              "Local correction, rewriting, and translation with Ollama",
-              "Discord-first workflow for text across macOS apps"
-            ],
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "publisher": {
-              "@id": "https://qelvora.app/#organization"
-            }
-          },
-          {
-            "@type": "VideoObject",
-            "@id": "https://qelvora.app/#product-demo",
-            "name": "Qelvora product demo",
-            "description": "A short Qelvora demo showing local spell checking, local grammar correction, and selected-text rewriting on macOS with Ollama models.",
-            "thumbnailUrl": "https://qelvora.app/assets/qelvora-product-demo-poster.jpg",
-            "contentUrl": "https://qelvora.app/assets/qelvora-product-demo.mp4",
-            "uploadDate": "2026-07-03",
-            "duration": "PT32S",
-            "publisher": {
-              "@id": "https://qelvora.app/#organization"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://qelvora.app/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is Qelvora?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Qelvora is a native macOS menu bar app and local spell checker that corrects, rewrites, and translates selected text with local Ollama models."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Qelvora send text to a cloud writing service?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Qelvora is designed for local model inference. Selected text is processed through Ollama on your Mac instead of a hosted correction pipeline."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which local LLMs can Qelvora use?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Qelvora works with Ollama model tags, including local writing models from families such as Gemma, Qwen, DeepSeek, Kimi, Mistral, Llama, and Phi when they are installed locally."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is Qelvora a local grammar checker?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Qelvora can act as a local grammar checker and local LLM corrector for selected text on macOS using installed Ollama model tags."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can Qelvora correct or translate text in Discord with OCR?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. When normal text selection is awkward in Discord, draw a rectangle around visible text. Qelvora runs OCR locally on the Mac, then uses the configured local Ollama model to correct or translate the recognized text. Native selection, spell-check, and translation behavior can vary by surface and context."
-                }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qelvora — Local spell checker, grammar and translation for Mac</title>
+  <meta name="description" content="Check spelling and grammar, rewrite drafts and translate selected or on-screen text on macOS. Free Mac app with local OCR and a downloaded Ollama model.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#e6f4ff">
+  <link rel="canonical" href="https://qelvora.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Qelvora">
+  <meta property="og:title" content="Qelvora — Local spell checker, grammar and translation for Mac">
+  <meta property="og:description" content="Check spelling and grammar, rewrite drafts and translate selected or on-screen text on macOS. Free Mac app with local OCR and a downloaded Ollama model.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://qelvora.app/">
+  <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qelvora — Local spell checker, grammar and translation for Mac">
+  <meta name="twitter:description" content="Check spelling and grammar, rewrite drafts and translate selected or on-screen text on macOS. Free Mac app with local OCR and a downloaded Ollama model.">
+  <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <link rel="icon" href="/assets/feather.webp">
+  <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
+  <link rel="stylesheet" href="/styles.css?v=0.1.28">
+  <script src="/site.js?v=0.1.28" defer></script>
+  <script src="/analytics.js?v=0.1.28" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":"https://qelvora.app/assets/qelvora-logo.png","sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},{"@type":"WebSite","@id":"https://qelvora.app/#website","name":"Qelvora","url":"https://qelvora.app/","publisher":{"@id":"https://qelvora.app/#organization"}},{"@type":"SoftwareApplication","@id":"https://qelvora.app/#software","name":"Qelvora","url":"https://qelvora.app/","downloadUrl":"https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1.28","softwareRequirements":"Ollama and a local writing model","description":"Check spelling and grammar, rewrite drafts and translate selected or on-screen text on macOS. Free Mac app with local OCR and a downloaded Ollama model.","publisher":{"@id":"https://qelvora.app/#organization"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://qelvora.app/#download"}}]}</script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header" aria-label="Site navigation">
-      <a class="brand" href="/" aria-label="Qelvora home">
-        <img src="/assets/qelvora-logo.png" width="36" height="36" alt="">
-        <span>Qelvora</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#why">Why</a>
-        <a href="#screen-text">Discord OCR</a>
-        <a href="#stack">Stack</a>
-        <a href="#workflow">Workflow</a>
+  <header class="site-header" data-placement="nav">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Primary">
+        <a href="#workflow">How it works</a>
         <a href="#privacy">Privacy</a>
-        <a href="#demo">Demo</a>
-        <a href="/blog/">Blog</a>
-        <a href="#download">Download</a>
+        <a href="/blog/">Guides</a>
       </nav>
-      <a class="nav-cta" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download</a>
-    </header>
-
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="signal-field" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
+      <a class="setup-link" href="#download">Set up on Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="intro">
+    <picture class="landscape">
+      <source media="(max-width: 760px)" srcset="/assets/alps-small.webp">
+      <img src="/assets/alps.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </picture>
+    <div class="container hero" data-placement="hero">
+      <div class="offer">
+        <h1>Proofread and <span>translate locally.</span></h1>
+        <p class="lead">Fix a sentence, rewrite a draft or translate text from your screen. Qelvora runs on your Mac with Ollama.</p>
+        <div class="hero-actions">
+          <span class="download-action adaptive">
+    <a class="button download" href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer"><img src="/assets/logo-apple.svg" width="24" height="24" alt="">Download for Mac</a>
+    <button type="button" class="button transfer" data-copy="mac"><svg class="icon icon-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M14 5l1-1a4.24 4.24 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6 0M10 19l-1 1a4.24 4.24 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg><span>Copy Mac link</span></button>
+  </span>
+          <a class="text-link" href="#download">Setup guide <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
-        <div class="letter-field" aria-hidden="true">
-          <span>Correct selected text locally.</span>
-          <span>Rewrite privately with Ollama.</span>
-          <span>Translate drafts on your Mac.</span>
-        </div>
-        <div class="hero-copy">
-          <p class="kicker">Local-first correction for macOS</p>
-          <h1 id="hero-title">Polish text without sending it away.</h1>
-          <p class="lead">
-            Qelvora corrects, rewrites, and translates selected text across macOS
-            using your local Ollama models. It is fast, native, and private by default.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download Qelvora</a>
-            <a class="button button-secondary" href="https://github.com/CyrilDieumegard/Qelvora" rel="noopener noreferrer">View source</a>
-          </div>
-          <a class="product-hunt-badge" href="https://www.producthunt.com/products/qelvora?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-qelvora" target="_blank" rel="noopener noreferrer" aria-label="View Qelvora on Product Hunt">
-            <img alt="Qelvora - Polish any Mac text locally - even inside Discord | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1199013&amp;theme=light&amp;t=1784528610200">
-          </a>
-          <dl class="hero-meta" aria-label="Product facts">
-            <div>
-              <dt>0.1.27</dt>
-              <dd>Latest notarized build</dd>
-            </div>
-            <div>
-              <dt>macOS 14+</dt>
-              <dd>Native menu bar app</dd>
-            </div>
-            <div>
-              <dt>Ollama</dt>
-              <dd>Local model runtime</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="product-stage" aria-label="Qelvora product preview">
-          <div class="draft-window">
-            <div class="window-bar" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-            <div class="draft-content">
-              <p class="app-label">Mail draft</p>
-              <p>Hey Laura, I pushed the update. <mark>this sentense need a cleaner correction</mark> before we send it.</p>
-              <div class="selection-tag">Selected text</div>
-            </div>
-          </div>
-
-          <div class="result-panel">
-            <div class="result-header">
-              <img src="/assets/qelvora-logo.png" width="44" height="44" alt="">
-              <div>
-                <p>Correction ready</p>
-                <span>Local result - English detected</span>
-              </div>
-              <button type="button">Copy</button>
-            </div>
-            <div class="score-row" aria-label="Correction stats">
-              <span class="score-good">86% right</span>
-              <span>7 words</span>
-              <span class="score-alert">1 correction</span>
-            </div>
-            <p class="corrected-text">This sentence needs a cleaner correction.</p>
-            <div class="diff-line">
-              <span>this</span>
-              <del>sentense</del>
-              <span>needs a cleaner correction</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="trust-strip" aria-label="Release trust signals">
-        <span>Signed DMG</span>
-        <span>Notarized</span>
-        <span>Sparkle updates</span>
-        <span>MIT source</span>
-      </section>
-
-      <section class="section ocr-section" id="screen-text" aria-labelledby="screen-text-title" data-fast-scroll="scroll_to_screen_text">
-        <div class="ocr-layout">
-          <div class="ocr-copy">
-            <p class="kicker">Discord-first screen text</p>
-            <h2 id="screen-text-title">Draw a rectangle. Correct or translate the words inside.</h2>
-            <p class="ocr-lead">
-              Discord's composer and message history do not always behave like a document editor,
-              especially when you need one exact sentence or a quick translation. Built-in selection,
-              spelling, and translation behavior also varies by app, surface, language, and context.
-              Press Qelvora's global shortcut and a precise rectangle follows your mouse.
-            </p>
-            <ol class="ocr-steps">
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>Press the shortcut</strong>
-                  <p>Qelvora immediately opens the screen-area selector over the app in front of you.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>Draw the rectangle</strong>
-                  <p>Drag around exactly the draft, message, code comment, or visible words you need.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>Process it locally</strong>
-                  <p>Local OCR reads the area, then your Ollama model corrects or translates the recognized text.</p>
-                </div>
-              </li>
-            </ol>
-            <p class="ocr-mode-note"><strong>Prefer normal selection?</strong> Highlight editable text and use Correct selection from Qelvora's menu bar or macOS Services. Both modes remain available.</p>
-            <a class="ocr-guide-link" href="/blog/local-discord-spell-checker-macos/">Read the Discord workflow <span aria-hidden="true">&rarr;</span></a>
-          </div>
-
-          <div class="ocr-stage" role="img" aria-label="Illustration of Qelvora selecting a rectangular area around a Discord message, reading it with local OCR, and returning a translation">
-            <div class="ocr-stage-bar">
-              <span class="ocr-stage-app"><img src="/assets/logo-discord.svg" width="24" height="24" alt="">Discord</span>
-              <span>Rectangular capture</span>
-            </div>
-            <div class="ocr-chat-surface">
-              <div class="ocr-message ocr-message-muted">
-                <span class="ocr-avatar">LM</span>
-                <div><strong>Lea M.</strong><p>Can you check the launch note before the stand-up?</p></div>
-              </div>
-              <div class="ocr-message ocr-message-selected">
-                <span class="ocr-avatar">CD</span>
-                <div><strong>Cyril D.</strong><p>Peux-tu envoyer la version corrigee au canal produit avant 14 h ?</p></div>
-                <span class="ocr-selection-label">Local OCR area</span>
-                <i class="ocr-corner ocr-corner-tl"></i>
-                <i class="ocr-corner ocr-corner-tr"></i>
-                <i class="ocr-corner ocr-corner-bl"></i>
-                <i class="ocr-corner ocr-corner-br"></i>
-              </div>
-              <div class="ocr-message ocr-message-muted">
-                <span class="ocr-avatar">AK</span>
-                <div><strong>Ana K.</strong><p>I will add the final link after review.</p></div>
-              </div>
-            </div>
-            <div class="ocr-output">
-              <div>
-                <span>Translation ready</span>
-                <strong>Can you send the corrected version to the product channel before 2 p.m.?</strong>
-              </div>
-              <span class="ocr-local-badge"><img src="/assets/qelvora-logo.png" width="22" height="22" alt="">Ollama local</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="app-coverage">
-          <div class="app-coverage-copy">
-            <p class="kicker">One rectangular fallback</p>
-            <h3>For visible text across familiar chat and work apps.</h3>
-            <p>Use the same capture path when normal text selection is awkward. Qelvora complements each app's own language tools; it does not claim to replace them.</p>
-          </div>
-          <ul class="app-logo-list" aria-label="Apps where rectangular screen-text capture can help">
-            <li class="app-logo-primary"><img src="/assets/logo-discord.svg" width="34" height="34" alt=""><span><strong>Discord</strong><small>Discord-first</small></span></li>
-            <li><img src="/assets/logo-slack.svg" width="34" height="34" alt=""><span><strong>Slack</strong><small>Team chat</small></span></li>
-            <li><img src="/assets/logo-microsoft-teams.svg" width="34" height="34" alt=""><span><strong>Microsoft Teams</strong><small>Team chat</small></span></li>
-            <li><img src="/assets/logo-notion.svg" width="34" height="34" alt=""><span><strong>Notion</strong><small>Workspace</small></span></li>
-            <li><img src="/assets/logo-whatsapp.svg" width="34" height="34" alt=""><span><strong>WhatsApp</strong><small>Messaging</small></span></li>
-            <li><img src="/assets/logo-signal.svg" width="34" height="34" alt=""><span><strong>Signal</strong><small>Messaging</small></span></li>
-            <li><img src="/assets/logo-telegram.svg" width="34" height="34" alt=""><span><strong>Telegram</strong><small>Messaging</small></span></li>
-          </ul>
-          <p class="app-independence-note">Qelvora is an independent macOS utility and is not affiliated with these services.</p>
-        </div>
-      </section>
-
-      <section class="section video-section" id="demo" aria-labelledby="demo-title" data-fast-scroll="scroll_to_demo">
-        <div class="video-copy">
-          <p class="kicker">Product demo</p>
-          <h2 id="demo-title">See Qelvora clean up text in a real Mac workflow.</h2>
-          <p>
-            Watch the selected-text flow: trigger Qelvora, run the correction locally with Ollama,
-            review the result, and bring the clean version back into your work.
-          </p>
-          <div class="video-points" aria-label="Demo highlights">
-            <span>32 second overview</span>
-            <span>Local model workflow</span>
-            <span>Native macOS correction</span>
-          </div>
-          <a class="button button-primary" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download Qelvora</a>
-        </div>
-        <div class="video-frame">
-          <video
-            data-analytics-video="qelvora_product_demo"
-            controls
-            playsinline
-            preload="metadata"
-            poster="/assets/qelvora-product-demo-poster.jpg"
-            aria-label="Qelvora product demo video"
-          >
-            <source src="/assets/qelvora-product-demo.mp4" type="video/mp4">
-          </video>
-        </div>
-      </section>
-
-      <section class="model-marquee-section" id="models-title" aria-label="Open-model friendly local LLMs">
-        <div class="model-marquee-head">
-          <p class="kicker">Open-model friendly</p>
-        </div>
-        <div class="model-rail" tabindex="0" aria-label="Suggested Ollama-compatible model families. Focus this area to pause the animation.">
-          <div class="model-track">
-            <div class="model-set">
-              <span class="model-pill"><img src="/assets/logo-alibaba-cloud.svg" width="22" height="22" alt=""><strong>Qwen3.6</strong></span>
-              <span class="model-pill"><img src="/assets/logo-gemma.svg" width="22" height="22" alt=""><strong>Gemma</strong></span>
-              <span class="model-pill"><img src="/assets/logo-deepseek.svg" width="22" height="22" alt=""><strong>DeepSeek-V4</strong></span>
-              <span class="model-pill"><img src="/assets/logo-moonshotai.svg" width="22" height="22" alt=""><strong>Kimi K2</strong></span>
-              <span class="model-pill"><span class="model-mark">Z.ai</span><strong>GLM-5.2</strong></span>
-              <span class="model-pill"><img src="/assets/logo-minimax.svg" width="22" height="22" alt=""><strong>MiniMax-M2.7</strong></span>
-              <span class="model-pill"><span class="model-mark">Tencent</span><strong>Hunyuan-A13B</strong></span>
-              <span class="model-pill"><img src="/assets/logo-baidu.svg" width="22" height="22" alt=""><strong>ERNIE 4.5</strong></span>
-              <span class="model-pill"><span class="model-mark">01.AI</span><strong>Yi-1.5</strong></span>
-              <span class="model-pill"><span class="model-mark">SenseTime</span><strong>SenseNova</strong></span>
-              <span class="model-pill"><span class="model-mark">Shanghai AI Lab</span><strong>InternLM3</strong></span>
-              <span class="model-pill"><span class="model-mark">Baichuan</span><strong>Baichuan2</strong></span>
-              <span class="model-pill"><span class="model-mark">OrionStar</span><strong>Orion-14B</strong></span>
-            </div>
-            <div class="model-set" aria-hidden="true">
-              <span class="model-pill"><img src="/assets/logo-alibaba-cloud.svg" width="22" height="22" alt=""><strong>Qwen3.6</strong></span>
-              <span class="model-pill"><img src="/assets/logo-gemma.svg" width="22" height="22" alt=""><strong>Gemma</strong></span>
-              <span class="model-pill"><img src="/assets/logo-deepseek.svg" width="22" height="22" alt=""><strong>DeepSeek-V4</strong></span>
-              <span class="model-pill"><img src="/assets/logo-moonshotai.svg" width="22" height="22" alt=""><strong>Kimi K2</strong></span>
-              <span class="model-pill"><span class="model-mark">Z.ai</span><strong>GLM-5.2</strong></span>
-              <span class="model-pill"><img src="/assets/logo-minimax.svg" width="22" height="22" alt=""><strong>MiniMax-M2.7</strong></span>
-              <span class="model-pill"><span class="model-mark">Tencent</span><strong>Hunyuan-A13B</strong></span>
-              <span class="model-pill"><img src="/assets/logo-baidu.svg" width="22" height="22" alt=""><strong>ERNIE 4.5</strong></span>
-              <span class="model-pill"><span class="model-mark">01.AI</span><strong>Yi-1.5</strong></span>
-              <span class="model-pill"><span class="model-mark">SenseTime</span><strong>SenseNova</strong></span>
-              <span class="model-pill"><span class="model-mark">Shanghai AI Lab</span><strong>InternLM3</strong></span>
-              <span class="model-pill"><span class="model-mark">Baichuan</span><strong>Baichuan2</strong></span>
-              <span class="model-pill"><span class="model-mark">OrionStar</span><strong>Orion-14B</strong></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section keyword-section" id="local-spell-checker" aria-labelledby="keyword-title" data-fast-scroll="scroll_to_local_spell_checker">
-        <div class="section-head compact">
-          <p class="kicker">Local spell checker</p>
-          <h2 id="keyword-title">A local spell checker and grammar checker powered by local LLMs.</h2>
-        </div>
-        <div class="keyword-grid" aria-label="Local AI correction keywords">
-          <article>
-            <strong>Local spell checker</strong>
-            <p>Correct spelling and grammar in selected macOS text with Ollama models running locally.</p>
-            <a href="/blog/local-spell-checker-llm-mac/">Read the guide</a>
-          </article>
-          <article>
-            <strong>Local grammar checker</strong>
-            <p>Improve tone, clarity, grammar, and short rewrites without opening a cloud writing editor.</p>
-            <a href="/blog/local-grammar-checker-macos/">See grammar workflow</a>
-          </article>
-          <article>
-            <strong>Private local correction</strong>
-            <p>Use Qelvora for private spelling and grammar correction with local LLMs.</p>
-            <a href="/blog/correcteur-orthographique-local-llm/">Read the French-language guide</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="stack-section" id="stack" aria-labelledby="stack-title" data-fast-scroll="scroll_to_stack">
-        <div class="stack-copy">
-          <p class="kicker">Trusted local stack</p>
-          <h2 id="stack-title">Built on tools developers already trust.</h2>
-        </div>
-        <div class="logo-grid" aria-label="Qelvora technology stack">
-          <a href="https://ollama.com/" rel="noopener noreferrer" aria-label="Ollama">
-            <img src="/assets/logo-ollama.svg" width="42" height="42" alt="">
-            <span>Ollama</span>
-          </a>
-          <a href="https://www.swift.org/" rel="noopener noreferrer" aria-label="Swift">
-            <img src="/assets/logo-swift.svg" width="42" height="42" alt="">
-            <span>Swift</span>
-          </a>
-          <a href="https://github.com/CyrilDieumegard/Qelvora" rel="noopener noreferrer" aria-label="GitHub">
-            <img src="/assets/logo-github.svg" width="42" height="42" alt="">
-            <span>GitHub</span>
-          </a>
-          <a href="https://developer.apple.com/xcode/" rel="noopener noreferrer" aria-label="Xcode">
-            <img src="/assets/logo-xcode.svg" width="42" height="42" alt="">
-            <span>Xcode</span>
-          </a>
-          <a href="https://developer.apple.com/macos/" rel="noopener noreferrer" aria-label="macOS">
-            <img src="/assets/logo-apple.svg" width="42" height="42" alt="">
-            <span>macOS</span>
-          </a>
-          <a href="https://www.cloudflare.com/developer-platform/products/pages/" rel="noopener noreferrer" aria-label="Cloudflare Pages">
-            <img src="/assets/logo-cloudflare.svg" width="42" height="42" alt="">
-            <span>Cloudflare Pages</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section section-light" id="why" aria-labelledby="why-title" data-fast-scroll="scroll_to_why">
-        <div class="section-head">
-          <p class="kicker">Why Qelvora</p>
-          <h2 id="why-title">A local LLM correction layer designed for actual Mac workflows.</h2>
-        </div>
-        <div class="feature-grid">
-          <article>
-            <p class="feature-mark">01</p>
-            <h3>Works where you write</h3>
-            <p>Use Qelvora from browsers, notes, editors, chat apps, and other macOS surfaces.</p>
-          </article>
-          <article>
-            <p class="feature-mark">02</p>
-            <h3>Local by design</h3>
-            <p>Your selected text is corrected by a local LLM through Ollama on your Mac, not by a hosted writing service.</p>
-          </article>
-          <article>
-            <p class="feature-mark">03</p>
-            <h3>Built for difficult apps</h3>
-            <p>Services, clipboard, Accessibility, and OCR fallback help capture text reliably.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section recommendation-section" aria-labelledby="recommendation-title">
-        <div class="recommendation-letter-field" aria-hidden="true">
-          <span>Correct customer replies locally.</span>
-          <span>Rewrite sensitive drafts on-device.</span>
-          <span>Keep support notes inside your workflow.</span>
-        </div>
-        <div class="section-head compact">
-          <p class="kicker">Recommended for</p>
-          <h2 id="recommendation-title">A serious writing utility for sensitive workflows.</h2>
-        </div>
-        <div class="recommendation-grid">
-          <article>
-            <strong>Founders and operators</strong>
-            <p>Clean customer replies, investor updates, and internal notes without moving drafts into a hosted editor.</p>
-          </article>
-          <article>
-            <strong>Developers and builders</strong>
-            <p>Keep GitHub issues, support answers, and release notes polished while staying inside your local tools.</p>
-          </article>
-          <article>
-            <strong>Privacy-first teams</strong>
-            <p>Use local Ollama models when a cloud correction service is not appropriate for the text in front of you.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
-        <div class="section-head compact">
-          <p class="kicker">Workflow</p>
-          <h2 id="workflow-title">Frame or select. Correct. Use.</h2>
-        </div>
-        <div class="workflow-board">
-          <article>
-            <span>1</span>
-            <h3>Choose your capture mode</h3>
-            <p>Press the global shortcut for a mouse-drawn rectangle, or highlight editable text for Correct selection.</p>
-          </article>
-          <article>
-            <span>2</span>
-            <h3>Capture exactly what matters</h3>
-            <p>Drag around the visible words, or send the highlighted selection from the menu bar or macOS Services.</p>
-          </article>
-          <article>
-            <span>3</span>
-            <h3>Run locally</h3>
-            <p>Local OCR reads a rectangle; highlighted text skips OCR. Your Ollama model then corrects, rewrites, or translates.</p>
-          </article>
-          <article>
-            <span>4</span>
-            <h3>Use the result</h3>
-            <p>Review the output and place the clean version back into your workflow.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section privacy-section" id="privacy" aria-labelledby="privacy-title">
-        <div class="privacy-copy">
-          <p class="kicker">Local-first</p>
-          <h2 id="privacy-title">For drafts, customer replies, and notes that should stay yours.</h2>
-          <p>
-            Qelvora is intentionally built around local model inference. macOS permissions
-            are used to capture text and support OCR fallback, not to move your writing
-            into a remote correction pipeline.
-          </p>
-        </div>
-        <div class="privacy-list">
-          <div>
-            <strong>Local model runtime</strong>
-            <span>Corrections and translations run through Ollama on your machine.</span>
-          </div>
-          <div>
-            <strong>Transparent project</strong>
-            <span>The Swift source is public and MIT-licensed.</span>
-          </div>
-          <div>
-            <strong>Flexible models</strong>
-            <span>Use recommended models, installed tags, or custom model names.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section seo-section" id="learn" aria-labelledby="learn-title" data-fast-scroll="scroll_to_blog_guides">
-        <div class="section-head compact">
-          <p class="kicker">Guides</p>
-          <h2 id="learn-title">Learn local AI writing workflows.</h2>
-        </div>
-        <div class="article-grid">
-          <a class="article-card" href="/blog/private-ai-writing-assistant-macos/">
-            <span>Privacy</span>
-            <strong>Private AI writing assistant for macOS</strong>
-            <p>Why local correction matters for drafts, customer replies, support notes, and sensitive writing.</p>
-          </a>
-          <a class="article-card" href="/blog/local-ollama-text-correction/">
-            <span>Ollama</span>
-            <strong>Local Ollama text correction on Mac</strong>
-            <p>How selected text can move from any macOS app to a local model and back into your workflow.</p>
-          </a>
-          <a class="article-card" href="/blog/best-local-llms-for-writing/">
-            <span>Models</span>
-            <strong>Local LLMs for writing correction</strong>
-            <p>How to think about Gemma, Qwen, DeepSeek, Kimi, Mistral, Llama, and Phi for local text cleanup.</p>
-          </a>
-          <a class="article-card" href="/blog/local-spell-checker-llm-mac/">
-            <span>Spell check</span>
-            <strong>Local spell checker with local LLMs for Mac</strong>
-            <p>Use Qelvora as a local spell checker and grammar checker powered by Ollama models.</p>
-          </a>
-          <a class="article-card" href="/blog/correcteur-orthographique-local-llm/">
-            <span>French guide</span>
-            <strong>Private local correction with a local LLM</strong>
-            <p>A French-language guide for users searching for private local correction with a local LLM.</p>
-          </a>
-          <a class="article-card" href="/blog/local-grammar-checker-macos/">
-            <span>Grammar</span>
-            <strong>Local grammar checker for macOS</strong>
-            <p>Correct grammar, tone, and short rewrites while keeping drafts inside your Mac workflow.</p>
-          </a>
-        </div>
-        <div class="section-actions">
-          <a class="button button-secondary" href="/blog/">Explore all Qelvora guides</a>
-        </div>
-      </section>
-
-      <section class="section faq-section" aria-labelledby="faq-title" data-fast-scroll="scroll_to_faq">
-        <div class="section-head compact">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Straight answers before you install.</h2>
-        </div>
-        <div class="faq-grid">
-          <article>
-            <h3>What is Qelvora?</h3>
-            <p>Qelvora is a private local AI writing assistant and local spell checker for macOS. It corrects, rewrites, and translates selected text using Ollama models running on your Mac.</p>
-          </article>
-          <article>
-            <h3>Is Qelvora a local grammar checker?</h3>
-            <p>Yes. Qelvora can act as a local grammar checker and local LLM corrector for selected text, using installed Ollama model tags instead of a hosted writing service.</p>
-          </article>
-          <article>
-            <h3>Does Qelvora send text to the cloud?</h3>
-            <p>Qelvora is built around local model inference. The product is designed for workflows where drafts, customer replies, or internal notes should stay on the machine.</p>
-          </article>
-          <article>
-            <h3>Which models work with Qelvora?</h3>
-            <p>Qelvora uses installed Ollama model tags. Local writing workflows can use model families such as Gemma, Qwen, DeepSeek, Kimi, Mistral, Llama, and Phi.</p>
-          </article>
-          <article>
-            <h3>Can Qelvora correct or translate text in Discord with OCR?</h3>
-            <p>Yes. When normal text selection is awkward in Discord, draw a rectangle around visible text. Qelvora runs OCR locally on the Mac, then uses the configured local Ollama model to correct or translate the recognized text. Native selection, spell-check, and translation behavior can vary by surface and context.</p>
-          </article>
-          <article>
-            <h3>Who is Qelvora for?</h3>
-            <p>Qelvora is useful for founders, developers, support teams, and privacy-first operators who need fast writing cleanup inside normal macOS apps.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section release-section" id="download" aria-labelledby="download-title" data-fast-scroll="scroll_to_download">
-        <div class="release-card">
-          <div>
-            <p class="kicker">Current release</p>
-            <h2 id="download-title">Install the official macOS build.</h2>
-            <p>
-              The source is free to build. The official DMG is the clean install path
-              with signing, notarization, packaging, and Sparkle updates.
-            </p>
-            <p>
-              Qelvora needs Ollama running locally. Install Ollama first, launch it once,
-              then download the recommended Gemma 4 4B model from the app.
-            </p>
-            <ul class="release-proof" aria-label="Release verification">
-              <li>Gatekeeper: accepted as Notarized Developer ID</li>
-              <li>Runtime: Ollama for macOS</li>
-              <li>Recommended model: Gemma 4 4B</li>
-              <li>Developer ID: Cyril Dieumegard (923MBLC4X4)</li>
-              <li>SHA-256: b23e83a21b1efad84d31ebe42e879e3661762d47a50a395e425d6f7eee8fddda</li>
-            </ul>
-          </div>
-          <div class="release-actions">
-            <a class="button button-secondary dark" href="https://ollama.com/download/mac" rel="noopener noreferrer">Install Ollama</a>
-            <a class="button button-primary" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" rel="noopener noreferrer">Download 0.1.27</a>
-            <a class="button button-secondary dark" href="https://github.com/CyrilDieumegard/Qelvora/releases/latest" rel="noopener noreferrer">Release notes</a>
-            <a class="appcast-link" href="/appcast.xml">Sparkle appcast</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-maker">
-        <a class="brand" href="/" aria-label="Qelvora home">
-          <img src="/assets/qelvora-logo.png" width="34" height="34" alt="">
-          <span>Qelvora</span>
-        </a>
-        <p>
-          Created by <a href="https://github.com/CyrilDieumegard" rel="noopener noreferrer">Cyril Dieumegard</a>,
-          an independent macOS builder focused on private, local-first AI tools.
-        </p>
+        <p class="requirements">Free <span>·</span> macOS 14+ <span>·</span> Local model required</p>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/CyrilDieumegard/Qelvora" rel="noopener noreferrer">GitHub</a>
-        <a href="/blog/">Blog</a>
-        <a href="/llms.txt">LLMs.txt</a>
-        <a href="/appcast.xml">Appcast</a>
-        <a href="https://github.com/CyrilDieumegard/Qelvora/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>
+      <section id="demo" class="example" aria-label="Recorded correction and translation" data-placement="demo">
+    <div class="window-bar">
+      <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora
+    </div>
+    <div class="example-body">
+      <div class="example-toolbar js-only">
+        <div role="group" aria-label="Example action">
+          <button type="button" data-mode="correct" aria-pressed="true"><svg class="icon icon-pencil" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 5-1.5L21 6.4a2.7 2.7 0 0 0-3.8-3.8L4.4 15.7 3 21ZM14 6l3.8 3.8M12 21h9"/></svg>Correct</button>
+          <button type="button" data-mode="translate" aria-pressed="false"><svg class="icon icon-languages" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h12M7 2v3m4 0c-1 5-4.5 10-9 12m2-9c2 4 4 6 7.5 8M12 22l5-13 5 13m-8.5-4h7"/></svg>Translate</button>
+        </div>
+        <label class="language">
+          <span class="sr-only">Original language</span>
+          <select id="example-language">
+            <option value="en">English</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+          <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
       </div>
-    </footer>
-  </body>
+      <div class="passage original">
+        <h2 id="source-title">Original</h2>
+        <p id="source-line">The meeting <mark>start</mark> at 2 pm. Please bring your notes.</p>
+      </div>
+      <div class="passage result">
+        <div class="result-heading">
+          <h2><svg class="icon icon-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg><span id="result-title">Corrected</span></h2>
+          <button type="button" class="js-only" data-copy="result"><svg class="icon icon-copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="12" height="15" rx="2"/><path d="M5 17H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Copy</span></button>
+        </div>
+        <p id="result-line" aria-live="polite" aria-atomic="true">The meeting <mark>starts</mark> at 2 pm. Please bring your notes.</p>
+      </div>
+      <p class="caption">Recorded example · Qwen3 4B Instruct</p>
+    </div>
+    <template id="example-en"><p>The meeting <mark>start</mark> at 2 pm. Please bring your notes.</p><p>The meeting <mark>starts</mark> at 2 pm. Please bring your notes.</p><p lang="fr">La réunion commence à 14 heures. Veuillez apporter vos notes.</p></template>
+    <template id="example-fr"><p>Je vous <mark>envoi</mark> les documents avant <span class="unit">14 h.</span></p><p>Je vous <mark>envoie</mark> les documents avant <span class="unit">14 h.</span></p><p lang="en">I'm sending you the documents before 2 p.m.</p></template>
+  </section>
+    </div>
+  </div>
+    <section class="container workflow" id="workflow" aria-labelledby="how-title" data-fast-scroll="scroll_to_why">
+    <h2 id="how-title">Three ways to start.</h2>
+    <div class="methods" id="why">
+      <div id="local-spell-checker" data-fast-scroll="scroll_to_local_spell_checker">
+        <svg class="icon icon-write" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H5a3 3 0 0 0-3 3v13a2 2 0 0 0 2 2h13a3 3 0 0 0 3-3v-7M9 16l4-1 9-9a2.75 2.75 0 0 0-4-4l-8 9-1 5Z"/></svg>
+        <h3>Write</h3>
+        <p>Choose Write or translate from the menu bar. Type or paste a draft without granting capture permissions.</p>
+      </div>
+      <div>
+        <svg class="icon icon-cursor" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="1" fill="currentColor" opacity=".14" stroke="none"/><path d="M3 2h6M6 2v20m-3 0h6"/></svg>
+        <h3>Correct a selection</h3>
+        <p>Highlight text and choose Correct selection. Review the result, then copy it or use Replace selection if available.</p>
+      </div>
+      <div id="screen-text" data-placement="discord_ocr" data-fast-scroll="scroll_to_screen_text">
+        <svg class="icon icon-screen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V4a2 2 0 0 1 2-2h3m10 0h3a2 2 0 0 1 2 2v3M2 17v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3"/></svg>
+        <h3>Read the screen</h3>
+        <p>With Screen Recording enabled, press <kbd aria-label="Option">⌥</kbd> <kbd>Space</kbd> and drag around the text. Review and copy the result.</p>
+      </div>
+    </div>
+    <div class="privacy" id="privacy" data-placement="privacy">
+      <h3><svg class="icon icon-lock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>What stays on your Mac?</h3>
+      <p>Qelvora checks your local model before sending it text. History is off by default. Save up to 20 corrections in Settings → History.</p>
+      <a class="text-link" href="/blog/private-ai-writing-assistant-macos/">Privacy guide <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+    <section class="installation" id="download" aria-labelledby="setup-title" data-placement="release" data-fast-scroll="scroll_to_download">
+    <div class="container installation-grid">
+      <div class="release">
+        <h2 id="setup-title">Set up Qelvora.</h2>
+        <span class="download-action adaptive">
+    <a class="button download" href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer"><img src="/assets/logo-apple.svg" width="24" height="24" alt="">Download for Mac</a>
+    <button type="button" class="button transfer" data-copy="mac"><svg class="icon icon-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M14 5l1-1a4.24 4.24 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6 0M10 19l-1 1a4.24 4.24 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg><span>Copy Mac link</span></button>
+  </span>
+        <p>v0.1.28 · 5.7 MB · Apple silicon and Intel</p>
+        <p>Signed and notarized · Sparkle updates</p>
+        <p><a href="https://github.com/CyrilDieumegard/Qelvora/blob/v0.1.28/LICENSE">MIT license</a> · <a href="https://github.com/CyrilDieumegard/Qelvora/tree/v0.1.28">Source code</a></p>
+        <details>
+          <summary>Direct DMG and verification <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <a href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer" data-placement="release_details">Download Qelvora 0.1.28 (.dmg) <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <p>Signed with the Apple Developer ID of Cyril Dieumegard (923MBLC4X4).</p>
+          <p>Compare the SHA-256 checksum of the unopened disk image with the one below.</p>
+          <code>shasum -a 256 ~/Downloads/Qelvora-0.1.28.dmg</code>
+          <code id="checksum-line">c0ca151a541916258e0af9662703507e8003543b077abfe360413fbbd0de4820</code>
+          <button class="text-link js-only" type="button" data-copy="checksum"><svg class="icon icon-copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="12" height="15" rx="2"/><path d="M5 17H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Copy checksum</span></button>
+          <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">View release on GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details>
+      </div>
+      <ol id="stack" data-fast-scroll="scroll_to_stack">
+        <li>
+          <h3>Start Ollama</h3>
+          <p>Install <a href="https://ollama.com/download/mac">Ollama for Mac</a>. Open it and leave it running so Qelvora can use your local model.</p>
+        </li>
+        <li>
+          <h3>Open Qelvora</h3>
+          <p>Open the DMG, drag Qelvora to Applications and launch it there. Choose Start here from the feather menu.</p>
+        </li>
+        <li>
+          <h3>Try a local model</h3>
+          <p>Choose an installed model or download the suggested one (about 1.9–2.5 GB). Then click Correct sample. <a href="/blog/ollama-setup-writing-assistant-macos/">Setup help</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+    <section class="container reading" id="learn" data-fast-scroll="scroll_to_blog_guides" data-placement="guides" aria-labelledby="reading-title">
+    <div class="section-heading">
+      <h2 id="reading-title">Writing guides.</h2>
+      <a class="text-link" href="/blog/">All guides <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <ul class="guide-list">
+      <li><a href="/blog/best-local-llms-for-writing/"><span>Models</span><strong>Choosing a local model for writing</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li><a href="/blog/local-grammar-checker-macos/"><span>Proofreading</span><strong>A grammar checker that runs on your Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li><a href="/blog/local-ai-translation-macos/"><span>Translation</span><strong>Translate a message without losing the tone</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+    </ul>
+  </section>
+  <section class="container faq" id="faq" data-placement="faq" data-fast-scroll="scroll_to_faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Common questions.</h2>
+    <div>
+      <details><summary>Can I use it offline?<span aria-hidden="true"></span></summary><p>Yes. Download Qelvora, Ollama and a local writing model first. Once the model is on your Mac, keep Ollama running and try a correction with Wi-Fi off. Model downloads and software updates need a connection.</p></details>
+      <details><summary>Does Qelvora work on Windows?<span aria-hidden="true"></span></summary><p>Qelvora runs on macOS 14 or later. On Windows, Linux or a phone, choose Copy Mac link at the top and open that link on your Mac. The disk image cannot be installed on a PC.</p></details>
+      <details><summary>What can Qelvora read?<span aria-hidden="true"></span></summary><p>Write or translate uses text you type or paste. Correct selection uses Accessibility without the clipboard by default. If an app hides the text, see the <a href="/blog/macos-text-correction-workflow-any-app/">capture options</a>. Qelvora reads a screen area only when you request it. Screen Recording lets Qelvora recognize text in a rectangle, including in <a href="/blog/local-discord-spell-checker-macos/">Discord</a>.</p></details>
+      <details><summary>Which languages can I translate into?<span aria-hidden="true"></span></summary><p>Choose English, French, Spanish, German, Italian, Chinese or Japanese in the translation menu. Language quality depends on the model. Check names, tone and deadlines before you send.</p></details>
+      <details><summary>What if Ollama can’t connect?<span aria-hidden="true"></span></summary><p>Open Ollama on the same Mac, then choose Start here → Refresh in Qelvora. If there’s no writing model installed, download one. The <a href="/blog/ollama-setup-writing-assistant-macos/">Ollama setup guide</a> includes a local connection test.</p></details>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer" data-placement="footer">
+    <div class="container footer-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Report an issue <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/blog/correcteur-orthographique-local-llm/" lang="fr">Français</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="sr-only" role="status" id="announcement"></div>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copy manually</h2>
+      <p>Your browser blocked clipboard access. Select and copy the text below.</p>
+      <textarea readonly aria-labelledby="copy-title" rows="3"></textarea>
+      <button class="button">Close</button>
+    </form>
+  </dialog>
+</body>
 </html>

@@ -159,8 +159,11 @@ final class QelvoraServicesTests: XCTestCase {
     func testBundleVersionIsBumpedForServiceCacheRefresh() throws {
         let bundle = Bundle(for: QelvoraServiceProvider.self)
 
-        XCTAssertEqual(bundle.infoDictionary?["CFBundleShortVersionString"] as? String, "0.1.27")
-        XCTAssertEqual(bundle.infoDictionary?["CFBundleVersion"] as? String, "28")
+        XCTAssertEqual(bundle.infoDictionary?["CFBundleShortVersionString"] as? String, "0.1.28")
+        XCTAssertEqual(bundle.infoDictionary?["CFBundleVersion"] as? String, "29")
+        XCTAssertEqual(bundle.bundleIdentifier, "io.qelvora.Qelvora")
+        XCTAssertEqual(bundle.infoDictionary?["SUFeedURL"] as? String, "https://qelvora.app/appcast.xml")
+        XCTAssertEqual(bundle.infoDictionary?["LSMinimumSystemVersion"] as? String, "14.0")
     }
 
     func testQelvoraURLSchemeIsDeclaredForUserServiceWorkflow() throws {
@@ -180,6 +183,28 @@ final class QelvoraServicesTests: XCTestCase {
         XCTAssertEqual(service["NSMessage"] as? String, "runWorkflowAsService")
         XCTAssertEqual((service["NSMenuItem"] as? [String: String])?["default"], "Correct with Qelvora")
         XCTAssertEqual(service["NSSendTypes"] as? [String], ["public.utf8-plain-text"])
+    }
+
+    func testAutomaticServiceMigrationOnlyTouchesUneditedLegacyWorkflow() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let resources = dir.appendingPathComponent("Contents/Resources")
+        try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+        let url = resources.appendingPathComponent("document.wflow")
+        let info = UserServicesInstaller.Diagnostic(
+            servicesDirectoryPath: dir.path, workflowPath: dir.path, workflowExists: true,
+            infoPlistIsValid: true, documentWorkflowExists: true, lastModified: nil
+        )
+        func needsMigration(_ document: [String: Any]) throws -> Bool {
+            let data = try PropertyListSerialization.data(fromPropertyList: document, format: .xml, options: 0)
+            try data.write(to: url)
+            return UserServicesInstaller.shouldInstallOnLaunch(info)
+        }
+        var old = UserServicesInstaller.legacyDocumentWorkflow()
+        XCTAssertTrue(try needsMigration(old))
+        old["customProperty"] = "a manual edit"
+        XCTAssertFalse(try needsMigration(old))
+        XCTAssertFalse(try needsMigration(UserServicesInstaller.documentWorkflow()))
     }
 
     func testDefaultHotkeyUsesReadableTextInsteadOfKeyboardGlyphs() {

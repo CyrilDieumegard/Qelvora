@@ -37,20 +37,33 @@ struct ScreenRegionSelection: Equatable {
 @MainActor
 final class ScreenRegionSelector {
     private var activeSession: ScreenRegionSelectionSession?
+    private var sessionID: UUID?
 
     func selectRegion() async -> ScreenRegionSelection? {
         guard activeSession == nil else {
             return nil
         }
 
-        return await withCheckedContinuation { continuation in
-            let session = ScreenRegionSelectionSession { [weak self] selection in
-                self?.activeSession = nil
-                continuation.resume(returning: selection)
+        let id = UUID()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                guard !Task.isCancelled else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                let session = ScreenRegionSelectionSession { [weak self] selection in
+                    self?.sessionID = nil
+                    self?.activeSession = nil
+                    continuation.resume(returning: selection)
+                }
+                sessionID = id
+                activeSession = session
+                session.start()
             }
-
-            activeSession = session
-            session.start()
+        } onCancel: {
+            Task { @MainActor [weak self] in
+                if self?.sessionID == id { self?.activeSession?.cancel() }
+            }
         }
     }
 }
@@ -129,6 +142,8 @@ private final class ScreenRegionSelectionSession {
         NSCursor.crosshair.push()
         didPushCursor = true
     }
+
+    func cancel() { finish(with: nil) }
 
     private func finish(with selection: ScreenRegionSelection?) {
         guard !isFinished else {

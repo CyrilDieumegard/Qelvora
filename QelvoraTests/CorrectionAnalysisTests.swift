@@ -2,6 +2,27 @@ import XCTest
 @testable import Qelvora
 
 final class CorrectionAnalysisTests: XCTestCase {
+    func testReviewChecksWarnWhenNumbersLinksOrRecipientsChange() {
+        XCTAssertNotNil(WritingChecks.warning(original: "Send 3.15", output: "Send 315"))
+        XCTAssertNotNil(WritingChecks.warning(original: "Ref 55 at 8", output: "Ref 58 at 5"))
+        XCTAssertNotNil(WritingChecks.warning(original: "https://example.com/path", output: "https://example.com/new"))
+        XCTAssertNotNil(WritingChecks.warning(original: "hello@example.com", output: "new@example.com"))
+        XCTAssertNotNil(WritingChecks.warning(original: "@person", output: "@reader"))
+        XCTAssertNil(WritingChecks.warning(original: "Go to https://example.com", output: "See https://example.com."))
+        XCTAssertNil(WritingChecks.warning(original: "Je vous envoi avant 14 h.", output: "Je vous envoie avant 14 h."))
+    }
+
+    func testEquivalentClockFormatsDoNotTriggerFalseWarnings() {
+        XCTAssertNil(WritingChecks.warning(original: "À 14 h.", output: "At 2 p.m."))
+        XCTAssertNil(WritingChecks.warning(original: "at 2 pm", output: "à 14 heures"))
+        XCTAssertNil(WritingChecks.warning(original: "At 2:30 PM.", output: "À 14 h 30."))
+        XCTAssertNil(WritingChecks.warning(original: "at 12 am", output: "à 0 h"))
+        XCTAssertNil(WritingChecks.warning(original: "at 12 pm", output: "à 12 h"))
+        XCTAssertNotNil(WritingChecks.warning(original: "At 2 pm", output: "At 2 am"))
+        XCTAssertNotNil(WritingChecks.warning(original: "At 2 pm", output: "À 15 heures"))
+        XCTAssertNotNil(WritingChecks.warning(original: "24 boxes at 2 pm", output: "42 boîtes à 14 h"))
+    }
+
     func testCountsWordsFromCorrectedText() {
         let analysis = CorrectionAnalysis(
             sourceText: "je repousse le moment d'ecrire",

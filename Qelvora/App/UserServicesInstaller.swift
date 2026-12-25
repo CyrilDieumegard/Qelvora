@@ -43,7 +43,6 @@ enum UserServicesInstaller {
     }
 
     private static let workflowName = "Correct with Qelvora.workflow"
-    private static let legacyWorkflowName = "Corriger avec Qelvora.workflow"
     private static let serviceDisplayName = "Correct with Qelvora"
     private static let serviceBundleIdentifier = "io.qelvora.Qelvora.CorrectService"
     private static let lsregisterPath = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
@@ -70,16 +69,10 @@ enum UserServicesInstaller {
         }
 
         let workflowURL = servicesURL.appendingPathComponent(workflowName, isDirectory: true)
-        let legacyWorkflowURL = servicesURL.appendingPathComponent(legacyWorkflowName, isDirectory: true)
         let contentsURL = workflowURL.appendingPathComponent("Contents", isDirectory: true)
         let resourcesURL = contentsURL.appendingPathComponent("Resources", isDirectory: true)
 
         do {
-            if workflowName != legacyWorkflowName,
-               fileManager.fileExists(atPath: legacyWorkflowURL.path) {
-                try? fileManager.removeItem(at: legacyWorkflowURL)
-            }
-
             try fileManager.createDirectory(at: resourcesURL, withIntermediateDirectories: true)
             try writePlist(infoPlist(), to: contentsURL.appendingPathComponent("Info.plist"))
             try writePlist(documentWorkflow(), to: resourcesURL.appendingPathComponent("document.wflow"))
@@ -157,13 +150,36 @@ enum UserServicesInstaller {
         ]
     }
 
-    static func documentWorkflow() -> [String: Any] {
-        let command = """
+    // Only refresh the workflow we shipped. Preserve renamed and edited
+    // Automator actions until the user explicitly chooses Repair.
+    static func shouldInstallOnLaunch(_ diagnostic: Diagnostic) -> Bool {
+        guard diagnostic.workflowExists else { return true }
+        guard diagnostic.isHealthy else { return false }
+        let url = URL(fileURLWithPath: diagnostic.workflowPath)
+            .appendingPathComponent("Contents/Resources/document.wflow")
+        guard let data = try? Data(contentsOf: url),
+              let workflow = try? PropertyListSerialization.propertyList(from: data, format: nil) as? NSDictionary
+        else { return false }
+        return workflow.isEqual(to: legacyDocumentWorkflow())
+    }
+
+    static func legacyDocumentWorkflow() -> [String: Any] {
+        document(command: """
         tmp="${TMPDIR:-/tmp}/qelvora-service-$(/usr/bin/uuidgen).txt"
         /bin/cat > "$tmp"
         /usr/bin/open "qelvora://correct-file?path=$tmp"
-        """
+        """)
+    }
 
+    static func documentWorkflow() -> [String: Any] {
+        document(command: """
+        umask 077
+        tmp="${TMPDIR:-/tmp}/qelvora-service-$(/usr/bin/uuidgen).txt"
+        /bin/cat > "$tmp" && /usr/bin/open "qelvora://correct-file?path=$tmp" || /bin/rm -f "$tmp"
+        """)
+    }
+
+    private static func document(command: String) -> [String: Any] {
         return [
             "actions": [
                 [
@@ -339,5 +355,36 @@ enum UserServicesInstaller {
         } catch {
             return false
         }
+    }
+}
+
+/// Only accept the one-use file produced by our macOS Services workflow.
+enum ServiceHandoff {
+    static func consume(_ url: URL, directory: URL = FileManager.default.temporaryDirectory) -> String? {
+        guard url.scheme == "qelvora", url.host == "correct-file", url.path.isEmpty,
+              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+              items.count == 1, items.first?.name == "path", let path = items.first?.value,
+              path.hasPrefix("/"), !path.contains("\0") else { return nil }
+
+        let file = URL(fileURLWithPath: path)
+        let name = file.lastPathComponent
+        let prefix = "qelvora-service-"
+        guard name.hasPrefix(prefix), name.hasSuffix(".txt"),
+              UUID(uuidString: String(name.dropFirst(prefix.count).dropLast(4))) != nil,
+              file.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL.path
+                == directory.resolvingSymlinksInPath().standardizedFileURL.path else { return nil }
+
+        let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        guard fd >= 0 else { return nil }
+        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+        defer { try? handle.close() }
+        var metadata = stat()
+        let limit = 1_048_576
+        guard fstat(fd, &metadata) == 0, metadata.st_uid == getuid(),
+              metadata.st_mode & S_IFMT == S_IFREG, metadata.st_nlink == 1 else { return nil }
+        // Unlink before reading. The open handle remains valid until closed.
+        guard unlink(file.path) == 0, metadata.st_size <= limit,
+              let data = try? handle.read(upToCount: limit + 1), data.count <= limit else { return nil }
+        return String(data: data, encoding: .utf8)
     }
 }

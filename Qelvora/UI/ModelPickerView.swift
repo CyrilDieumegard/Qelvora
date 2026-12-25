@@ -10,13 +10,22 @@ struct ModelPickerView: View {
                 ollamaSetupNotice
             }
 
+            HStack {
+                ReadinessBadge(models: appState.modelManager, coordinator: appState.coordinator)
+                Spacer()
+                RefreshModelsButton(models: appState.modelManager)
+            }
+            if let name = appState.modelManager.downloadingModelName {
+                ModelProgressView(models: appState.modelManager, name: name)
+            }
             Picker("Active model", selection: modelSelection) {
                 ForEach(appState.modelManager.availableModels) { model in
-                    Text(model.displayName).tag(model.name)
+                    Text(model.menuTitle(installedModelNames: appState.modelManager.installedModelNames)).tag(model.name)
                 }
             }
+            .disabled(appState.modelManager.downloadingModelName != nil || appState.coordinator.isProcessing)
 
-            Text(appState.modelManager.hardwareSummary)
+            Text("\(appState.modelManager.hardwareSummary) · Download sizes are estimates and can vary with the Ollama version.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -25,10 +34,9 @@ struct ModelPickerView: View {
                     .textFieldStyle(.roundedBorder)
 
                 Button("Use") {
-                    appState.modelManager.addCustomModel(named: customModelName)
-                    customModelName = ""
+                    if appState.modelManager.addCustomModel(named: customModelName) { customModelName = "" }
                 }
-                .disabled(customModelName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .disabled(customModelName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || appState.modelManager.downloadingModelName != nil || appState.coordinator.isProcessing)
             }
 
             Divider()
@@ -36,8 +44,15 @@ struct ModelPickerView: View {
             ForEach(appState.modelManager.availableModels) { model in
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(model.displayName)
-                            .font(.system(size: 13, weight: .medium))
+                        HStack(spacing: 6) {
+                            Text(model.displayName)
+                                .font(.system(size: 13, weight: .medium))
+                            if model.name == appState.modelManager.selectedModelName && appState.modelManager.isReady {
+                                Text("Active").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+                            } else if model.name == appState.modelManager.recommendedModel?.name {
+                                Text("Suggested").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            }
+                        }
                         Text(model.detail)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -46,10 +61,19 @@ struct ModelPickerView: View {
                     Spacer()
 
                     if appState.modelManager.installedModelNames.contains(model.name) {
-                        Label("Installed", systemImage: "checkmark.circle")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                        if model.name == appState.modelManager.selectedModelName {
+                            Label("Installed", systemImage: "checkmark.circle")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.green)
+                        } else {
+                            Button("Use") { appState.modelManager.selectModel(named: model.name) }
+                                .accessibilityLabel("Use \(model.displayName)")
+                                .disabled(appState.modelManager.downloadingModelName != nil || appState.coordinator.isProcessing)
+                        }
                     } else if model.isDownloadable {
+                        if let size = model.downloadSize {
+                            Text(size).font(.caption).foregroundStyle(.secondary)
+                        }
                         Button {
                             Task {
                                 await appState.modelManager.download(model: model)
@@ -57,7 +81,7 @@ struct ModelPickerView: View {
                         } label: {
                             Label("Download", systemImage: "arrow.down.circle")
                         }
-                        .disabled(appState.modelManager.downloadingModelName != nil)
+                        .disabled(appState.modelManager.downloadingModelName != nil || !appState.modelManager.isOllamaAvailable || appState.coordinator.isProcessing)
                     } else {
                         Text("Custom")
                             .font(.caption.weight(.semibold))
@@ -94,19 +118,12 @@ struct ModelPickerView: View {
                 .buttonStyle(.borderedProminent)
 
                 Button {
-                    appState.openOllamaOrDownloadPage()
+                    Task { await appState.connectOllama() }
                 } label: {
                     Label("Open Ollama", systemImage: "play.circle")
                 }
 
-                Button {
-                    Task {
-                        await appState.modelManager.refreshInstalledModels()
-                    }
-                } label: {
-                    Label("Refresh", systemImage: "arrow.clockwise")
-                }
-                .disabled(appState.modelManager.isRefreshing)
+
             }
             .controlSize(.small)
         }

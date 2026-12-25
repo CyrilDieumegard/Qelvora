@@ -1,22 +1,77 @@
 import AppKit
 import CoreServices
+#if !QELVORA_PREVIEW
 import Sparkle
+#endif
 
+enum QelvoraRuntime {
+    // The optional local preview has its own preferences and never competes
+    // with the installed app for macOS Services, Sparkle or the global hotkey.
+    static let isPreview = Bundle.main.bundleIdentifier == "io.qelvora.Qelvora.Preview"
+    static let name = isPreview ? "Qelvora Preview" : "Qelvora"
+
+    static var isTestHost: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil || NSClassFromString("XCTestCase") != nil
+        #else
+        false
+        #endif
+    }
+}
+
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private let serviceProvider = QelvoraServiceProvider()
-    private let updaterController = SPUStandardUpdaterController(
+    @MainActor private(set) lazy var appState = AppState()
+    @MainActor private lazy var serviceProvider = QelvoraServiceProvider { [weak self] text, source in
+        Task { @MainActor in
+            await self?.appState.coordinator.receiveServiceText(text, sourceApplication: source)
+        }
+    }
+    #if !QELVORA_PREVIEW
+    private lazy var updaterController = SPUStandardUpdaterController(
         startingUpdater: true,
         updaterDelegate: nil,
         userDriverDelegate: nil
     )
+    #endif
     private var didRegisterServicesProvider = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-        registerURLHandler()
+        guard !QelvoraRuntime.isTestHost else { return }
+        _ = appState
+        guard !QelvoraRuntime.isPreview else { return }
+        #if !QELVORA_PREVIEW
+        _ = updaterController
         registerUpdateHandler()
+        #endif
+        registerURLHandler()
         prepareServicesRegistration()
-        _ = UserServicesInstaller.installOrRefresh()
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard !QelvoraRuntime.isTestHost else { return .terminateNow }
+        return Self.terminationReply(for: appState.coordinator) {
+            CorrectionResultPanel.confirmDiscard(quitting: true)
+        }
+    }
+
+    static func terminationReply(
+        for coordinator: CorrectionCoordinator, confirmDiscard: () -> Bool
+    ) -> NSApplication.TerminateReply {
+        if coordinator.hasUnsavedDraft && !confirmDiscard() { return .terminateCancel }
+        coordinator.close()
+        return .terminateNow
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        guard !QelvoraRuntime.isTestHost else { return false }
+        if appState.coordinator.session != nil {
+            CorrectionResultPanel.show(coordinator: appState.coordinator)
+        } else {
+            appState.showSettingsWindow(tab: .setup)
+        }
+        return true
     }
 
     private func registerURLHandler() {
@@ -40,6 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.post(name: .qelvoraOpenURL, object: url)
     }
 
+    #if !QELVORA_PREVIEW
     private func registerUpdateHandler() {
         NotificationCenter.default.addObserver(
             self,
@@ -53,18 +109,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updaterController.checkForUpdates(sender)
     }
 
-    private func prepareServicesRegistration() {
+    #endif
+
+    @MainActor private func prepareServicesRegistration() {
         let bundleURL = Bundle.main.bundleURL
         let bundleVersion = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "unknown"
         let defaultsKey = "lastServiceRegistrationRepairBuild"
 
-        guard UserDefaults.standard.string(forKey: defaultsKey) != bundleVersion else {
-            registerServicesProviderIfNeeded()
-            return
-        }
+        registerServicesProviderIfNeeded()
+        guard UserDefaults.standard.string(forKey: defaultsKey) != bundleVersion else { return }
 
         DispatchQueue.global(qos: .utility).async {
             ServiceRegistrationRepair.repair(currentBundleURL: bundleURL)
+            // Avoid child processes, filesystem writes and a pasteboard server
+            // refresh on every launch. A manual repair is available in Settings.
+            if UserServicesInstaller.shouldInstallOnLaunch(UserServicesInstaller.diagnostics()) {
+                _ = UserServicesInstaller.installOrRefresh()
+            }
 
             DispatchQueue.main.async { [weak self] in
                 UserDefaults.standard.set(bundleVersion, forKey: defaultsKey)
@@ -73,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func registerServicesProviderIfNeeded() {
+    @MainActor private func registerServicesProviderIfNeeded() {
         guard !didRegisterServicesProvider else {
             NSUpdateDynamicServices()
             return

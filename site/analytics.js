@@ -1,121 +1,86 @@
-(function () {
+(() => {
+  'use strict';
+  // Keep localhost, branch previews and QA out of the production property.
+  if (location.hostname !== 'qelvora.app' || navigator.webdriver) return;
   window.datafast = window.datafast || function () {
     window.datafast.q = window.datafast.q || [];
     window.datafast.q.push(arguments);
   };
+  const script = document.createElement('script');
+  script.src = 'https://datafa.st/js/script.js';
+  script.async = true;
+  script.dataset.websiteId = 'dfid_W7eRzb8fvbMBhDLkI1X2d';
+  script.dataset.domain = 'qelvora.app';
+  document.head.append(script);
 
-  var downloadPattern = /Qelvora-([0-9.]+)\.dmg/i;
-
-  function goal(name, params) {
+  const platform = document.documentElement.dataset.platform || 'other';
+  const page = new URL(document.querySelector('link[rel="canonical"]').href).pathname;
+  const guidePath = /^\/blog\/[a-z0-9-]{1,100}\/$/;
+  const releasePath = /^\/CyrilDieumegard\/Qelvora\/releases\/(?:download\/v([\d.]+)|latest\/download)\/Qelvora-([\d.]+)\.dmg$/;
+  const placement = node => node.closest('[data-placement]')?.dataset.placement || 'other';
+  const context = { page_path: page, platform };
+  // Retain the referring guide for the common guide → setup → DMG route.
+  // No persistent identifier, input value, full referrer or URL query is added.
+  if (document.referrer && page === '/') {
     try {
-      window.datafast(name, params || {});
-    } catch (_) {
-      // Analytics should never block navigation.
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === location.origin && guidePath.test(referrer.pathname)) {
+        context.previous_guide = referrer.pathname;
+      }
+    } catch { /* A missing referrer is fine. */ }
+  }
+
+  function goal(name, fields = {}) {
+    try {
+      window.datafast(name, { ...context, ...fields });
+    } catch { /* Analytics must never interfere with the action. */ }
+  }
+
+  function trackLink(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const target = new URL(link.href);
+    const fields = { placement: placement(link), link_text: link.textContent.trim().replace(/\s+/g, ' ').slice(0, 120) };
+    if (target.origin === 'https://github.com') {
+      const match = releasePath.exec(target.pathname);
+      if (match && (!match[1] || match[1] === match[2])) {
+        goal('download_clicked', { ...fields, version: match[2] });
+      } else if (target.pathname.startsWith('/CyrilDieumegard/Qelvora')) {
+        goal('github_clicked', { ...fields, href: target.origin + target.pathname });
+      }
+    } else if (target.origin === 'https://ollama.com') {
+      goal('ollama_clicked', { ...fields, href: target.origin + target.pathname });
+    } else if (target.origin === location.origin) {
+      // The French guide has its own installation section in the same article.
+      const localSetup = target.pathname === page && target.hash === '#installation';
+      if ((target.pathname === '/' && target.hash === '#download') || localSetup) {
+        goal('setup_opened', fields);
+      } else if (target.pathname !== page && guidePath.test(target.pathname)) {
+        goal('blog_article_clicked', { ...fields, href: target.pathname });
+      }
     }
   }
+  // Let the browser handle navigation, shortcuts and download prompts normally.
+  document.addEventListener('click', trackLink);
+  document.addEventListener('auxclick', trackLink);
+  document.addEventListener('qelvora:copied', event => {
+    const { type, placement } = event.detail;
+    if (type === 'mac') goal('mac_link_copied', { placement });
+    if (type === 'result') goal('example_copied', { placement });
+  });
+  document.addEventListener('qelvora:example', event => {
+    const { mode, source } = event.detail;
+    goal('example_changed', { mode, source });
+  });
 
-  function placementFor(link) {
-    if (link.closest(".site-header")) return "nav";
-    if (link.closest(".hero")) return "hero";
-    if (link.closest(".ocr-section")) return "discord_ocr";
-    if (link.closest(".video-section")) return "demo";
-    if (link.closest(".release-section")) return "release";
-    if (link.closest(".article-cta")) return "article_cta";
-    if (link.closest(".site-footer")) return "footer";
-    return "unknown";
-  }
-
-  function trackDownload(event) {
-    var link = event.currentTarget;
-    var href = link.href;
-    var versionMatch = href.match(downloadPattern);
-    var params = {
-      version: versionMatch ? versionMatch[1] : "latest",
-      page_path: window.location.pathname,
-      placement: placementFor(link),
-      link_text: (link.textContent || "").trim().slice(0, 120)
-    };
-
-    goal("download_clicked", params);
-
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") {
-      return;
-    }
-
-    event.preventDefault();
-    window.setTimeout(function () {
-      window.location.href = href;
-    }, 120);
-  }
-
-  function trackSimpleClick(name, link) {
-    goal(name, {
-      page_path: window.location.pathname,
-      link_text: (link.textContent || "").trim().slice(0, 120),
-      href: link.getAttribute("href") || ""
-    });
-  }
-
-  function bind() {
-    document.querySelectorAll('a[href*="/releases/latest/download/Qelvora-"]').forEach(function (link) {
-      link.addEventListener("click", trackDownload);
-      link.setAttribute("data-analytics-goal", "download_clicked");
-    });
-
-    document.querySelectorAll('a[href*="github.com/CyrilDieumegard/Qelvora"]').forEach(function (link) {
-      if (link.href.indexOf("/releases/latest/download/") !== -1) return;
-      link.addEventListener("click", function () {
-        trackSimpleClick("github_clicked", link);
-      });
-    });
-
-    document.querySelectorAll(".article-card[href]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        trackSimpleClick("blog_article_clicked", link);
-      });
-    });
-
-    document.querySelectorAll(".ocr-guide-link[href]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        trackSimpleClick("discord_ocr_guide_clicked", link);
-      });
-    });
-
-    document.querySelectorAll(".product-hunt-badge[href]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        trackSimpleClick("product_hunt_clicked", link);
-      });
-      link.setAttribute("data-analytics-goal", "product_hunt_clicked");
-    });
-
-    var screenTextSection = document.querySelector("#screen-text");
-    if (screenTextSection && "IntersectionObserver" in window) {
-      var screenTextViewed = false;
-      var observer = new IntersectionObserver(function (entries) {
-        if (screenTextViewed || !entries.some(function (entry) { return entry.isIntersecting; })) return;
-        screenTextViewed = true;
-        goal("discord_ocr_section_viewed", { page_path: window.location.pathname });
-        observer.disconnect();
-      }, { threshold: 0.35 });
-      observer.observe(screenTextSection);
-    }
-
-    document.querySelectorAll("video[data-analytics-video]").forEach(function (video) {
-      var played = false;
-      video.addEventListener("play", function () {
-        if (played) return;
-        played = true;
-        goal("product_video_played", {
-          page_path: window.location.pathname,
-          video_id: video.getAttribute("data-analytics-video") || "product_demo"
-        });
-      });
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bind);
-  } else {
-    bind();
+  const screen = document.getElementById('screen-text');
+  if (screen && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.35)) return;
+      goal('discord_ocr_section_viewed');
+      observer.disconnect();
+    }, { threshold: 0.35 });
+    observer.observe(screen);
   }
 })();

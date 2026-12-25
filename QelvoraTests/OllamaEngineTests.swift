@@ -3,6 +3,19 @@ import XCTest
 @testable import Qelvora
 
 final class OllamaEngineTests: XCTestCase {
+    func testBilingualCorrectionKeepsFrenchAndEnglishPunctuationSeparate() {
+        let input = "Est-ce que tu viens ? See you tomorrow!"
+        XCTAssertEqual(OllamaEngine.finishWriting("Est-ce que tu viens ? See you tomorrow !", original: input, mode: .correction), input)
+        XCTAssertEqual(OllamaEngine.finishWriting("Où est le train ?", original: "Ou est le train?", mode: .correction), "Où est le train ?")
+    }
+
+    func testPlayfulDoesNotAddEmojiUnlessRequestedByTheDraft() {
+        let playful = "Hi Tess, it’s ready! 🚀 Could you send it? 😊"
+        XCTAssertEqual(OllamaEngine.finishWriting(playful, original: "It is ready.", mode: .playful), "Hi Tess, it’s ready! Could you send it?")
+        XCTAssertEqual(OllamaEngine.finishWriting(playful, original: "Ready! 🚀", mode: .playful), playful)
+        XCTAssertEqual(OllamaEngine.finishWriting("Version 1.23", original: "v1.23", mode: .playful), "Version 1.23")
+    }
+
     override func tearDown() {
         MockURLProtocol.requestHandler = nil
         super.tearDown()
@@ -23,6 +36,8 @@ final class OllamaEngineTests: XCTestCase {
             XCTAssertTrue(prompt.contains("<text>"))
             XCTAssertTrue(prompt.contains("</text>"))
             XCTAssertEqual(json?["stream"] as? Bool, false)
+            XCTAssertEqual(json?["truncate"] as? Bool, false)
+            XCTAssertEqual(json?["shift"] as? Bool, false)
             XCTAssertEqual(json?["keep_alive"] as? String, "15m")
             XCTAssertNotNil(json?["system"] as? String)
 
@@ -167,6 +182,54 @@ final class OllamaEngineTests: XCTestCase {
         }
     }
 
+    func testRejectsCollapsedOrLoopingCorrectionsEvenWhenGenerationFinished() async throws {
+        for (source, output) in [
+            ("It work.", "2"),
+            ("Je sui ici", "x"),
+            ("Please send the notes.", String(repeating: "Please send the notes.\n", count: 10)),
+            ("Merci pour le retour", "Merci ! Merci, merci. MERCI ! Merci !"),
+            ("你好朋友", String(repeating: "你好朋友", count: 5))
+        ] {
+            let engine = engineReturning(output)
+            do {
+                _ = try await engine.correct(text: source, model: "qwen2.5:3b")
+                XCTFail("Expected an implausible correction for \(source)")
+            } catch let error as CorrectionEngineError {
+                XCTAssertEqual(error, .implausibleCorrection)
+            }
+        }
+    }
+
+    func testAcceptsShortTextsAndRepetitionAlreadyInTheDraft() async throws {
+        for (source, output) in [
+            ("2", "2"), ("a", "à"), ("ok", "OK."), ("👍", "👍"), ("…", "…"),
+            ("oui oui oui oui oui", "Oui, oui, oui, oui, oui !"),
+            ("go go go!", "Go, go, go!")
+        ] {
+            let actual = try await engineReturning(output).correct(text: source, model: "qwen2.5:3b")
+            XCTAssertEqual(actual, output)
+        }
+    }
+
+    func testShorteningAndTranslationCanBeMuchShorterThanTheOriginal() async throws {
+        let source = "Yes, I agree, and I am absolutely in agreement with you."
+        let shorter = try await engineReturning("Yes.").correct(text: source, model: "qwen2.5:3b", mode: .concise)
+        XCTAssertEqual(shorter, "Yes.")
+        let translated = try await engineReturning("承知しました。").translate(
+            text: "I understand and acknowledge your request.", model: "qwen2.5:3b", targetLanguage: .japanese
+        )
+        XCTAssertEqual(translated, "承知しました。")
+    }
+
+    private func engineReturning(_ output: String) -> OllamaEngine {
+        MockURLProtocol.requestHandler = { request in
+            let data = try JSONSerialization.data(withJSONObject: ["response": output, "done": true])
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            return (response, data)
+        }
+        return OllamaEngine(baseURL: URL(string: "http://ollama.test")!, session: makeMockSession())
+    }
+
     private func makeMockSession() -> URLSession {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MockURLProtocol.self]
@@ -214,6 +277,14 @@ final class MockURLProtocol: URLProtocol {
     }
 
     override func startLoading() {
+        if request.url?.path == "/api/show" {
+            let data = Data(#"{"details":{"format":"gguf"},"capabilities":["completion"]}"#.utf8)
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+            return
+        }
         guard let requestHandler = Self.requestHandler else {
             XCTFail("Request handler is missing")
             return

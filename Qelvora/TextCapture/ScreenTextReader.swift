@@ -14,10 +14,10 @@ struct ScreenTextReader {
     @MainActor
     func text(in selection: ScreenRegionSelection) async throws -> String? {
         guard ScreenCapturePermission.canCaptureScreen else {
-            ScreenCapturePermission.requestAndOpenSettings()
             throw ScreenTextReaderError.screenCapturePermissionMissing
         }
 
+        try Task.checkCancellation()
         let shareableContent = try await SCShareableContent.current
         guard let display = shareableContent.displays.first(where: { $0.displayID == selection.displayID }) else {
             return nil
@@ -36,6 +36,7 @@ struct ScreenTextReader {
         configuration.height = Int(CGDisplayPixelsHigh(selection.displayID))
         configuration.showsCursor = false
 
+        try Task.checkCancellation()
         let image = try await SCScreenshotManager.captureImage(
             contentFilter: contentFilter,
             configuration: configuration
@@ -52,7 +53,9 @@ struct ScreenTextReader {
             return nil
         }
 
+        try Task.checkCancellation()
         let recognizedText = await recognizer.recognizeVisibleText(in: croppedImage)
+        try Task.checkCancellation()
         return recognizedText
             .map(cleanedSelectionOCRText)
             .flatMap { $0.nilIfEmpty }
@@ -61,7 +64,6 @@ struct ScreenTextReader {
     @MainActor
     func selectedTextNearPointer(processIdentifier: pid_t?) async throws -> String? {
         guard ScreenCapturePermission.canCaptureScreen else {
-            ScreenCapturePermission.requestAndOpenSettings()
             throw ScreenTextReaderError.screenCapturePermissionMissing
         }
 

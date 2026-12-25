@@ -1,389 +1,111 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Qelvora Blog - Local spell checker and local AI writing on macOS</title>
-    <meta name="description" content="Guides about local spell checking, local grammar correction, private AI writing, Ollama workflows, and local LLMs for macOS users.">
-    <meta name="robots" content="index,follow,max-image-preview:large">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Qelvora">
-    <meta property="og:title" content="Qelvora Blog - Local spell checker and local AI writing on macOS">
-    <meta property="og:description" content="Guides about local spell checking, local grammar correction, private AI writing, Ollama workflows, and local LLMs for macOS users.">
-    <meta property="og:url" content="https://qelvora.app/blog/">
-    <meta property="og:image" content="https://qelvora.app/assets/qelvora-product-overview.svg">
-    <link rel="canonical" href="https://qelvora.app/blog/">
-    <link rel="icon" href="/assets/qelvora-logo.png">
-    <link rel="stylesheet" href="/styles.css">
-    <script defer data-website-id="dfid_W7eRzb8fvbMBhDLkI1X2d" data-domain="qelvora.app" src="https://datafa.st/js/script.js"></script>
-    <script defer src="/analytics.js"></script>
-    <script type="application/ld+json">{
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "Qelvora Blog",
-      "url": "https://qelvora.app/blog/",
-      "description": "Guides about local spell checking, local grammar correction, private AI writing, Ollama workflows, and local LLMs for macOS users.",
-      "publisher": {
-            "@type": "Organization",
-            "name": "Qelvora",
-            "url": "https://qelvora.app/",
-            "logo": "https://qelvora.app/assets/qelvora-logo.png"
-      },
-      "blogPost": [
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local Discord spell checker for macOS with rectangular OCR",
-                  "url": "https://qelvora.app/blog/local-discord-spell-checker-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Private AI writing for founders on macOS",
-                  "url": "https://qelvora.app/blog/private-ai-writing-for-founders-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local LLM email assistant for Mac",
-                  "url": "https://qelvora.app/blog/local-llm-email-assistant-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Ollama writing assistant setup for macOS",
-                  "url": "https://qelvora.app/blog/ollama-setup-writing-assistant-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Best prompts for local LLM text correction",
-                  "url": "https://qelvora.app/blog/best-prompts-local-llm-text-correction/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI proofreading for customer support teams",
-                  "url": "https://qelvora.app/blog/local-ai-proofreading-for-customer-support/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI for release notes and changelogs",
-                  "url": "https://qelvora.app/blog/local-ai-for-release-notes-changelogs/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Text correction in any macOS app with local AI",
-                  "url": "https://qelvora.app/blog/macos-text-correction-workflow-any-app/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI translation and privacy on macOS",
-                  "url": "https://qelvora.app/blog/local-ai-translation-privacy-guide/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Qwen, DeepSeek, and Gemma for writing on Mac",
-                  "url": "https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local grammar checker vs cloud grammar tools",
-                  "url": "https://qelvora.app/blog/local-grammar-checker-vs-grammarly/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Private AI writing for developers on Mac",
-                  "url": "https://qelvora.app/blog/private-ai-writing-for-developers/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI for notes and meeting summaries on Mac",
-                  "url": "https://qelvora.app/blog/local-ai-notes-meeting-summaries-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local spell checker for French and English on macOS",
-                  "url": "https://qelvora.app/blog/local-spell-checker-french-english-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "AI writing without copy-pasting into the cloud",
-                  "url": "https://qelvora.app/blog/ai-writing-without-copy-paste-cloud/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local LLM writing workflow for small teams",
-                  "url": "https://qelvora.app/blog/local-llm-writing-workflow-small-teams/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Polish coding assistant prompts locally on Mac",
-                  "url": "https://qelvora.app/blog/polish-coding-assistant-prompts-local-ai/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Why an AI writing assistant belongs in the macOS menu bar",
-                  "url": "https://qelvora.app/blog/macos-ai-writing-menu-bar-app/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI writing security checklist for Mac users",
-                  "url": "https://qelvora.app/blog/local-ai-writing-security-checklist/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local spell checker with local LLMs for Mac",
-                  "url": "https://qelvora.app/blog/local-spell-checker-llm-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local grammar checker for macOS",
-                  "url": "https://qelvora.app/blog/local-grammar-checker-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Correcteur orthographique local avec LLM local",
-                  "url": "https://qelvora.app/blog/correcteur-orthographique-local-llm/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Private AI writing assistant for macOS",
-                  "url": "https://qelvora.app/blog/private-ai-writing-assistant-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local Ollama text correction on Mac",
-                  "url": "https://qelvora.app/blog/local-ollama-text-correction/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local LLMs for writing correction",
-                  "url": "https://qelvora.app/blog/best-local-llms-for-writing/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Best Ollama models for writing on Mac",
-                  "url": "https://qelvora.app/blog/best-ollama-models-for-mac-writing/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "AI text correction on macOS without the cloud",
-                  "url": "https://qelvora.app/blog/macos-ai-text-correction-without-cloud/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Private ChatGPT alternative for Mac writing",
-                  "url": "https://qelvora.app/blog/private-chatgpt-alternative-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Local AI translation on macOS",
-                  "url": "https://qelvora.app/blog/local-ai-translation-macos/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "Improve customer support replies with local AI on Mac",
-                  "url": "https://qelvora.app/blog/improve-customer-support-replies-ai-mac/"
-            },
-            {
-                  "@type": "BlogPosting",
-                  "headline": "AI writing for GitHub issues and release notes",
-                  "url": "https://qelvora.app/blog/github-issues-release-notes-ai-writing/"
-            }
-      ]
-}</script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" aria-label="Site navigation">
-      <a class="brand" href="/" aria-label="Qelvora home">
-        <img src="/assets/qelvora-logo.png" width="36" height="36" alt="">
-        <span>Qelvora</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#why">Why</a>
-        <a href="/#stack">Stack</a>
-        <a href="/#workflow">Workflow</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing guides for Mac — local models, grammar and privacy | Qelvora</title>
+  <meta name="description" content="Find a local Ollama model, proofread an email, translate a message and check what stays on your Mac. Practical Qelvora guides in English and French.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#e6f4ff">
+  <link rel="canonical" href="https://qelvora.app/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Qelvora">
+  <meta property="og:title" content="Writing guides for Mac — local models, grammar and privacy | Qelvora">
+  <meta property="og:description" content="Find a local Ollama model, proofread an email, translate a message and check what stays on your Mac. Practical Qelvora guides in English and French.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://qelvora.app/blog/">
+  <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Writing guides for Mac — local models, grammar and privacy | Qelvora">
+  <meta name="twitter:description" content="Find a local Ollama model, proofread an email, translate a message and check what stays on your Mac. Practical Qelvora guides in English and French.">
+  <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <link rel="icon" href="/assets/feather.webp">
+  <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
+  <link rel="stylesheet" href="/styles.css?v=0.1.28">
+  <script src="/site.js?v=0.1.28" defer></script>
+  <script src="/analytics.js?v=0.1.28" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Qelvora writing guides","url":"https://qelvora.app/blog/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Set up Ollama on macOS","url":"https://qelvora.app/blog/ollama-setup-writing-assistant-macos/"},{"@type":"ListItem","position":2,"name":"Find out why Ollama isn’t correcting text","url":"https://qelvora.app/blog/local-ollama-text-correction/"},{"@type":"ListItem","position":3,"name":"Choose how to capture text from a Mac app","url":"https://qelvora.app/blog/macos-text-correction-workflow-any-app/"},{"@type":"ListItem","position":4,"name":"Find Qelvora in the Mac menu bar","url":"https://qelvora.app/blog/macos-ai-writing-menu-bar-app/"},{"@type":"ListItem","position":5,"name":"Choosing a local model for writing","url":"https://qelvora.app/blog/best-local-llms-for-writing/"},{"@type":"ListItem","position":6,"name":"Compare Qwen, Gemma and DeepSeek on your drafts","url":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/"},{"@type":"ListItem","position":7,"name":"Pick an Ollama model that fits your Mac","url":"https://qelvora.app/blog/best-ollama-models-for-mac-writing/"},{"@type":"ListItem","position":8,"name":"A grammar checker that runs on your Mac","url":"https://qelvora.app/blog/local-grammar-checker-macos/"},{"@type":"ListItem","position":9,"name":"Check spelling in context on a Mac","url":"https://qelvora.app/blog/local-spell-checker-llm-mac/"},{"@type":"ListItem","position":10,"name":"Ask for a small correction or a deliberate rewrite","url":"https://qelvora.app/blog/best-prompts-local-llm-text-correction/"},{"@type":"ListItem","position":11,"name":"Proofread Discord text on your Mac","url":"https://qelvora.app/blog/local-discord-spell-checker-macos/"},{"@type":"ListItem","position":12,"name":"Qelvora or Grammarly for my Mac?","url":"https://qelvora.app/blog/local-grammar-checker-vs-grammarly/"},{"@type":"ListItem","position":13,"name":"Translate a message without losing the tone","url":"https://qelvora.app/blog/local-ai-translation-macos/"},{"@type":"ListItem","position":14,"name":"Proofread a bilingual message","url":"https://qelvora.app/blog/local-spell-checker-french-english-macos/"},{"@type":"ListItem","position":15,"name":"What stays on your Mac with Qelvora?","url":"https://qelvora.app/blog/private-ai-writing-assistant-macos/"},{"@type":"ListItem","position":16,"name":"Keep a translation local from draft to paste","url":"https://qelvora.app/blog/local-ai-translation-privacy-guide/"},{"@type":"ListItem","position":17,"name":"Check that proofreading works offline","url":"https://qelvora.app/blog/macos-ai-text-correction-without-cloud/"},{"@type":"ListItem","position":18,"name":"Before you proofread a confidential draft","url":"https://qelvora.app/blog/local-ai-writing-security-checklist/"},{"@type":"ListItem","position":19,"name":"Edit a paragraph without opening a cloud chat","url":"https://qelvora.app/blog/ai-writing-without-copy-paste-cloud/"},{"@type":"ListItem","position":20,"name":"When a local editor is enough","url":"https://qelvora.app/blog/private-chatgpt-alternative-mac/"},{"@type":"ListItem","position":21,"name":"Edit an email without changing the request","url":"https://qelvora.app/blog/local-llm-email-assistant-mac/"},{"@type":"ListItem","position":22,"name":"Write a clearer reply to a frustrated customer","url":"https://qelvora.app/blog/improve-customer-support-replies-ai-mac/"},{"@type":"ListItem","position":23,"name":"Proofread support replies before they leave the queue","url":"https://qelvora.app/blog/local-ai-proofreading-for-customer-support/"},{"@type":"ListItem","position":24,"name":"Turn meeting notes into a short follow-up","url":"https://qelvora.app/blog/local-ai-notes-meeting-summaries-mac/"},{"@type":"ListItem","position":25,"name":"Agree on a writing workflow for a small team","url":"https://qelvora.app/blog/local-llm-writing-workflow-small-teams/"},{"@type":"ListItem","position":26,"name":"Edit a founder update without inflating progress","url":"https://qelvora.app/blog/private-ai-writing-for-founders-macos/"},{"@type":"ListItem","position":27,"name":"Proofread technical writing without changing identifiers","url":"https://qelvora.app/blog/private-ai-writing-for-developers/"},{"@type":"ListItem","position":28,"name":"Write a GitHub issue someone can reproduce","url":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/"},{"@type":"ListItem","position":29,"name":"Turn verified changes into release notes","url":"https://qelvora.app/blog/local-ai-for-release-notes-changelogs/"},{"@type":"ListItem","position":30,"name":"Make a coding request easier to verify","url":"https://qelvora.app/blog/polish-coding-assistant-prompts-local-ai/"},{"@type":"ListItem","position":31,"name":"Corriger un texte en français sur Mac","url":"https://qelvora.app/blog/correcteur-orthographique-local-llm/"}]}}]}</script>
+</head>
+<body class="library">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-placement="nav">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Primary">
+        <a href="/#workflow">How it works</a>
         <a href="/#privacy">Privacy</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/" aria-current="location">Guides</a>
       </nav>
-      <a class="nav-cta" href="/#download">Download</a>
-    </header>
-
-    <main id="main" class="blog-page">
-      <section class="blog-hero">
-        <p class="kicker">Qelvora guides</p>
-        <h1>Local spell checking, private AI writing, and Ollama workflows.</h1>
-        <p>Deep practical guides for people searching for a local spell checker, local grammar checker, private AI writing assistant, or local LLM text correction workflow on macOS.</p>
-      </section>
-
-      <section class="article-grid blog-index-grid" aria-label="Qelvora articles">
-        <a class="article-card" href="/blog/local-discord-spell-checker-macos/">
-          <span>Discord and OCR</span>
-          <strong>Local Discord spell checker for macOS</strong>
-          <p>Select text or draw a rectangle around a Discord message, then correct or translate it with local OCR and your Ollama model.</p>
-        </a>
-        <a class="article-card" href="/blog/private-ai-writing-for-founders-macos/">
-          <span>Founders</span>
-          <strong>Private AI writing for founders on macOS</strong>
-          <p>A practical guide to using Qelvora as a private AI writing assistant for founder updates, customer replies, investor notes, and internal drafts on Mac.</p>
-        </a>
-        <a class="article-card" href="/blog/local-llm-email-assistant-mac/">
-          <span>Email</span>
-          <strong>Local LLM email assistant for Mac</strong>
-          <p>Use Qelvora as a local LLM email assistant for polishing replies, improving tone, and correcting grammar on macOS without a cloud editor.</p>
-        </a>
-        <a class="article-card" href="/blog/ollama-setup-writing-assistant-macos/">
-          <span>Ollama</span>
-          <strong>Ollama writing assistant setup for macOS</strong>
-          <p>How to think about setting up Ollama models for local writing correction, grammar checking, and private text rewriting with Qelvora on Mac.</p>
-        </a>
-        <a class="article-card" href="/blog/best-prompts-local-llm-text-correction/">
-          <span>Prompts</span>
-          <strong>Best prompts for local LLM text correction</strong>
-          <p>Practical prompt patterns for local LLM text correction, grammar cleanup, tone preservation, and private writing workflows on macOS.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-proofreading-for-customer-support/">
-          <span>Support</span>
-          <strong>Local AI proofreading for customer support teams</strong>
-          <p>Use local AI proofreading to clean customer replies, preserve privacy, and improve tone without moving support drafts into a cloud editor.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-for-release-notes-changelogs/">
-          <span>Developers</span>
-          <strong>Local AI for release notes and changelogs</strong>
-          <p>How developers can use local AI to polish release notes, changelogs, issue summaries, and technical writing on macOS.</p>
-        </a>
-        <a class="article-card" href="/blog/macos-text-correction-workflow-any-app/">
-          <span>Workflow</span>
-          <strong>Text correction in any macOS app with local AI</strong>
-          <p>A selected-text workflow for correcting grammar, spelling, tone, and translation inside normal macOS apps with local AI.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-translation-privacy-guide/">
-          <span>Translation</span>
-          <strong>Local AI translation and privacy on macOS</strong>
-          <p>A privacy-focused guide to translating selected text locally on macOS with Qelvora, Ollama, and local LLMs.</p>
-        </a>
-        <a class="article-card" href="/blog/qwen-deepseek-gemma-writing-mac/">
-          <span>Models</span>
-          <strong>Qwen, DeepSeek, and Gemma for writing on Mac</strong>
-          <p>How to think about Qwen, DeepSeek, Gemma, and other local model families for writing correction, grammar cleanup, and rewriting on macOS.</p>
-        </a>
-        <a class="article-card" href="/blog/local-grammar-checker-vs-grammarly/">
-          <span>Comparison</span>
-          <strong>Local grammar checker vs cloud grammar tools</strong>
-          <p>A practical comparison of local grammar checking with Qelvora and cloud grammar tools for Mac users who care about privacy and workflow speed.</p>
-        </a>
-        <a class="article-card" href="/blog/private-ai-writing-for-developers/">
-          <span>Developers</span>
-          <strong>Private AI writing for developers on Mac</strong>
-          <p>Use local AI to polish developer writing, including GitHub issues, pull request notes, technical support replies, and implementation summaries on macOS.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-notes-meeting-summaries-mac/">
-          <span>Notes</span>
-          <strong>Local AI for notes and meeting summaries on Mac</strong>
-          <p>How to use local AI writing correction to clean notes, meeting summaries, action items, and internal drafts on macOS.</p>
-        </a>
-        <a class="article-card" href="/blog/local-spell-checker-french-english-macos/">
-          <span>Multilingual</span>
-          <strong>Local spell checker for French and English on macOS</strong>
-          <p>Use Qelvora as a local spell checker for French and English writing, grammar correction, and short translations on Mac.</p>
-        </a>
-        <a class="article-card" href="/blog/ai-writing-without-copy-paste-cloud/">
-          <span>Workflow</span>
-          <strong>AI writing without copy-pasting into the cloud</strong>
-          <p>Why selected-text local AI writing is a better workflow for many Mac users than copying drafts into hosted AI tools.</p>
-        </a>
-        <a class="article-card" href="/blog/local-llm-writing-workflow-small-teams/">
-          <span>Teams</span>
-          <strong>Local LLM writing workflow for small teams</strong>
-          <p>A practical local LLM writing workflow for small teams that need better customer replies, notes, documentation, and release communication.</p>
-        </a>
-        <a class="article-card" href="/blog/polish-coding-assistant-prompts-local-ai/">
-          <span>Developers</span>
-          <strong>Polish coding assistant prompts locally on Mac</strong>
-          <p>Use a local AI writing assistant to clean prompts, bug reports, and implementation notes before sending them to coding assistants or issue trackers.</p>
-        </a>
-        <a class="article-card" href="/blog/macos-ai-writing-menu-bar-app/">
-          <span>macOS</span>
-          <strong>Why an AI writing assistant belongs in the macOS menu bar</strong>
-          <p>A focused look at why a menu bar workflow makes sense for local AI writing correction, grammar checking, and translation on Mac.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-writing-security-checklist/">
-          <span>Privacy</span>
-          <strong>Local AI writing security checklist for Mac users</strong>
-          <p>A practical security checklist for Mac users who want to use local AI writing correction while keeping sensitive drafts under control.</p>
-        </a>
-        <a class="article-card" href="/blog/local-spell-checker-llm-mac/">
-          <span>Spell checker</span>
-          <strong>Local spell checker with local LLMs for Mac</strong>
-          <p>Why local LLM spell checking is useful when drafts, customer replies, and internal notes should stay on your Mac.</p>
-        </a>
-        <a class="article-card" href="/blog/local-grammar-checker-macos/">
-          <span>Grammar</span>
-          <strong>Local grammar checker for macOS</strong>
-          <p>How a local grammar checker can improve clarity and tone without sending writing to a hosted editor.</p>
-        </a>
-        <a class="article-card" href="/blog/correcteur-orthographique-local-llm/">
-          <span>SEO</span>
-          <strong>Correcteur orthographique local avec LLM local</strong>
-          <p>A focused French keyword page for people searching for local spelling correction with local LLMs.</p>
-        </a>
-        <a class="article-card" href="/blog/private-ai-writing-assistant-macos/">
-          <span>Privacy</span>
-          <strong>Private AI writing assistant for macOS</strong>
-          <p>How local correction helps protect drafts, customer replies, internal notes, and founder workflows.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ollama-text-correction/">
-          <span>Ollama</span>
-          <strong>Local Ollama text correction on Mac</strong>
-          <p>How Qelvora connects selected macOS text with installed Ollama models.</p>
-        </a>
-        <a class="article-card" href="/blog/best-local-llms-for-writing/">
-          <span>Models</span>
-          <strong>Local LLMs for writing correction</strong>
-          <p>How to choose between Gemma, Qwen, DeepSeek, Kimi, Mistral, Llama, Phi, and other local model families.</p>
-        </a>
-        <a class="article-card" href="/blog/best-ollama-models-for-mac-writing/">
-          <span>Ollama</span>
-          <strong>Best Ollama models for writing on Mac</strong>
-          <p>How to choose local models that correct cleanly, preserve meaning, and feel fast enough for daily use.</p>
-        </a>
-        <a class="article-card" href="/blog/macos-ai-text-correction-without-cloud/">
-          <span>Local-first</span>
-          <strong>AI text correction on macOS without the cloud</strong>
-          <p>Why selected-text correction with local models is useful for private drafts and internal notes.</p>
-        </a>
-        <a class="article-card" href="/blog/private-chatgpt-alternative-mac/">
-          <span>Alternative</span>
-          <strong>Private ChatGPT alternative for Mac writing</strong>
-          <p>When a focused local correction utility is a better workflow than pasting text into a hosted chat app.</p>
-        </a>
-        <a class="article-card" href="/blog/local-ai-translation-macos/">
-          <span>Translation</span>
-          <strong>Local AI translation on macOS</strong>
-          <p>How to translate selected text with local Ollama models while staying inside your Mac workflow.</p>
-        </a>
-        <a class="article-card" href="/blog/improve-customer-support-replies-ai-mac/">
-          <span>Support</span>
-          <strong>Improve customer support replies with local AI on Mac</strong>
-          <p>Clean customer replies without moving account context or sensitive drafts into a hosted editor.</p>
-        </a>
-        <a class="article-card" href="/blog/github-issues-release-notes-ai-writing/">
-          <span>Developers</span>
-          <strong>AI writing for GitHub issues and release notes</strong>
-          <p>Polish bug reports, PR summaries, changelogs, and technical notes with local AI assistance.</p>
-        </a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-maker">
-        <a class="brand" href="/" aria-label="Qelvora home">
-          <img src="/assets/qelvora-logo.png" width="34" height="34" alt="">
-          <span>Qelvora</span>
-        </a>
-        <p>Created by <a href="https://github.com/CyrilDieumegard" rel="noopener noreferrer">Cyril Dieumegard</a>, an independent macOS builder focused on private, local-first AI tools.</p>
+      <a class="setup-link" href="/#download">Set up on Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="container library-content" tabindex="-1" data-placement="library">
+    <div class="directory-heading">
+      <h1>Writing guides.</h1>
+      <div class="library-search js-only">
+        <label>
+          <span class="sr-only">Search guides by topic</span><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+          <input id="guide-search" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" aria-controls="guide-list">
+        </label>
       </div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/llms.txt">LLMs.txt</a>
-        <a href="https://github.com/CyrilDieumegard/Qelvora" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
-  </body>
+    </div>
+    <p>New to Qelvora? <a href="/blog/ollama-setup-writing-assistant-macos/">Set up Ollama</a> or <a href="/blog/best-local-llms-for-writing/">choose a model</a>.</p>
+    <p id="no-results" hidden>No matching guides. <button type="button" class="text-link">Clear search</button></p>
+    <ul class="guide-list" id="guide-list">
+      <li data-topics="Set up Ollama and Qelvora for writing on macOS Install the two apps, select a local writing model, then check a short sentence before granting any capture permissions. macOS 14 download DMG Applications Refresh Qwen2.5:3b 1.9 GB Gemma4:e4b Accessibility Screen Recording Start here Correct sample Download model"><a href="/blog/ollama-setup-writing-assistant-macos/" lang="en"><span>Setup</span><strong>Set up Ollama on macOS</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local Ollama text correction on Mac — connection checks Check the connection, the installed model and the writing task separately. Each failure has a different fix. Refresh connection refused localhost port 11434 api/tags missing model Start here unverified cloud"><a href="/blog/local-ollama-text-correction/" lang="en"><span>Setup</span><strong>Find out why Ollama isn’t correcting text</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Correct selected or on-screen text in Mac apps Start with the way the source app treats text. A message you can edit, a read-only page and a screenshot call for different approaches. Correct selection Accessibility Select screen area Screen Recording OCR shortcut ⌥ Space Option Space clipboard Allow temporary Copy Services Replace selection"><a href="/blog/macos-text-correction-workflow-any-app/" lang="en"><span>Setup</span><strong>Choose how to capture text from a Mac app</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Use the Qelvora AI writing menu bar app on macOS After installation, look for the feather at the top of your screen. The menu is where you start writing, change models and reach settings. feather Refresh shortcut Option Space Settings Write or translate"><a href="/blog/macos-ai-writing-menu-bar-app/" lang="en"><span>Setup</span><strong>Find Qelvora in the Mac menu bar</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Best local LLMs for writing and proofreading on Mac Start with a small model, then test it on the sentences you actually write. Qwen2.5:3b Qwen3:4b-instruct Gemma4:e4b 1.9 GB"><a href="/blog/best-local-llms-for-writing/" lang="en"><span>Models</span><strong>Choosing a local model for writing</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Qwen, Gemma and DeepSeek for writing on Mac Compare specific model tags. Two versions of the same family can have very different download sizes and writing habits. Qwen2.5:3b Gemma4:e4b DeepSeek-R1:7b 1.9 GB"><a href="/blog/qwen-deepseek-gemma-writing-mac/" lang="en"><span>Models</span><strong>Compare Qwen, Gemma and DeepSeek on your drafts</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Best Ollama models for writing on your Mac Match model size to the memory left over when your browser, editor and meeting apps are already open. Qwen2.5:3b Qwen3:4b-instruct Gemma4:e4b 1.9 GB macOS 14 Intel Apple silicon RAM memory"><a href="/blog/best-ollama-models-for-mac-writing/" lang="en"><span>Models</span><strong>Pick an Ollama model that fits your Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local grammar checker for macOS with Ollama See what a local grammar checker changes in a draft. Start with one sentence and keep a copy of the original. Qwen3:4b-instruct selection screenshot More natural"><a href="/blog/local-grammar-checker-macos/" lang="en"><span>Proofreading</span><strong>A grammar checker that runs on your Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local spell checker for Mac using an Ollama LLM “Your” and “you’re” are both real words. A useful spelling test checks whether the model understands the phrase around them. Qwen3:4b-instruct screenshot OCR shortcut"><a href="/blog/local-spell-checker-llm-mac/" lang="en"><span>Proofreading</span><strong>Check spelling in context on a Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Prompts for local LLM text correction and rewriting A good editing instruction tells the model which parts it may change and which facts have to survive. Shorter More professional More natural More playful writing mode"><a href="/blog/best-prompts-local-llm-text-correction/" lang="en"><span>Proofreading</span><strong>Ask for a small correction or a deliberate rewrite</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local Discord spell checker for Mac with screen OCR Use a small rectangle to read a message you can’t select, or check your own reply in the Qelvora editor before sending it. Screen Recording shortcut Option Space screenshot"><a href="/blog/local-discord-spell-checker-macos/" lang="en"><span>Proofreading</span><strong>Proofread Discord text on your Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local grammar checker vs. Grammarly on Mac Decide when you want suggestions, whether you work offline and how much setup you are willing to do."><a href="/blog/local-grammar-checker-vs-grammarly/" lang="en"><span>Proofreading</span><strong>Qelvora or Grammarly for my Mac?</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI translation on macOS with Ollama Keep the original nearby. When you translate a short message, a change in politeness can matter as much as a wrong word. Qwen3:4b-instruct English French Spanish German Italian Chinese Japanese Translate original Selected text Screen area Translate corrected text Translate rewritten text"><a href="/blog/local-ai-translation-macos/" lang="en"><span>Translation</span><strong>Translate a message without losing the tone</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="French and English spell checking on macOS Keep each sentence in its own language, especially when French and English share the same line."><a href="/blog/local-spell-checker-french-english-macos/" lang="en"><span>Translation</span><strong>Proofread a bilingual message</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Private AI writing on macOS — Qelvora privacy guide Follow a draft from the menu bar to Ollama, including what happens to the clipboard, local history and website analytics. Accessibility Screen Recording local model cloud permissions clear history Allow temporary Copy Services opt in"><a href="/blog/private-ai-writing-assistant-macos/" lang="en"><span>Privacy</span><strong>What stays on your Mac with Qelvora?</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI translation and privacy on Mac The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted. clipboard history local cloud model"><a href="/blog/local-ai-translation-privacy-guide/" lang="en"><span>Privacy</span><strong>Keep a translation local from draft to paste</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="AI text correction on macOS without cloud inference A short offline test can verify that your current model answers on your Mac after the initial downloads. offline Wi-Fi Refresh Qwen2.5:3b"><a href="/blog/macos-ai-text-correction-without-cloud/" lang="en"><span>Privacy</span><strong>Check that proofreading works offline</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI writing security checklist for Mac users Check the model, the text you supply and the places a correction can remain. Start with a fictional example. signature DMG checksum SHA-256 clipboard history permissions"><a href="/blog/local-ai-writing-security-checklist/" lang="en"><span>Privacy</span><strong>Before you proofread a confidential draft</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI writing on Mac without a cloud chat Work on the paragraph you want to improve without pasting an entire email thread into a browser. clipboard Accessibility selection screen area Allow temporary Copy Services"><a href="/blog/ai-writing-without-copy-paste-cloud/" lang="en"><span>Privacy</span><strong>Edit a paragraph without opening a cloud chat</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="A local alternative to ChatGPT for editing text on Mac If the task is to clean up a paragraph you already wrote, a short local edit can take the place of a chat prompt."><a href="/blog/private-chatgpt-alternative-mac/" lang="en"><span>Privacy</span><strong>When a local editor is enough</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI email editing on Mac with Ollama A clear email leaves the reader in no doubt about the action, who owns it and when it is due."><a href="/blog/local-llm-email-assistant-mac/" lang="en"><span>Writing</span><strong>Edit an email without changing the request</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Improve customer support replies with local AI on Mac Start with what happened, say what you have checked and give one next step the customer can actually take."><a href="/blog/improve-customer-support-replies-ai-mac/" lang="en"><span>Writing</span><strong>Write a clearer reply to a frustrated customer</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Local AI proofreading for customer support teams A final language pass should preserve ticket status, eligibility and the exact action already taken."><a href="/blog/local-ai-proofreading-for-customer-support/" lang="en"><span>Writing</span><strong>Proofread support replies before they leave the queue</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Edit meeting notes and summaries locally on Mac Separate decisions from suggestions before shortening your notes. A model can make an open question sound settled."><a href="/blog/local-ai-notes-meeting-summaries-mac/" lang="en"><span>Writing</span><strong>Turn meeting notes into a short follow-up</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="A local LLM writing workflow for small Mac teams A team can share editing rules and examples while each writer runs their own local model."><a href="/blog/local-llm-writing-workflow-small-teams/" lang="en"><span>Writing</span><strong>Agree on a writing workflow for a small team</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Private AI writing for founders on macOS A useful update separates what shipped, what customers tried and what still needs a decision."><a href="/blog/private-ai-writing-for-founders-macos/" lang="en"><span>Writing</span><strong>Edit a founder update without inflating progress</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Private AI writing for developers on Mac Edit the explanation around a command, stack trace or code sample while keeping machine-readable fragments intact."><a href="/blog/private-ai-writing-for-developers/" lang="en"><span>Development</span><strong>Proofread technical writing without changing identifiers</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Use local AI to edit GitHub issues and fix notes Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report."><a href="/blog/github-issues-release-notes-ai-writing/" lang="en"><span>Development</span><strong>Write a GitHub issue someone can reproduce</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Use local AI for release notes and changelogs on Mac Start with the build people can actually download. Write one user-visible change per line before asking for a shorter version."><a href="/blog/local-ai-for-release-notes-changelogs/" lang="en"><span>Development</span><strong>Turn verified changes into release notes</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Polish coding assistant prompts with local AI State the behavior you want, the part of the project that may change and how you will check the outcome."><a href="/blog/polish-coding-assistant-prompts-local-ai/" lang="en"><span>Development</span><strong>Make a coding request easier to verify</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+      <li data-topics="Correcteur orthographique local sur Mac avec Ollama Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires. français macOS 14 installation Qwen2.5:3b Qwen3:4b-instruct Refresh historique presse-papiers accessibilité traduction anglais Start here Correct sample Allow temporary Copy Services Correct selection capture écran reformulation Translate original"><a href="/blog/correcteur-orthographique-local-llm/" lang="fr"><span>Français</span><strong>Corriger un texte en français sur Mac</strong><svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+    </ul>
+  </main>
+  <footer class="site-footer" data-placement="footer">
+    <div class="container footer-row">
+      <a class="brand" href="/" aria-label="Qelvora home"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Report an issue <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/blog/correcteur-orthographique-local-llm/" lang="fr">Français</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="sr-only" role="status" id="announcement"></div>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copy manually</h2>
+      <p>Your browser blocked clipboard access. Select and copy the text below.</p>
+      <textarea readonly aria-labelledby="copy-title" rows="3"></textarea>
+      <button class="button">Close</button>
+    </form>
+  </dialog>
+</body>
 </html>

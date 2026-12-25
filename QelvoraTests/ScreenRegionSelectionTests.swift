@@ -45,6 +45,19 @@ final class ScreenRegionSelectionTests: XCTestCase {
     func testScreenRegionCaptureNeverRequestsAutomaticReplacement() {
         let capturedText = CapturedText(text: "Visible text", source: .screenRegion)
 
-        XCTAssertFalse(capturedText.shouldReplaceSelection)
+        XCTAssertFalse(capturedText.canReplaceSelection)
+        XCTAssertFalse(CapturedText(text: "Copy", sourceProcessIdentifier: 1, source: .copiedSelection).canReplaceSelection)
+        XCTAssertFalse(CapturedText(text: "Unknown target").canReplaceSelection)
+        XCTAssertTrue(CapturedText(text: "Draft", sourceProcessIdentifier: 1).canReplaceSelection)
+    }
+
+    func testValidatesUTF16OffsetsBeforeReadingASelectionFromAnotherApp() {
+        let text = "Hi 🤝 monde"
+        XCTAssertEqual(SelectedTextReader.selectionText(in: text, range: CFRange(location: 3, length: 2)), "🤝")
+        XCTAssertNil(SelectedTextReader.selectionText(in: text, range: CFRange(location: 3, length: 1)))
+        XCTAssertNil(SelectedTextReader.selectionText(in: text, range: CFRange(location: 0, length: .max)))
+        XCTAssertNil(SelectedTextReader.selectionText(in: text, range: CFRange(location: .max, length: 1)))
+        XCTAssertNil(SelectedTextReader.selectionText(in: text, range: CFRange(location: -1, length: 1)))
+        XCTAssertNil(SelectedTextReader.selectionText(in: text, range: CFRange(location: 2, length: 1)))
     }
 }

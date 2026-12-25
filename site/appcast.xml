@@ -3,17 +3,27 @@
     <channel>
         <title>Qelvora</title>
         <item>
-            <title>0.1.27</title>
-            <pubDate>Thu, 16 Jul 2026 16:51:19 +0200</pubDate>
+            <title>0.1.28</title>
+            <pubDate>Fri, 25 Dec 2026 23:56:10 +0100</pubDate>
             <link>https://qelvora.app</link>
-            <sparkle:version>28</sparkle:version>
-            <sparkle:shortVersionString>0.1.27</sparkle:shortVersionString>
+            <sparkle:version>29</sparkle:version>
+            <sparkle:shortVersionString>0.1.28</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora-0.1.27.dmg" length="5085448" type="application/octet-stream" sparkle:edSignature="k7r7sgcp+pZeMpbDd/rP/nywprqFKBMRH17I0et/G5UlTACa6FFsbEAQ65YVLPxnBFfS6gECuhqbMzCuZoYqAQ=="/>
+            <description><![CDATA[<h2>Review your writing before replacing it</h2>
+<p>Compare your draft and correction with the changes highlighted. Copy the result or replace an unchanged selection in a supported editor. Qelvora flags changes to numbers and links for review.</p>
+<ul>
+<li>Start with an English or French sample. Writing and translation in the editor need no screen or Accessibility permissions.</li>
+<li>Translate the original or the correction into seven languages. Switch back without losing your edit.</li>
+<li>Choose a local Ollama model, check its download size and follow its progress. Qelvora checks model metadata before sending any writing.</li>
+<li>Saving new corrections is off by default. Your existing history stays available in Settings → History until you remove it.</li>
+</ul>
+<p><strong>Using Services?</strong> Choose Correct with Qelvora to review first. Replace with Qelvora is the direct replacement command.</p>
+]]></description>
+            <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" length="5658666" type="application/octet-stream" sparkle:edSignature="WigkzFuRvZ+N7ACSX2L36GR7lHeUzifWSGfKlK2iaxOxy4JZHfDxvKrJzl1Bxc6WZ7QMuWpikFh+SNH6FzAqAg=="/>
             <sparkle:deltas>
-                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora28-27.delta" sparkle:deltaFrom="27" length="370934" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="uZT/DJtxfLqqwHbFz1BzlO5zeGIYBtMWPyCkiy0CF+FI3xj0KU/zShmhMKe5KPBS+p3t3WaNPHKfS1A4BJGsCQ=="/>
-                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora28-26.delta" sparkle:deltaFrom="26" length="421682" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="GvZE1pQqAnIv8/xbxVSt1m8kHdANlmgdH+X/2tX9G9iZwWizVZr6ekYr9KCssJHge9BFlI6WOKddVeT+bGViCg=="/>
-                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/latest/download/Qelvora28-25.delta" sparkle:deltaFrom="25" length="486074" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="tDEiTz269qACyYcdTUwRBDWo/bQktzCsQWP0jFNOWMmWxfp6U9KcpY2SG8SCguP8RgSESzzL2Fz5MFLC0auxDg=="/>
+                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora29-28.delta" sparkle:deltaFrom="28" length="1095102" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="kfiPChv43Sei0OALFrnVGDc0qSd7ZGIWjajNTF6u8ECXnOi3byzw3MlnNZvBQAhQfEZBQCZaHsWe1GoUWFBhAQ=="/>
+                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora29-27.delta" sparkle:deltaFrom="27" length="1116266" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="wp3Ag+FfWy5j0umI50u1nBeX4mdiqa9gi/OAjIcfI/Gs2jMpLm+acTMStKm8f+b3GIbZlg31abZS0d9GW2N5DQ=="/>
+                <enclosure url="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora29-26.delta" sparkle:deltaFrom="26" length="1122578" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/N4VXEowRWBLyhq2N46zElLSkjRRSG6X7wjljG/10hhTkOm7/PR7lREmukMVpWUaGkyxP15Pb2O10OBqxeguAg=="/>
             </sparkle:deltas>
         </item>
     </channel>
