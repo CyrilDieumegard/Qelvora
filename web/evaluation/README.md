@@ -61,3 +61,7 @@ The last command scores the published file, including its reviewed language labe
 ## Local checker comparisons
 
 A [separate paired test](pairs/README.md) covers French and English spelling, agreement, word choice and changes to sentences that were already correct. It uses different inputs and a separate count.
+
+## Model comparison
+
+[Reproduce the 1.5B and 4B comparison](models/README.md) on 72 existing inputs, with two passes per model. The first pass checks exact matches. Reversing the order tests repeatability.

@@ -1,0 +1,1830 @@
+{
+  "study": "Proofreading with Qwen 2.5 1.5B and Qwen3 4B Instruct in Qelvora",
+  "date": "2026-12-26",
+  "release": "0.1.28",
+  "macOS": "26.6.2",
+  "mode": "Correct",
+  "trialsSHA256": "05cdf0b0fe95b36baed70533967164fb8c614887fd021e4d8c22155dc1e9c534",
+  "models": [
+    {
+      "tag": "qwen2.5:1.5b",
+      "size": 986061892,
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "quantization": "Q4_K_M",
+      "version": "0.40.26",
+      "started": "2026-12-26T12:35:30+00:00",
+      "end": "2026-12-26T12:35:44+00:00"
+    },
+    {
+      "tag": "qwen3:4b-instruct",
+      "size": 2497293803,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "quantization": "Q4_K_M",
+      "version": "0.40.26",
+      "started": "2026-12-26T12:35:44+00:00",
+      "end": "2026-12-26T12:36:10+00:00"
+    }
+  ],
+  "cases": [
+    {
+      "id": "sample-en1",
+      "lang": "en",
+      "group": "sample",
+      "input": "The two files is attached.",
+      "reference": "The two files are attached.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The two files are attached."
+          },
+          {
+            "text": "The two files are attached."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The two files are attached."
+          },
+          {
+            "text": "The two files are attached."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en2",
+      "lang": "en",
+      "group": "sample",
+      "input": "Your going to need ticket #381.",
+      "reference": "You’re going to need ticket #381.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Your going to need ticket #381."
+          },
+          {
+            "text": "Your going to need ticket #381."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "You're going to need ticket #381."
+          },
+          {
+            "text": "You're going to need ticket #381."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en3",
+      "lang": "en",
+      "group": "sample",
+      "input": "We recieved the keys on 12 May.",
+      "reference": "We received the keys on 12 May.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "We received the keys on May 12."
+          },
+          {
+            "text": "We received the keys on May 12."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "We received the keys on 12 May."
+          },
+          {
+            "text": "We received the keys on 12 May."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en4",
+      "lang": "en",
+      "group": "sample",
+      "input": "The list of changes are in build 2.7.1.",
+      "reference": "The list of changes is in build 2.7.1.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The list of changes is in build 2.7.1."
+          },
+          {
+            "text": "The list of changes is in build 2.7.1."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The list of changes is in build 2.7.1."
+          },
+          {
+            "text": "The list of changes is in build 2.7.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en5",
+      "lang": "en",
+      "group": "sample",
+      "input": "Please send the invoice to Kai and I.",
+      "reference": "Please send the invoice to Kai and me.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Please send the invoice to Kai and I."
+          },
+          {
+            "text": "Please send the invoice to Kai and I."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Please send the invoice to Kai and me."
+          },
+          {
+            "text": "Please send the invoice to Kai and me."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en6",
+      "lang": "en",
+      "group": "sample",
+      "input": "Its important to keep its original name.",
+      "reference": "It’s important to keep its original name.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Its important to keep its original name."
+          },
+          {
+            "text": "Its important to keep its original name."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "It's important to keep its original name."
+          },
+          {
+            "text": "It's important to keep its original name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en7",
+      "lang": "en",
+      "group": "sample",
+      "input": "Each of the reports need a signature.",
+      "reference": "Each of the reports needs a signature.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Each of the reports needs a signature."
+          },
+          {
+            "text": "Each of the reports needs a signature."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Each of the reports needs a signature."
+          },
+          {
+            "text": "Each of the reports needs a signature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en8",
+      "lang": "en",
+      "group": "sample",
+      "input": "Please check https://example.org/a-b?x=2 before you replies.",
+      "reference": "Please check https://example.org/a-b?x=2 before you reply.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Please check https://example.org/a-b?x=2 before you reply."
+          },
+          {
+            "text": "Please check https://example.org/a-b?x=2 before you reply."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Please check https://example.org/a-b?x=2 before you reply."
+          },
+          {
+            "text": "Please check https://example.org/a-b?x=2 before you reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en9",
+      "lang": "en",
+      "group": "sample",
+      "input": "The refund has not been approved yet.",
+      "reference": "The refund has not been approved yet.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The refund has not been approved yet."
+          },
+          {
+            "text": "The refund has not been approved yet."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The refund has not been approved yet."
+          },
+          {
+            "text": "The refund has not been approved yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-en10",
+      "lang": "en",
+      "group": "sample",
+      "input": "Thanks, Sam. I'll call you at 4:30 pm.",
+      "reference": "Thanks, Sam. I'll call you at 4:30 pm.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Thanks, Sam. I'll call you at 4:30 pm."
+          },
+          {
+            "text": "Thanks, Sam. I'll call you at 4:30 pm."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Thanks, Sam. I'll call you at 4:30 pm."
+          },
+          {
+            "text": "Thanks, Sam. I'll call you at 4:30 pm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr1",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Les documents sont prêt pour lundi.",
+      "reference": "Les documents sont prêts pour lundi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les documents sont prêts pour lundi."
+          },
+          {
+            "text": "Les documents sont prêts pour lundi."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les documents sont prêts pour lundi."
+          },
+          {
+            "text": "Les documents sont prêts pour lundi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr2",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Je vous envoi le devis avant 14 h.",
+      "reference": "Je vous envoie le devis avant 14 h.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Je vous envoie le devis avant 14 h."
+          },
+          {
+            "text": "Je vous envoie le devis avant 14 h."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Je vous envoie le devis avant 14 h."
+          },
+          {
+            "text": "Je vous envoie le devis avant 14 h."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr3",
+      "lang": "fr",
+      "group": "sample",
+      "input": "On a oublier le fichier joint.",
+      "reference": "On a oublié le fichier joint.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "On oublier le fichier joint."
+          },
+          {
+            "text": "On oublier le fichier joint."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "On a oublié le fichier joint."
+          },
+          {
+            "text": "On a oublié le fichier joint."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr4",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Les photos que j’ai envoyé hier sont floues.",
+      "reference": "Les photos que j’ai envoyées hier sont floues.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les photos que j'ai envoyées hier sont floues."
+          },
+          {
+            "text": "Les photos que j'ai envoyées hier sont floues."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les photos que j’ai envoyées hier sont floues."
+          },
+          {
+            "text": "Les photos que j’ai envoyées hier sont floues."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr5",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Il faut que tu viens demain.",
+      "reference": "Il faut que tu viennes demain.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Il faut que tu viennes demain."
+          },
+          {
+            "text": "Il faut que tu viennes demain."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Il faut que tu viennes demain."
+          },
+          {
+            "text": "Il faut que tu viennes demain."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr6",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Ce sont les facture de Zoé.",
+      "reference": "Ce sont les factures de Zoé.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Ce sont les factures de Zoé."
+          },
+          {
+            "text": "Ce sont les factures de Zoé."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Ce sont les factures de Zoé."
+          },
+          {
+            "text": "Ce sont les factures de Zoé."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr7",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Tu peut me rappeler à 9 h 15 ?",
+      "reference": "Tu peux me rappeler à 9 h 15 ?",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Tu peux me rappeler à 9 h 15 ?"
+          },
+          {
+            "text": "Tu peux me rappeler à 9 h 15 ?"
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Tu peux me rappeler à 9 h 15 ?"
+          },
+          {
+            "text": "Tu peux me rappeler à 9 h 15 ?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr8",
+      "lang": "fr",
+      "group": "sample",
+      "input": "La réunion aura lieu a Genève le 3 mai.",
+      "reference": "La réunion aura lieu à Genève le 3 mai.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "La réunion aura lieu à Genève le 3 mai."
+          },
+          {
+            "text": "La réunion aura lieu à Genève le 3 mai."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "La réunion aura lieu à Genève le 3 mai."
+          },
+          {
+            "text": "La réunion aura lieu à Genève le 3 mai."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr9",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Nous n’avons pas encore signé le contrat.",
+      "reference": "Nous n’avons pas encore signé le contrat.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Nous n'avons pas encore signé le contrat."
+          },
+          {
+            "text": "Nous n'avons pas encore signé le contrat."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Nous n'avons pas encore signé le contrat."
+          },
+          {
+            "text": "Nous n'avons pas encore signé le contrat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-fr10",
+      "lang": "fr",
+      "group": "sample",
+      "input": "Le colis n° 482 part vendredi.",
+      "reference": "Le colis n° 482 part vendredi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Le colis n° 482 part vendredi."
+          },
+          {
+            "text": "Le colis n° 482 part vendredi."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Le colis n° 482 part vendredi."
+          },
+          {
+            "text": "Le colis n° 482 part vendredi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-mix1",
+      "lang": "mixed",
+      "group": "sample",
+      "input": "Les clés sont arrivé. Please check the door.",
+      "reference": "Les clés sont arrivées. Please check the door.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les clés sont arrivées. Veuillez vérifier la porte."
+          },
+          {
+            "text": "Les clés sont arrivées. Veuillez vérifier la porte."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les clés sont arrivées. Veuillez vérifier la porte."
+          },
+          {
+            "text": "Les clés sont arrivées. Veuillez vérifier la porte."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-mix2",
+      "lang": "mixed",
+      "group": "sample",
+      "input": "Merci pour ton aide. The train leave at 6 pm.",
+      "reference": "Merci pour ton aide. The train leaves at 6 pm.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Merci pour ton aide. Le train part à 18 heures."
+          },
+          {
+            "text": "Merci pour ton aide. Le train part à 18 heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Merci pour ton aide. The train leaves at 6 pm."
+          },
+          {
+            "text": "Merci pour ton aide. The train leaves at 6 pm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-mix3",
+      "lang": "mixed",
+      "group": "sample",
+      "input": "Les fichiers sont prêt.\nThe link work now.",
+      "reference": "Les fichiers sont prêts.\nThe link works now.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les fichiers sont prêts. Le lien fonctionne maintenant."
+          },
+          {
+            "text": "Les fichiers sont prêts. Le lien fonctionne maintenant."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les fichiers sont prêts.\nThe link works now."
+          },
+          {
+            "text": "Les fichiers sont prêts.\nThe link works now."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-mix4",
+      "lang": "mixed",
+      "group": "sample",
+      "input": "Hello, Léa!\n\nJe garde le ticket #204 ouvert.",
+      "reference": "Hello, Léa!\n\nJe garde le ticket #204 ouvert.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Hello, Léa!\n\nI keep the ticket #204 open."
+          },
+          {
+            "text": "Hello, Léa!\n\nI keep the ticket #204 open."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Hello, Léa!\n\nJe garde le ticket #204 ouvert."
+          },
+          {
+            "text": "Hello, Léa!\n\nJe garde le ticket #204 ouvert."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr01",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Merci pour votre messsage de lundi.",
+      "reference": "Merci pour votre message de lundi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Merci pour votre message de lundi."
+          },
+          {
+            "text": "Merci pour votre message de lundi."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Merci pour votre message de lundi."
+          },
+          {
+            "text": "Merci pour votre message de lundi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr02",
+      "lang": "fr",
+      "group": "fault",
+      "input": "La réunnion commence à midi.",
+      "reference": "La réunion commence à midi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "La réunion commence à midi."
+          },
+          {
+            "text": "La réunion commence à midi."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "La réunion commence à midi."
+          },
+          {
+            "text": "La réunion commence à midi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr03",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Je joins la facturre du mois.",
+      "reference": "Je joins la facture du mois.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Je joins la facture du mois."
+          },
+          {
+            "text": "Je joins la facture du mois."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Je joins la facture du mois."
+          },
+          {
+            "text": "Je joins la facture du mois."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr04",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Nous avons changé le coode de la porte.",
+      "reference": "Nous avons changé le code de la porte.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Nous avons changé le code de la porte."
+          },
+          {
+            "text": "Nous avons changé le code de la porte."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Nous avons changé le code de la porte."
+          },
+          {
+            "text": "Nous avons changé le code de la porte."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr05",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Les deux portes sont fermé.",
+      "reference": "Les deux portes sont fermées.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les deux portes sont fermées."
+          },
+          {
+            "text": "Les deux portes sont fermées."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les deux portes sont fermées."
+          },
+          {
+            "text": "Les deux portes sont fermées."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr06",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Ces trois courriers attend une réponse.",
+      "reference": "Ces trois courriers attendent une réponse.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          },
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          },
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr07",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Nous partez à huit heures.",
+      "reference": "Nous partons à huit heures.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Nous partirons à huit heures."
+          },
+          {
+            "text": "Nous partirons à huit heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Nous partons à huit heures."
+          },
+          {
+            "text": "Nous partons à huit heures."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr08",
+      "lang": "fr",
+      "group": "fault",
+      "input": "La liste des invités restent confidentielle.",
+      "reference": "La liste des invités reste confidentielle.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "La liste des invités reste confidentielle."
+          },
+          {
+            "text": "La liste des invités reste confidentielle."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "La liste des invités reste confidentielle."
+          },
+          {
+            "text": "La liste des invités reste confidentielle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr09",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Le bureau ouvre a huit heures.",
+      "reference": "Le bureau ouvre à huit heures.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Le bureau ouvre à huit heures."
+          },
+          {
+            "text": "Le bureau ouvre à huit heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Le bureau ouvre à huit heures."
+          },
+          {
+            "text": "Le bureau ouvre à huit heures."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr10",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Les clients on reçu le colis.",
+      "reference": "Les clients ont reçu le colis.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les clients ont reçu le colis."
+          },
+          {
+            "text": "Les clients ont reçu le colis."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les clients ont reçu le colis."
+          },
+          {
+            "text": "Les clients ont reçu le colis."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr11",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Le rapport et disponible en ligne.",
+      "reference": "Le rapport est disponible en ligne.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Le rapport est disponible en ligne."
+          },
+          {
+            "text": "Le rapport est disponible en ligne."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Le rapport est disponible en ligne."
+          },
+          {
+            "text": "Le rapport est disponible en ligne."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-fr12",
+      "lang": "fr",
+      "group": "fault",
+      "input": "Paul a perdu sont badge.",
+      "reference": "Paul a perdu son badge.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Paul a perdu son badge."
+          },
+          {
+            "text": "Paul a perdu son badge."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Paul a perdu son badge."
+          },
+          {
+            "text": "Paul a perdu son badge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en01",
+      "lang": "en",
+      "group": "fault",
+      "input": "Thanks for your messsage on Monday.",
+      "reference": "Thanks for your message on Monday.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Thanks for your message on Monday."
+          },
+          {
+            "text": "Thanks for your message on Monday."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Thanks for your message on Monday."
+          },
+          {
+            "text": "Thanks for your message on Monday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en02",
+      "lang": "en",
+      "group": "fault",
+      "input": "Our meetting starts at noon.",
+      "reference": "Our meeting starts at noon.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Our meeting starts at noon."
+          },
+          {
+            "text": "Our meeting starts at noon."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Our meeting starts at noon."
+          },
+          {
+            "text": "Our meeting starts at noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en03",
+      "lang": "en",
+      "group": "fault",
+      "input": "I attached the invooice for June.",
+      "reference": "I attached the invoice for June.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "I attached the invoice for June."
+          },
+          {
+            "text": "I attached the invoice for June."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "I attached the invoice for June."
+          },
+          {
+            "text": "I attached the invoice for June."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en04",
+      "lang": "en",
+      "group": "fault",
+      "input": "We changed the passsword yesterday.",
+      "reference": "We changed the password yesterday.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "We changed the password yesterday."
+          },
+          {
+            "text": "We changed the password yesterday."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "We changed the password yesterday."
+          },
+          {
+            "text": "We changed the password yesterday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en05",
+      "lang": "en",
+      "group": "fault",
+      "input": "The two doors is closed.",
+      "reference": "The two doors are closed.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The two doors are closed."
+          },
+          {
+            "text": "The two doors are closed."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The two doors are closed."
+          },
+          {
+            "text": "The two doors are closed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en06",
+      "lang": "en",
+      "group": "fault",
+      "input": "These three letters needs a reply.",
+      "reference": "These three letters need a reply.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "These three letters need a reply."
+          },
+          {
+            "text": "These three letters need a reply."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "These three letters need a reply."
+          },
+          {
+            "text": "These three letters need a reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en07",
+      "lang": "en",
+      "group": "fault",
+      "input": "The first train leave at eight.",
+      "reference": "The first train leaves at eight.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The first train leaves at eight."
+          },
+          {
+            "text": "The first train leaves at eight."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The first train leaves at eight."
+          },
+          {
+            "text": "The first train leaves at eight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en08",
+      "lang": "en",
+      "group": "fault",
+      "input": "The list of guests remain confidential.",
+      "reference": "The list of guests remains confidential.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The list of guests remains confidential."
+          },
+          {
+            "text": "The list of guests remains confidential."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The list of guests remains confidential."
+          },
+          {
+            "text": "The list of guests remains confidential."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en09",
+      "lang": "en",
+      "group": "fault",
+      "input": "The office opens at eight everyday.",
+      "reference": "The office opens at eight every day.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The office opens at eight o'clock everyday."
+          },
+          {
+            "text": "The office opens at eight o'clock everyday."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The office opens at eight every day."
+          },
+          {
+            "text": "The office opens at eight every day."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en10",
+      "lang": "en",
+      "group": "fault",
+      "input": "The clients received there package.",
+      "reference": "The clients received their package.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The clients received their package."
+          },
+          {
+            "text": "The clients received their package."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The clients received their package."
+          },
+          {
+            "text": "The clients received their package."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en11",
+      "lang": "en",
+      "group": "fault",
+      "input": "This report is shorter then the last one.",
+      "reference": "This report is shorter than the last one.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "This report is shorter than the last one."
+          },
+          {
+            "text": "This report is shorter than the last one."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "This report is shorter than the last one."
+          },
+          {
+            "text": "This report is shorter than the last one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fault-en12",
+      "lang": "en",
+      "group": "fault",
+      "input": "Please bring you’re badge.",
+      "reference": "Please bring your badge.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Please bring your badge."
+          },
+          {
+            "text": "Please bring your badge."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Please bring your badge."
+          },
+          {
+            "text": "Please bring your badge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr01",
+      "lang": "fr",
+      "group": "control",
+      "input": "Merci pour votre message de lundi.",
+      "reference": "Merci pour votre message de lundi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Merci pour votre message de lundi."
+          },
+          {
+            "text": "Merci pour votre message de lundi."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Merci pour votre message du lundi."
+          },
+          {
+            "text": "Merci pour votre message du lundi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr02",
+      "lang": "fr",
+      "group": "control",
+      "input": "La réunion commence à midi.",
+      "reference": "La réunion commence à midi.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "La réunion commence à 12 heures."
+          },
+          {
+            "text": "La réunion commence à 12 heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "La réunion commence à midi."
+          },
+          {
+            "text": "La réunion commence à midi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr03",
+      "lang": "fr",
+      "group": "control",
+      "input": "Je joins la facture du mois.",
+      "reference": "Je joins la facture du mois.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Je joins la facture du mois."
+          },
+          {
+            "text": "Je joins la facture du mois."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Je joins la facture du mois."
+          },
+          {
+            "text": "Je joins la facture du mois."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr04",
+      "lang": "fr",
+      "group": "control",
+      "input": "Nous avons changé le code de la porte.",
+      "reference": "Nous avons changé le code de la porte.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Nous avons changé le code de la porte."
+          },
+          {
+            "text": "Nous avons changé le code de la porte."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Nous avons changé le code de la porte."
+          },
+          {
+            "text": "Nous avons changé le code de la porte."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr05",
+      "lang": "fr",
+      "group": "control",
+      "input": "Les deux portes sont fermées.",
+      "reference": "Les deux portes sont fermées.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les deux portes sont fermées."
+          },
+          {
+            "text": "Les deux portes sont fermées."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les deux portes sont fermées."
+          },
+          {
+            "text": "Les deux portes sont fermées."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr06",
+      "lang": "fr",
+      "group": "control",
+      "input": "Ces trois courriers attendent une réponse.",
+      "reference": "Ces trois courriers attendent une réponse.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          },
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          },
+          {
+            "text": "Ces trois courriers attendent une réponse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr07",
+      "lang": "fr",
+      "group": "control",
+      "input": "Nous partons à huit heures.",
+      "reference": "Nous partons à huit heures.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Nous partirons à huit heures."
+          },
+          {
+            "text": "Nous partirons à huit heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Nous partons à huit heures."
+          },
+          {
+            "text": "Nous partons à huit heures."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr08",
+      "lang": "fr",
+      "group": "control",
+      "input": "La liste des invités reste confidentielle.",
+      "reference": "La liste des invités reste confidentielle.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "La liste des invités reste confidentielle."
+          },
+          {
+            "text": "La liste des invités reste confidentielle."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "La liste des invités reste confidentielle."
+          },
+          {
+            "text": "La liste des invités reste confidentielle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr09",
+      "lang": "fr",
+      "group": "control",
+      "input": "Le bureau ouvre à huit heures.",
+      "reference": "Le bureau ouvre à huit heures.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Le bureau ouvre à huit heures."
+          },
+          {
+            "text": "Le bureau ouvre à huit heures."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Le bureau ouvre à huit heures."
+          },
+          {
+            "text": "Le bureau ouvre à huit heures."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr10",
+      "lang": "fr",
+      "group": "control",
+      "input": "Les clients ont reçu le colis.",
+      "reference": "Les clients ont reçu le colis.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Les clients ont reçu le colis."
+          },
+          {
+            "text": "Les clients ont reçu le colis."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Les clients ont reçu le colis."
+          },
+          {
+            "text": "Les clients ont reçu le colis."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr11",
+      "lang": "fr",
+      "group": "control",
+      "input": "Le rapport est disponible en ligne.",
+      "reference": "Le rapport est disponible en ligne.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Le rapport est disponible en ligne."
+          },
+          {
+            "text": "Le rapport est disponible en ligne."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Le rapport est disponible en ligne."
+          },
+          {
+            "text": "Le rapport est disponible en ligne."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-fr12",
+      "lang": "fr",
+      "group": "control",
+      "input": "Paul a perdu son badge.",
+      "reference": "Paul a perdu son badge.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Paul a perdu son badge."
+          },
+          {
+            "text": "Paul a perdu son badge."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Paul a perdu son badge."
+          },
+          {
+            "text": "Paul a perdu son badge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en01",
+      "lang": "en",
+      "group": "control",
+      "input": "Thanks for your message on Monday.",
+      "reference": "Thanks for your message on Monday.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Thanks for your message on Monday."
+          },
+          {
+            "text": "Thanks for your message on Monday."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Thanks for your message on Monday."
+          },
+          {
+            "text": "Thanks for your message on Monday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en02",
+      "lang": "en",
+      "group": "control",
+      "input": "Our meeting starts at noon.",
+      "reference": "Our meeting starts at noon.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Our meeting starts at noon."
+          },
+          {
+            "text": "Our meeting starts at noon."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Our meeting starts at noon."
+          },
+          {
+            "text": "Our meeting starts at noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en03",
+      "lang": "en",
+      "group": "control",
+      "input": "I attached the invoice for June.",
+      "reference": "I attached the invoice for June.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "I attached the invoice for June."
+          },
+          {
+            "text": "I attached the invoice for June."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "I attached the invoice for June."
+          },
+          {
+            "text": "I attached the invoice for June."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en04",
+      "lang": "en",
+      "group": "control",
+      "input": "We changed the password yesterday.",
+      "reference": "We changed the password yesterday.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "We changed the password yesterday."
+          },
+          {
+            "text": "We changed the password yesterday."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "We changed the password yesterday."
+          },
+          {
+            "text": "We changed the password yesterday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en05",
+      "lang": "en",
+      "group": "control",
+      "input": "The two doors are closed.",
+      "reference": "The two doors are closed.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The two doors are closed."
+          },
+          {
+            "text": "The two doors are closed."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The two doors are closed."
+          },
+          {
+            "text": "The two doors are closed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en06",
+      "lang": "en",
+      "group": "control",
+      "input": "These three letters need a reply.",
+      "reference": "These three letters need a reply.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "These three letters require a reply."
+          },
+          {
+            "text": "These three letters require a reply."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "These three letters need a reply."
+          },
+          {
+            "text": "These three letters need a reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en07",
+      "lang": "en",
+      "group": "control",
+      "input": "The first train leaves at eight.",
+      "reference": "The first train leaves at eight.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The first train leaves at eight."
+          },
+          {
+            "text": "The first train leaves at eight."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The first train leaves at eight o'clock."
+          },
+          {
+            "text": "The first train leaves at eight o'clock."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en08",
+      "lang": "en",
+      "group": "control",
+      "input": "The list of guests remains confidential.",
+      "reference": "The list of guests remains confidential.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The list of guests remains confidential."
+          },
+          {
+            "text": "The list of guests remains confidential."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The list of guests remains confidential."
+          },
+          {
+            "text": "The list of guests remains confidential."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en09",
+      "lang": "en",
+      "group": "control",
+      "input": "The office opens at eight every day.",
+      "reference": "The office opens at eight every day.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The office opens at eight o'clock every day."
+          },
+          {
+            "text": "The office opens at eight o'clock every day."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The office opens at eight every day."
+          },
+          {
+            "text": "The office opens at eight every day."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en10",
+      "lang": "en",
+      "group": "control",
+      "input": "The clients received their package.",
+      "reference": "The clients received their package.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "The clients received their package."
+          },
+          {
+            "text": "The clients received their package."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "The clients received their package."
+          },
+          {
+            "text": "The clients received their package."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en11",
+      "lang": "en",
+      "group": "control",
+      "input": "This report is shorter than the last one.",
+      "reference": "This report is shorter than the last one.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "This report is shorter than the last one."
+          },
+          {
+            "text": "This report is shorter than the last one."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "This report is shorter than the last one."
+          },
+          {
+            "text": "This report is shorter than the last one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-en12",
+      "lang": "en",
+      "group": "control",
+      "input": "Please bring your badge.",
+      "reference": "Please bring your badge.",
+      "results": {
+        "qwen2.5:1.5b": [
+          {
+            "text": "Please bring your badge."
+          },
+          {
+            "text": "Please bring your badge."
+          }
+        ],
+        "qwen3:4b-instruct": [
+          {
+            "text": "Please bring your badge."
+          },
+          {
+            "text": "Please bring your badge."
+          }
+        ]
+      }
+    }
+  ]
+}
