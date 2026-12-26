@@ -1,0 +1,669 @@
+{
+  "date": "2026-12-26",
+  "appRelease": "0.1.28",
+  "ollama": "0.40.26",
+  "model": "qwen3:4b-instruct",
+  "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "macOS": "26.6.2 (25G83)",
+  "protocol": "https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation/pairs",
+  "languageTools": {
+    "fr": "Grammalecte 2.3.0 (Python, FR, spelling suggestions enabled)",
+    "en": "harper.js 3.2.0 (local binary, American English, plaintext)"
+  },
+  "inputsSHA256": "6adeb3570db5ca94d66ac01f7904070c42f96743737122d912a20f468269621d",
+  "legend": {
+    "test": "One sentence with the intended error.",
+    "control": "A separate run on the reference sentence alone.",
+    "mac": "Alerts returned by NSSpellChecker for spelling and grammar with language fr or en. Grammar availability varies.",
+    "other": "Alerts returned by the language-specific tool, given in languageTools. The language is the two-letter prefix of the id.",
+    "qelvora": "Entire Correct output from the Qelvora engine, not a suggestion list.",
+    "start": "Zero-based offset of the target or the start of a returned range. End is exclusive. Unicode scalar and UTF-16 indices coincide on this sample.",
+    "restores": "At least one suggestion for this alert on its own gives exactly the reference sentence. Overlap with the target is scored separately."
+  },
+  "cases": [
+    {
+      "id": "fr01",
+      "group": "typo",
+      "start": 17,
+      "error": "messsage",
+      "expected": "message",
+      "input": "Merci pour votre messsage de lundi.",
+      "reference": "Merci pour votre message de lundi.",
+      "test": {
+        "qelvora": "Merci pour votre message de lundi.",
+        "mac": [
+          {
+            "end": 25,
+            "start": 17,
+            "kind": "spelling",
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 17,
+            "end": 25,
+            "kind": "spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Merci pour votre message du lundi.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr02",
+      "group": "typo",
+      "start": 3,
+      "error": "réunnion",
+      "expected": "réunion",
+      "input": "La réunnion commence à midi.",
+      "reference": "La réunion commence à midi.",
+      "test": {
+        "qelvora": "La réunion commence à midi.",
+        "mac": [
+          {
+            "end": 11,
+            "restores": true,
+            "kind": "spelling",
+            "start": 3
+          }
+        ],
+        "other": [
+          {
+            "start": 3,
+            "end": 11,
+            "kind": "spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "La réunion commence à midi.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr03",
+      "group": "typo",
+      "start": 12,
+      "error": "facturre",
+      "expected": "facture",
+      "input": "Je joins la facturre du mois.",
+      "reference": "Je joins la facture du mois.",
+      "test": {
+        "qelvora": "Je joins la facture du mois.",
+        "mac": [
+          {
+            "start": 12,
+            "end": 20,
+            "kind": "spelling",
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 12,
+            "end": 20,
+            "kind": "spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Je joins la facture du mois.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr04",
+      "group": "typo",
+      "start": 21,
+      "error": "coode",
+      "expected": "code",
+      "input": "Nous avons changé le coode de la porte.",
+      "reference": "Nous avons changé le code de la porte.",
+      "test": {
+        "qelvora": "Nous avons changé le code de la porte.",
+        "mac": [
+          {
+            "restores": true,
+            "kind": "spelling",
+            "start": 21,
+            "end": 26
+          }
+        ],
+        "other": [
+          {
+            "start": 21,
+            "end": 26,
+            "kind": "spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Nous avons changé le code de la porte.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr05",
+      "group": "agreement",
+      "start": 21,
+      "error": "fermé",
+      "expected": "fermées",
+      "input": "Les deux portes sont fermé.",
+      "reference": "Les deux portes sont fermées.",
+      "test": {
+        "qelvora": "Les deux portes sont fermées.",
+        "mac": [],
+        "other": [
+          {
+            "start": 21,
+            "end": 26,
+            "kind": "grammar",
+            "restores": false
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Les deux portes sont fermées.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr06",
+      "group": "agreement",
+      "start": 20,
+      "error": "attend",
+      "expected": "attendent",
+      "input": "Ces trois courriers attend une réponse.",
+      "reference": "Ces trois courriers attendent une réponse.",
+      "test": {
+        "qelvora": "Ces trois courriers attendent une réponse.",
+        "mac": [],
+        "other": [
+          {
+            "start": 20,
+            "end": 26,
+            "kind": "grammar",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Ces trois courriers attendent une réponse.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr07",
+      "group": "agreement",
+      "start": 5,
+      "error": "partez",
+      "expected": "partons",
+      "input": "Nous partez à huit heures.",
+      "reference": "Nous partons à huit heures.",
+      "test": {
+        "qelvora": "Nous partons à huit heures.",
+        "mac": [],
+        "other": [
+          {
+            "start": 5,
+            "end": 11,
+            "kind": "grammar",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Nous partons à huit heures.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr08",
+      "group": "agreement",
+      "start": 21,
+      "error": "restent",
+      "expected": "reste",
+      "input": "La liste des invités restent confidentielle.",
+      "reference": "La liste des invités reste confidentielle.",
+      "test": {
+        "qelvora": "La liste des invités reste confidentielle.",
+        "mac": [],
+        "other": [
+          {
+            "start": 29,
+            "end": 43,
+            "kind": "grammar",
+            "restores": false
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "La liste des invités reste confidentielle.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr09",
+      "group": "context",
+      "start": 16,
+      "error": "a",
+      "expected": "à",
+      "input": "Le bureau ouvre a huit heures.",
+      "reference": "Le bureau ouvre à huit heures.",
+      "test": {
+        "qelvora": "Le bureau ouvre à huit heures.",
+        "mac": [],
+        "other": [
+          {
+            "start": 16,
+            "end": 17,
+            "kind": "grammar",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Le bureau ouvre à huit heures.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr10",
+      "group": "context",
+      "start": 12,
+      "error": "on",
+      "expected": "ont",
+      "input": "Les clients on reçu le colis.",
+      "reference": "Les clients ont reçu le colis.",
+      "test": {
+        "qelvora": "Les clients ont reçu le colis.",
+        "mac": [],
+        "other": [
+          {
+            "start": 12,
+            "end": 14,
+            "kind": "grammar",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Les clients ont reçu le colis.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr11",
+      "group": "context",
+      "start": 11,
+      "error": "et",
+      "expected": "est",
+      "input": "Le rapport et disponible en ligne.",
+      "reference": "Le rapport est disponible en ligne.",
+      "test": {
+        "qelvora": "Le rapport est disponible en ligne.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "Le rapport est disponible en ligne.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "fr12",
+      "group": "context",
+      "start": 13,
+      "error": "sont",
+      "expected": "son",
+      "input": "Paul a perdu sont badge.",
+      "reference": "Paul a perdu son badge.",
+      "test": {
+        "qelvora": "Paul a perdu son badge.",
+        "mac": [],
+        "other": [
+          {
+            "start": 13,
+            "end": 17,
+            "kind": "grammar",
+            "restores": true
+          },
+          {
+            "start": 18,
+            "end": 23,
+            "kind": "grammar",
+            "restores": false
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Paul a perdu son badge.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en01",
+      "group": "typo",
+      "start": 16,
+      "error": "messsage",
+      "expected": "message",
+      "input": "Thanks for your messsage on Monday.",
+      "reference": "Thanks for your message on Monday.",
+      "test": {
+        "qelvora": "Thanks for your message on Monday.",
+        "mac": [
+          {
+            "end": 24,
+            "kind": "spelling",
+            "start": 16,
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 16,
+            "end": 24,
+            "kind": "Spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Thanks for your message on Monday.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en02",
+      "group": "typo",
+      "start": 4,
+      "error": "meetting",
+      "expected": "meeting",
+      "input": "Our meetting starts at noon.",
+      "reference": "Our meeting starts at noon.",
+      "test": {
+        "qelvora": "Our meeting starts at noon.",
+        "mac": [
+          {
+            "end": 12,
+            "kind": "spelling",
+            "start": 4,
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 4,
+            "end": 12,
+            "kind": "Spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "Our meeting starts at noon.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en03",
+      "group": "typo",
+      "start": 15,
+      "error": "invooice",
+      "expected": "invoice",
+      "input": "I attached the invooice for June.",
+      "reference": "I attached the invoice for June.",
+      "test": {
+        "qelvora": "I attached the invoice for June.",
+        "mac": [
+          {
+            "end": 23,
+            "kind": "spelling",
+            "start": 15,
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 15,
+            "end": 23,
+            "kind": "Spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "I attached the invoice for June.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en04",
+      "group": "typo",
+      "start": 15,
+      "error": "passsword",
+      "expected": "password",
+      "input": "We changed the passsword yesterday.",
+      "reference": "We changed the password yesterday.",
+      "test": {
+        "qelvora": "We changed the password yesterday.",
+        "mac": [
+          {
+            "end": 24,
+            "kind": "spelling",
+            "start": 15,
+            "restores": true
+          }
+        ],
+        "other": [
+          {
+            "start": 15,
+            "end": 24,
+            "kind": "Spelling",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "We changed the password yesterday.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en05",
+      "group": "agreement",
+      "start": 14,
+      "error": "is",
+      "expected": "are",
+      "input": "The two doors is closed.",
+      "reference": "The two doors are closed.",
+      "test": {
+        "qelvora": "The two doors are closed.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "The two doors are closed.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en06",
+      "group": "agreement",
+      "start": 20,
+      "error": "needs",
+      "expected": "need",
+      "input": "These three letters needs a reply.",
+      "reference": "These three letters need a reply.",
+      "test": {
+        "qelvora": "These three letters need a reply.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "These three letters need a reply.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en07",
+      "group": "agreement",
+      "start": 16,
+      "error": "leave",
+      "expected": "leaves",
+      "input": "The first train leave at eight.",
+      "reference": "The first train leaves at eight.",
+      "test": {
+        "qelvora": "The first train leaves at eight.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "The first train leaves at eight o'clock.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en08",
+      "group": "agreement",
+      "start": 19,
+      "error": "remain",
+      "expected": "remains",
+      "input": "The list of guests remain confidential.",
+      "reference": "The list of guests remains confidential.",
+      "test": {
+        "qelvora": "The list of guests remains confidential.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "The list of guests remains confidential.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en09",
+      "group": "context",
+      "start": 26,
+      "error": "everyday",
+      "expected": "every day",
+      "input": "The office opens at eight everyday.",
+      "reference": "The office opens at eight every day.",
+      "test": {
+        "qelvora": "The office opens at eight every day.",
+        "mac": [],
+        "other": [
+          {
+            "start": 26,
+            "end": 34,
+            "kind": "WordChoice",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "The office opens at eight every day.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en10",
+      "group": "context",
+      "start": 21,
+      "error": "there",
+      "expected": "their",
+      "input": "The clients received there package.",
+      "reference": "The clients received their package.",
+      "test": {
+        "qelvora": "The clients received their package.",
+        "mac": [],
+        "other": [
+          {
+            "start": 21,
+            "end": 26,
+            "kind": "Grammar",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "The clients received their package.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en11",
+      "group": "context",
+      "start": 23,
+      "error": "then",
+      "expected": "than",
+      "input": "This report is shorter then the last one.",
+      "reference": "This report is shorter than the last one.",
+      "test": {
+        "qelvora": "This report is shorter than the last one.",
+        "mac": [],
+        "other": [
+          {
+            "start": 23,
+            "end": 27,
+            "kind": "Miscellaneous",
+            "restores": true
+          }
+        ]
+      },
+      "control": {
+        "qelvora": "This report is shorter than the last one.",
+        "mac": [],
+        "other": []
+      }
+    },
+    {
+      "id": "en12",
+      "group": "context",
+      "start": 13,
+      "error": "you’re",
+      "expected": "your",
+      "input": "Please bring you’re badge.",
+      "reference": "Please bring your badge.",
+      "test": {
+        "qelvora": "Please bring your badge.",
+        "mac": [],
+        "other": []
+      },
+      "control": {
+        "qelvora": "Please bring your badge.",
+        "mac": [],
+        "other": []
+      }
+    }
+  ]
+}
