@@ -1,6 +1,11 @@
 import { escapeHTML } from './shell.mjs';
 
 export const model = (tag, label) => `<a href="https://ollama.com/library/${tag}">${label}</a>`;
+export const modelTestPath = fr => fr ? '/fr/guides/modele-ia-local-correction-francais/#model-test' : '/blog/best-local-llms-for-writing/#model-test';
+export const researchLicense = 'https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf';
+export const modelNotice = fr => fr
+  ? `Pour Qwen 2.5 <strong>3B</strong>, la <a href="${researchLicense}">licence de recherche</a> prévoit une demande de licence pour un usage commercial. Vérifie la version choisie. <a href="${modelTestPath(true)}">Notre essai</a> porte sur les versions 1.5B et 4B.`
+  : `For Qwen 2.5 <strong>3B</strong>, the <a href="${researchLicense}">research license</a> calls for a license request for commercial use. Check the exact tag. <a href="${modelTestPath(false)}">Our test</a> covers 1.5B and 4B.`;
 export function sample(draft, check, label = 'Check for', first = 'Draft') {
   return `<dl class="sample"><dt>${first}</dt><dd>${draft}</dd><dt>${label}</dt><dd>${check}</dd></dl>`;
 }
@@ -48,6 +53,7 @@ export const modelPicker = fr => {
         <div id="models" aria-live="polite">${choices.map(([key,label,tag,name,size])=>`<section data-memory="${key}">
           <h3>${label} · ${model(tag,name)}</h3>
           <p>${fr ? 'Téléchargement d’environ ' + size + '. Dans Start here, choisis Download model ou utilise cette commande dans le Terminal.' : 'About ' + size + ' to download. Choose Download model in Start here or use this command in Terminal.'}</p>
+          ${key==='small'?`<p>${modelNotice(fr)}</p>`:''}
           <div class="pull"><code id="${key}-line">ollama pull ${tag}</code><button type="button" class="text-link js-only" data-copy="${key}"><span>${fr?'Copier':'Copy'}</span></button></div>
         </section>`).join('')}</div>
         <p>${fr ? 'La mémoire sert à choisir le premier essai. Elle ne garantit ni la vitesse ni la qualité du résultat. La sélection reste dans ton navigateur.' : 'Qelvora uses RAM to suggest a first download. It cannot predict speed or quality. This choice stays in your browser.'}</p>

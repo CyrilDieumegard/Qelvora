@@ -63,6 +63,10 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 
 ## Recorded examples
 
+- [Qwen 2.5 1.5B vs Qwen3 4B Instruct on Mac](${origin}/blog/best-local-llms-for-writing/#model-test): Same Qelvora Correct setting on 24 drafts, 24 faulty sentences and 24 clean controls. Both models repeated their 72 results in reverse order. The Qwen 2.5 3B setup suggestion was outside this test.
+- [Choisir un modèle Ollama pour le français](${origin}/fr/guides/modele-ia-local-correction-francais/#model-test): Sorties comparées sur 72 textes. Les deux modèles testés et la version 3B suggérée n’ont pas tous la même licence.
+- [Reproduce the model comparison](${repo}/tree/main/web/evaluation/models): Original cases, model digests, scoring method and 288 recorded responses.
+
 - [Qwen3 4B proofreading test](${origin+resultsPath(false)}): 24 corrections, four translations and a separate follow-up on four mixed-language messages, with original inputs and outputs.
 - [Résultats et méthode en français](${origin+resultsPath(true)}): Une phrase a changé de langue pendant la correction.
 - [Reproduction instructions](${repo}/tree/main/web/evaluation): Swift runner and scoring script.

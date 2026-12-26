@@ -21,7 +21,7 @@ Qelvora is a free, open-source macOS menu bar app. Write in the editor, highligh
 
 1. On macOS 14 or later, [install Ollama](https://ollama.com/download/mac) and open it.
 2. [Download Qelvora 0.1.28](https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg), open the disk image and drag Qelvora to Applications. Launch the app from there. The official download is free, signed and notarized.
-3. Open the feather in the menu bar and choose **Start here**. Select an installed writing model or download the suggestion. For a small first download, try [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b) (about 1.9 GB). [Qwen3 4B Instruct](https://ollama.com/library/qwen3:4b-instruct) takes about 2.5 GB to download. Both need additional memory to run.
+3. Open the feather in the menu bar and choose **Start here**. Select an installed writing model or download the suggestion. Check the model’s license and available memory. [Qwen3 4B Instruct](https://ollama.com/library/qwen3:4b-instruct) takes about 2.5 GB to download. The smaller setup suggestion, [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b), comes with a [research license](https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf) that calls for a license request for commercial use.
 4. Choose **English** or **Français**, then **Correct sample**. Compare the highlighted words. The sample stays out of history. No Accessibility or Screen Recording access is needed for this step.
 
 If the model list is empty, check that Ollama is running on this Mac and choose **Refresh**. See the [setup guide](https://qelvora.app/blog/ollama-setup-writing-assistant-macos/) and [connection checks](https://qelvora.app/blog/local-ollama-text-correction/).
@@ -48,6 +48,10 @@ For a worked example, see [24 English and French corrections with Qwen3 4B](http
 - Model downloads and Sparkle update checks use the network. The app has no DataFast telemetry. The public website measures visits and actions such as download clicks. Its interactive examples are recorded results.
 
 ## Check the recorded examples
+
+[Compare two model sizes on 72 texts](https://qelvora.app/blog/best-local-llms-for-writing/#model-test) · [Essai en français](https://qelvora.app/fr/guides/modele-ia-local-correction-francais/#model-test) · [Run the comparison](web/evaluation/models/)
+
+Qwen 2.5 **1.5B** is an additional 986 MB option with an Apache 2.0 license. It translated part of each of our four mixed-language messages during correction. Qwen3 4B Instruct did so once.
 
 [Compare 24 proofreading results](https://qelvora.app/blog/qwen3-4b-proofreading-test/) or [see what a rewrite can change](https://qelvora.app/blog/best-prompts-local-llm-text-correction/#editing-modes). The second experiment tracks names, dates and language changes in three editing modes. The [French guide](https://qelvora.app/fr/guides/prompts-correction-reformulation-ollama/#french-prompt) includes the direct Ollama prompt used for the follow-up. The [test inputs, scoring and reproduction instructions](web/evaluation/README.md) use fictional examples.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qwen, Gemma and DeepSeek for writing on Mac | Qelvora</title>
-  <meta name="description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.">
+  <meta name="description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e6f4ff">
   <link rel="canonical" href="https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/">
@@ -13,11 +13,11 @@
   <link rel="alternate" hreflang="x-default" href="https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="article:published_time" content="2026-07-03T14:10:06+02:00">
-  <meta property="article:modified_time" content="2026-12-26T01:03:25+01:00">
+  <meta property="article:modified_time" content="2026-12-26T13:37:21+01:00">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Qelvora">
   <meta property="og:title" content="Qwen, Gemma and DeepSeek for writing on Mac | Qelvora">
-  <meta property="og:description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.">
+  <meta property="og:description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/">
   <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Qwen, Gemma and DeepSeek for writing on Mac | Qelvora">
-  <meta name="twitter:description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.">
+  <meta name="twitter:description" content="Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.">
   <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
   <meta name="twitter:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <link rel="icon" href="/assets/feather.webp">
@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/styles.css?v=f5eb9734e6">
   <script src="/site.js?v=f5fac90751" defer></script>
   <script src="/analytics.js?v=79477ba606" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/#article","headline":"Compare Qwen, Gemma and DeepSeek on your drafts","description":"Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.","url":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/","image":["https://qelvora.app/assets/qelvora-preview.png"],"datePublished":"2026-07-03T14:10:06+02:00","dateModified":"2026-12-26T01:03:25+01:00","author":{"@type":"Person","@id":"https://qelvora.app/#developer","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Models","mainEntityOfPage":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/","inLanguage":"en","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/blog/#guides","name":"Qelvora guides","url":"https://qelvora.app/blog/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://ollama.com/library/qwen2.5:3b","https://ollama.com/library/gemma4:e4b","https://ollama.com/library/deepseek-r1:7b"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Compare Qwen, Gemma and DeepSeek on your drafts","item":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/#article","headline":"Compare Qwen, Gemma and DeepSeek on your drafts","description":"Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.","url":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/","image":["https://qelvora.app/assets/qelvora-preview.png"],"datePublished":"2026-07-03T14:10:06+02:00","dateModified":"2026-12-26T13:37:21+01:00","author":{"@type":"Person","@id":"https://qelvora.app/#developer","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Models","mainEntityOfPage":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/","inLanguage":"en","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/blog/#guides","name":"Qelvora guides","url":"https://qelvora.app/blog/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://ollama.com/library/qwen2.5:3b","https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf","https://ollama.com/library/gemma4:e4b","https://ollama.com/library/deepseek-r1:7b"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Compare Qwen, Gemma and DeepSeek on your drafts","item":"https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/"}]}]}</script>
 </head>
 <body class="article">
   <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +54,8 @@
     <article class="article-body" data-placement="article">
       <a class="text-link back" href="/blog/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>All guides</a>
       <h1>Compare Qwen, Gemma and DeepSeek on your drafts</h1>
-      <p class="article-lead">Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.</p>
-      <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26T01:03:25+01:00">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
+      <p class="article-lead">Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.</p>
+      <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26T13:37:21+01:00">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <ol><li><a href="#choose-comparable-downloads">Choose comparable downloads</a></li><li><a href="#use-the-same-constraints">Use the same constraints</a></li><li><a href="#keep-a-small-scorecard">Keep a small scorecard</a></li><li><a href="#record-one-row-per-model-tag">Record one row per model tag</a></li></ol>
       </details>
@@ -63,7 +63,7 @@
       <h2 id="choose-comparable-downloads">Choose comparable downloads</h2>
       <p>Start with the file size and the task. The model names below go to Ollama’s listings. Sizes can change as builds are updated.</p>
       <ul>
-        <li><a href="https://ollama.com/library/qwen2.5:3b">Qwen 2.5 3B</a> is a 1.9 GB starting point for short drafts.</li>
+        <li><a href="https://ollama.com/library/qwen2.5:3b">Qwen 2.5 3B</a> is about 1.9 GB. For Qwen 2.5 <strong>3B</strong>, the <a href="https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf">research license</a> calls for a license request for commercial use. Check the exact tag. <a href="/blog/best-local-llms-for-writing/#model-test">Our test</a> covers 1.5B and 4B.</li>
         <li><a href="https://ollama.com/library/gemma4:e4b">Gemma 4 E4B</a> has different packages depending on hardware. Check the listing for your Mac.</li>
         <li><a href="https://ollama.com/library/deepseek-r1:7b">DeepSeek R1 7B</a> is a reasoning model with a download of about 4.7 GB. For proofreading, check whether you get a usable sentence without extra explanation.</li>
       </ul>

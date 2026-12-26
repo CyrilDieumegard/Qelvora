@@ -11,6 +11,9 @@ import { score as pairedScore, overlap } from './evaluation/pairs/score.mjs';
 import { score as screenScore, preserves } from './evaluation/screen/score.mjs';
 import { screenData } from './screen-study.mjs';
 import { pairData } from './paired-study.mjs';
+import { packet, scores as modelScores, path as comparisonPath } from './evaluation/models/recording.mjs';
+import { tags as compared, tally as modelTally } from './evaluation/models/trials.mjs';
+import { modelTestPath, researchLicense } from './content.mjs';
 import { guides } from './guides.mjs';
 import { pageRedirect } from './page-redirect.mjs';
 import { release, dmg, origin, libraryFor, homeFor } from './shell.mjs';
@@ -566,6 +569,52 @@ test('Screen text, OCR output and the direct translation control remain distingu
         assert.equal((html.match(/<strong><code>01<\/code><\/strong>/g)||[]).length,2);
         assert(html.replace(/<\/?(?:strong|code)>/g,'').includes(escapeHTML(r.fromText)));
       }
+    }
+  }
+});
+
+test('Two local models use the same inputs and references, including unmodified controls', () => {
+  const sample=JSON.parse(read('/data/qwen3-4b-qelvora-0.1.28.json')).filter(r=>!r.translateTo);
+  const pairs=JSON.parse(read(pairData)).cases;
+  assert.deepEqual(packet.cases.slice(0,24).map(r=>r.input),sample.map(r=>r.input));
+  assert.deepEqual(packet.cases.slice(24,48).map(r=>r.input),pairs.map(r=>r.input));
+  assert.deepEqual(packet.cases.slice(48).map(r=>r.input),pairs.map(r=>r.reference));
+  assert.deepEqual(packet.cases.map(r=>r.results[compared[1]][0].text),[
+    ...sample.map(r=>r.output),...pairs.map(r=>r.test.qelvora),...pairs.map(r=>r.control.qelvora)
+  ]);
+  for(const tag of compared) {
+    for(const type of ['sample','fault','control']) {
+      const counts=modelTally(packet.cases,tag,type);
+      assert.equal(counts.reproduced,24);
+      assert.equal(counts.blocked,0);
+      assert.equal(counts.exact+counts.apostrophe+counts.different,24);
+    }
+  }
+});
+test('Published model comparisons have matching tables, source links, examples and license guidance', () => {
+  assert(!compared.includes('qwen2.5:3b'));
+  const chart=JSON.parse(read(comparisonPath));
+  for(const fr of [true,false]){
+    const article=articles.find(g=>g.fr===fr&&g.key==='models');
+    const markup=pages.get(linkFor(article));
+    assert.equal(linkFor(article)+'#model-test',modelTestPath(fr));
+    assert.equal(metadata(markup)[0].hasPart.distribution[0].contentUrl,origin+comparisonPath);
+    assert(pages.get(homeFor(fr)).includes('href="'+modelTestPath(fr)+'"'));
+    for(const [a,b] of modelScores)assert(markup.includes(`<td>${a.exact} / ${a.n}</td><td>${b.exact} / ${b.n}</td>`));
+    const ids=[...markup.matchAll(/data-copy="model-([a-z0-9-]+)"/g)].map(m=>m[1]);
+    assert.equal(ids.length,8);
+    assert.equal(new Set(ids).size,8);
+    for (const id of ids) {
+      const found=chart.cases.find(r=>r.id===id);
+      const start=markup.indexOf('id="model-'+id+'-line"');
+      assert(start>=0);
+      const fragment=markup.slice(start,markup.indexOf('</li>',start));
+      for(const value of [found.input,found.reference,...compared.map(tag=>found.results[tag][0].text)]) {
+        assert(fragment.includes(escapeHTML(value)),id);
+      }
+    }
+    for (const a of articles.filter(g=>g.fr===fr && (['setup','models','hardware','families'].includes(g.key)||g.legacyRoute))) {
+      if(a.body.includes('qwen2.5:3b')||a.body.includes('Qwen 2.5 3B'))assert(a.body.includes(researchLicense),a.key);
     }
   }
 });

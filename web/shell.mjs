@@ -9,7 +9,8 @@ export const dmg = `${repo}/releases/download/v${release.version}/Qelvora-${rele
 // 1ee5d82 published the bilingual edition, 0726c2c added the writing experiment.
 export const bilingualEdition = '2026-12-26T01:03:25+01:00';
 export const writingStudy = '2026-12-26T01:36:16+01:00';
-export const updated = writingStudy;
+// Home FAQs and the two guide lists now include the December model comparison.
+export const updated = '2026-12-26T13:37:21+01:00';
 export const homeFor = fr => fr ? '/fr/' : '/';
 export const libraryFor = fr => fr ? '/fr/guides/' : '/blog/';
 export const developer = { '@type': 'Person', '@id': origin + '/#developer', name: 'Cyril Dieumegard', url: 'https://github.com/CyrilDieumegard' };

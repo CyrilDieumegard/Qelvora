@@ -21,6 +21,10 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 
 ## Recorded examples
 
+- [Qwen 2.5 1.5B vs Qwen3 4B Instruct on Mac](https://qelvora.app/blog/best-local-llms-for-writing/#model-test): Same Qelvora Correct setting on 24 drafts, 24 faulty sentences and 24 clean controls. Both models repeated their 72 results in reverse order. The Qwen 2.5 3B setup suggestion was outside this test.
+- [Choisir un modèle Ollama pour le français](https://qelvora.app/fr/guides/modele-ia-local-correction-francais/#model-test): Sorties comparées sur 72 textes. Les deux modèles testés et la version 3B suggérée n’ont pas tous la même licence.
+- [Reproduce the model comparison](https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation/models): Original cases, model digests, scoring method and 288 recorded responses.
+
 - [Qwen3 4B proofreading test](https://qelvora.app/blog/qwen3-4b-proofreading-test/): 24 corrections, four translations and a separate follow-up on four mixed-language messages, with original inputs and outputs.
 - [Résultats et méthode en français](https://qelvora.app/fr/guides/test-correction-qwen3-4b/): Une phrase a changé de langue pendant la correction.
 - [Reproduction instructions](https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation): Swift runner and scoring script.
@@ -37,13 +41,13 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 
 ## [Mac writing guides](https://qelvora.app/blog/)
 
-- [Which local LLM should you use for writing?](https://qelvora.app/blog/best-local-llms-for-writing/): Start with Qwen 2.5 3B for a small download or Qwen3 4B Instruct for a bilingual trial. Test accuracy on your drafts before choosing a larger model.
+- [Which local LLM should you use for writing?](https://qelvora.app/blog/best-local-llms-for-writing/): Compare Qwen 2.5 1.5B with Qwen3 4B Instruct on 72 English and French proofreading examples. See what each model fixed and which correct sentences it changed.
 - [Check grammar offline on your Mac](https://qelvora.app/blog/local-grammar-checker-macos/): Qelvora checks grammar on demand with a local Ollama model. Paste a draft or select a sentence, review the changes and decide what to keep.
 - [Check spelling in context on a Mac](https://qelvora.app/blog/local-spell-checker-llm-mac/): Use a whole sentence to catch real words in the wrong place. Compare the Mac spell checker with an offline Qelvora edit of “your” and “you’re”.
 - [Set up Ollama and Qelvora for writing on Mac](https://qelvora.app/blog/ollama-setup-writing-assistant-macos/): Install Ollama and Qelvora on macOS 14 or later, select a downloaded writing model and check a sentence without granting access to other apps.
 - [Translate a message offline on Mac with Ollama](https://qelvora.app/blog/local-ai-translation-macos/): Translate the original, a correction or a rewrite into seven target languages on Mac. Compare the result with the source before copying it back.
 - [What stays on your Mac with Qelvora?](https://qelvora.app/blog/private-ai-writing-assistant-macos/): Qelvora sends drafts to a local Ollama model. History is off by default. Check how clipboard tools, updates and website analytics affect your privacy.
-- [Compare Qwen, Gemma and DeepSeek on your drafts](https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/): Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.
+- [Compare Qwen, Gemma and DeepSeek on your drafts](https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/): Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.
 - [Pick an Ollama model that fits your Mac](https://qelvora.app/blog/best-ollama-models-for-mac-writing/): Qelvora suggests Qwen 2.5 3B below 16 GB of RAM and Qwen3 4B Instruct from 16 GB. Compare the download sizes and copy the matching Ollama command.
 - [Correct text with Ollama and fix connection problems](https://qelvora.app/blog/local-ollama-text-correction/): To correct text with Ollama, choose a downloaded model in Qelvora and run Correct sample. If that fails, check the local server, model and editor in order.
 - [Ollama prompts for proofreading and rewriting on Mac](https://qelvora.app/blog/best-prompts-local-llm-text-correction/): Try prompts for grammar, tone and shorter replies. See how Qwen3 4B Instruct handled names, dates and language on 24 English and French drafts.
@@ -78,7 +82,7 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 
 - [Installer Ollama et Qelvora sur Mac](https://qelvora.app/fr/guides/installer-ollama-mac/): Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.
 - [Quel modèle Ollama choisir pour ton Mac ?](https://qelvora.app/fr/guides/modele-ollama-memoire-mac/): Qelvora propose Qwen 2.5 3B sous 16 Go de mémoire et Qwen3 4B Instruct à partir de 16 Go. Compare les tailles et copie la commande de téléchargement.
-- [Quel modèle local pour corriger le français ?](https://qelvora.app/fr/guides/modele-ia-local-correction-francais/): Pour un premier essai léger, utilise Qwen 2.5 3B. Pour vérifier les accords et les messages bilingues, compare Qwen3 4B Instruct à tes propres exemples.
+- [Quel modèle local pour corriger le français ?](https://qelvora.app/fr/guides/modele-ia-local-correction-francais/): Compare Qwen 2.5 1.5B et Qwen3 4B sur Mac à partir de 72 exemples, dont quatre messages bilingues. Vérifie les accords, les changements de langue et les licences.
 - [Comparer Qwen, Gemma et DeepSeek pour écrire](https://qelvora.app/fr/guides/qwen-gemma-deepseek-redaction-mac/): Compare une version précise de chaque modèle sur la même phrase. Contrôle les négations, le ton, les références et le temps d’attente après chargement.
 - [Ollama ne répond pas sur Mac, que vérifier ?](https://qelvora.app/fr/guides/ollama-ne-repond-pas-mac/): Vérifie que le serveur local répond et qu’un modèle de texte est installé. Si l’exemple fonctionne, teste la sélection dans ton application.
 - [Retrouver Qelvora dans la barre des menus](https://qelvora.app/fr/guides/qelvora-barre-des-menus-mac/): Après le lancement, cherche la plume près de l’horloge. Elle ouvre l’éditeur, les commandes de capture, les traductions, les réglages et le choix du modèle.

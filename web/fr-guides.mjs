@@ -1,6 +1,7 @@
-import { model, sample, screen, table, resultsPath, modelPicker } from './content.mjs';
+import { model, sample, screen, table, resultsPath, modelPicker, modelNotice, modelTestPath } from './content.mjs';
 import { bilingualEdition } from './shell.mjs';
 
+import { modelStudy, modelRevision, modelMetadata } from './model-study.mjs';
 const results = resultsPath(true);
 const example = (input,output,label = 'Proposition') => sample(input,output,label,'Brouillon');
 const route = '/fr/guides/';
@@ -14,6 +15,7 @@ const editor = '<strong lang="en">Write or translate</strong>';
 // Keep the English labels that users will see in the Mac app.
 const local = {
   setup:{
+    modified:modelRevision,
     slug:'installer-ollama-mac',group:'Setup',
     title:'Installer Ollama et Qelvora sur Mac',
     search:'Installer Ollama sur Mac pour corriger ses textes',
@@ -26,6 +28,7 @@ const local = {
       <p><a href="/fr/#download">Télécharge Qelvora</a>, ouvre le fichier DMG et glisse l’application dans Applications. Lance-la depuis ce dossier. Dans la barre des menus, clique sur la plume puis sur <strong>Start here</strong>. Utilise <strong>Refresh</strong> si Ollama vient de démarrer.</p>
       <h2>Choisir le modèle de correction</h2>
       <p>Si tu vois déjà un modèle de génération de texte installé, sélectionne-le. Sinon, clique sur <strong>Download model</strong>. Qelvora propose ${qwen25} (environ 1,9 Go) en dessous de 16 Go de mémoire et ${qwen3} (environ 2,5 Go) à partir de 16 Go.</p>
+      <p>${modelNotice(true)}</p>
       ${screen('setup-download','Start here propose le téléchargement de Qwen3 4B Instruct, environ 2,5 Go.','All models and downloads donne accès aux autres modèles.',true)}
       <h2>Faire un premier essai</h2>
       <p>Quand <strong>Ready for writing</strong> apparaît, choisis Français puis <strong>Correct sample</strong>. Cet exemple reste hors de l’historique. Pour tester une autre phrase, ouvre ${editor}, saisis le brouillon et clique sur <strong>Correct</strong>.</p>
@@ -35,6 +38,7 @@ const local = {
       <p>Ouvre le Terminal et saisis <code>curl http://127.0.0.1:11434/api/tags</code>. Une liste vide indique qu’Ollama répond mais n’a rien à proposer. Si la connexion échoue, regarde les <a href="${route}ollama-ne-repond-pas-mac/">vérifications de connexion</a>.</p>`
   },
   hardware:{
+    modified:modelRevision,
     slug:'modele-ollama-memoire-mac',group:'Models',
     title:'Quel modèle Ollama choisir pour ton Mac ?',
     search:'Modèle Ollama pour Mac selon la mémoire disponible',
@@ -52,13 +56,15 @@ const local = {
       <p>Si tu constates un changement de langue ou une négation oubliée, garde l’exemple sans les données personnelles. Teste exactement la même phrase avec le second modèle. Les <a href="${results}#results">24 corrections enregistrées</a> peuvent servir de point de départ.</p>`
   },
   models:{
+    modified:modelRevision, dataset:modelMetadata(true),
     slug:'modele-ia-local-correction-francais',group:'Models',
     title:'Quel modèle local pour corriger le français ?',
-    search:'Choisir un modèle local pour corriger le français',
-    lead:'Pour un premier essai léger, utilise Qwen 2.5 3B. Pour vérifier les accords et les messages bilingues, compare Qwen3 4B Instruct à tes propres exemples.',
-    topics:topics+' LLM orthographe français ton accords',
+    search:'Modèle Ollama pour le français · Qwen 1.5B ou 4B ?',
+    lead:'Compare Qwen 2.5 1.5B et Qwen3 4B sur Mac à partir de 72 exemples, dont quatre messages bilingues. Vérifie les accords, les changements de langue et les licences.',
+    topics:topics+' LLM orthographe français ton accords qwen2.5:1.5b 986 Mo exemple',
     related:['hardware','evaluation','families'],
     body:`
+      ${modelStudy(true)}
       <h2>Commencer par les erreurs de tes propres textes</h2>
       <p>Note une erreur que tu fais souvent, une phrase qui devrait rester intacte et une phrase qui contient une contrainte. Retire les informations personnelles. Utilise ces trois entrées dans ${editor} en choisissant <strong>Correct</strong>.</p>
       ${table('Trois vérifications rapides',['Brouillon','Ce qu’il faut vérifier'],[
@@ -67,12 +73,13 @@ const local = {
         ['Nous n’avons pas encore signé le contrat.','La négation et « encore » doivent rester.']
       ])}
       <h2>Choisir deux candidats comparables</h2>
-      <p>${qwen25} représente environ 1,9 Go de téléchargement. ${qwen3} représente environ 2,5 Go. Vérifie la <a href="${route}modele-ollama-memoire-mac/">mémoire de ton Mac</a> avant de choisir. Commence par celui qui te laisse assez de place pour travailler.</p>
+      <p>Si tu testes une autre paire, note les noms complets et les réglages. Donne la même phrase à chaque modèle dans une nouvelle demande. Vérifie la <a href="${route}modele-ollama-memoire-mac/">mémoire de ton Mac</a> avant de choisir. Commence par le modèle qui laisse assez de mémoire à tes autres applications.</p>
       <h2>Ce que montre l’essai de Qwen3</h2>
       <p>Dans <a href="${results}">notre série de 24 corrections</a>, les dix phrases françaises ont conservé leur sens. Une apostrophe courbe a été remplacée par une droite. Dans un message bilingue, une consigne anglaise a été traduite malgré la demande de correction.</p>
-      <p>Nous n’avons pas comparé la précision des deux modèles sur cet ensemble. Garde celui qui respecte les formulations que tu emploies et dont le temps de réponse te convient.</p>`
+      <p>Pour un texte bilingue, corrige chaque langue séparément. Compare le résultat au message de départ avant de remplacer le texte.</p>`
   },
   families:{
+    modified:modelRevision,
     slug:'qwen-gemma-deepseek-redaction-mac',group:'Models',
     title:'Comparer Qwen, Gemma et DeepSeek pour écrire',
     search:'Qwen, Gemma ou DeepSeek pour écrire sur Mac',
@@ -81,13 +88,13 @@ const local = {
     related:['models','prompts','evaluation'],
     body:`
       <h2>Noter la version complète</h2>
-      <p>Un nom de famille comme « Qwen » couvre plusieurs tailles. Dans les réglages, relève le nom complet. Essaie par exemple ${qwen25} ou ${qwen3}. Pour un autre type de modèle, consulte les fiches de ${model('gemma4:e4b','Gemma 4 E4B')} et de ${model('deepseek-r1:7b','DeepSeek R1 7B')} avant de télécharger quoi que ce soit.</p>
+      <p>Un nom de famille comme « Qwen » couvre plusieurs tailles. Dans les réglages, relève le nom complet. Notre <a href="${modelTestPath(true)}">test de deux modèles Qwen</a> compare les versions 1.5B et 4B. Pour un autre type de modèle, consulte les fiches de ${model('gemma4:e4b','Gemma 4 E4B')} et de ${model('deepseek-r1:7b','DeepSeek R1 7B')} avant de télécharger quoi que ce soit.</p>
       <h2>Tester le respect du texte</h2>
       ${example('Je peux relire la PR #54 lundi, mais je ne peux pas la valider.', 'La relecture est possible. La validation ne l’est pas. Le lundi et le numéro doivent rester.', 'À vérifier')}
       <p>Commence avec <strong>Correct</strong>. Refuse une proposition qui supprime la négation ou ajoute une explication dans le message. Pour un modèle de raisonnement, vérifie particulièrement que la sortie contient seulement le texte à envoyer.</p>
       <h2>Comparer l’effort de relecture</h2>
       <p>Relève séparément le délai de la première réponse, celui de la suivante et le nombre de retouches que tu ferais avant l’envoi. Refais le test avec <strong>Shorter</strong> pour vérifier que le modèle sait raccourcir sans effacer la réserve.</p>
-      <p>Les <a href="${results}#method">résultats publiés</a> concernent uniquement Qwen3 4B Instruct. Tu peux reprendre les mêmes entrées avec les autres modèles pour comparer leurs sorties sur ton Mac.</p>`
+      <p>Reprends <a href="${results}#method">les 24 messages de référence</a> avec un autre modèle installé sur ton Mac. Nous n’avons pas mesuré les résultats de Gemma et de DeepSeek.</p>`
   },
   connection:{
     slug:'ollama-ne-repond-pas-mac',group:'Setup',

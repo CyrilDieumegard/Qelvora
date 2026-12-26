@@ -1,4 +1,5 @@
-import { model, sample, table, resultsPath } from './content.mjs';
+import { model, sample, table, resultsPath, modelTestPath } from './content.mjs';
+import { modelRevision } from './model-study.mjs';
 import { screenStudy, screenRevision, screenMetadata } from './screen-study.mjs';
 import { evaluation } from './evaluation.mjs';
 import { pairedTest, pairRevision, pairMetadata, grammalecte } from './paired-study.mjs';
@@ -167,6 +168,7 @@ export function fieldGuides(fr) {
       ${screenStudy(false)}`
     },
     intel: {
+      modified:modelRevision,
       date:published,fr,group:'Setup',related:['hardware','setup','alternatives'],
       slug:fr?'outils-ecriture-mac-intel':'writing-tools-intel-mac',
       title:fr?'Corriger et reformuler sur Mac Intel':'Writing tools for an Intel Mac',
@@ -178,7 +180,7 @@ export function fieldGuides(fr) {
       <p>Dans le menu Pomme, ouvre <strong>À propos de ce Mac</strong>. Note le processeur, la mémoire et la version de macOS. Les <a href="${apple}">Mac compatibles avec Apple Intelligence</a> n’incluent pas les modèles Intel. <a href="${mac}">Ollama prend en charge le processeur x86</a> sous macOS Sonoma 14 et versions ultérieures.</p>
       <p>Sur un système plus ancien, commence par <a href="${spelling}">le correcteur intégré de macOS</a> dans une application compatible. La version actuelle de Qelvora nécessite macOS 14 au minimum.</p>
       <h2>Évaluer le temps d’attente</h2>
-      <ol><li>Installe Ollama et Qelvora. Choisis ${model('qwen2.5:3b','Qwen 2.5 3B')} (environ 1,9 Go) si tu veux limiter le premier téléchargement.</li>
+      <ol><li>Installe Ollama et Qelvora. Pour limiter le téléchargement, essaie ${model('qwen2.5:1.5b','Qwen 2.5 1.5B')} (environ 986 Mo). Vérifie ses <a href="${modelTestPath(true)}">résultats sur des phrases bilingues</a>.</li>
       <li>Dans <strong>Write or translate</strong>, lance <strong>Correct</strong> sur un court message. La première demande peut inclure le chargement du modèle.</li>
       <li>Recommence avec une deuxième phrase. Observe la réactivité de ton éditeur et la pression sur la mémoire dans le Moniteur d’activité.</li></ol>
       <h2>Si le résultat tarde</h2>
@@ -187,7 +189,7 @@ export function fieldGuides(fr) {
       <p>Open Apple menu → About This Mac. Note the processor, memory and macOS version. Apple’s <a href="${apple}">Apple Intelligence requirements</a> exclude Intel Macs. <a href="${mac}">Ollama supports x86 CPU inference</a> on macOS Sonoma 14 or later.</p>
       <p>On an older operating system, try <a href="${spelling}">the spelling tools built into macOS</a> in a supported editor. The current version of Qelvora requires macOS 14 or later.</p>
       <h2>Find out how long an edit takes on your Mac</h2>
-      <ol><li>Install Ollama and Qelvora. Pick ${model('qwen2.5:3b','Qwen 2.5 3B')} (about 1.9 GB) for a compact first download.</li>
+      <ol><li>Install Ollama and Qelvora. Try ${model('qwen2.5:1.5b','Qwen 2.5 1.5B')} (about 986 MB) for a compact download. Check its <a href="${modelTestPath(false)}">edits on bilingual samples</a>.</li>
       <li>In <strong>Write or translate</strong>, run <strong>Correct</strong> on a short paragraph. The first request can include loading the model.</li>
       <li>Run a second sentence and see whether typing in your usual editor still feels comfortable. Check Memory Pressure in Activity Monitor.</li></ol>
       <h2>When corrections feel slow</h2>

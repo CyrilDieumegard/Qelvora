@@ -2,7 +2,8 @@ import { release } from './shell.mjs';
 
 // Every article has one public slug. Short, stable keys connect the reading paths.
 // Content is authored here, never loaded from a visitor or a remote CMS.
-import { model, sample, screen, table, resultsPath, modelPicker } from './content.mjs';
+import { model, sample, screen, table, resultsPath, modelPicker, modelNotice, modelTestPath } from './content.mjs';
+import { modelStudy, modelMetadata, modelRevision } from './model-study.mjs';
 const history = release.reviewBeforeReplace
   ? 'History is off by default. In Settings → History, you can save the last 20 corrections on this Mac. Turning it off leaves earlier entries in place. Remove them individually or choose Clear history.'
   : 'Qelvora 0.1.27 automatically stores up to 20 recent corrections on your Mac, including the original and the result. Use Settings → History → Clear history to remove them.';
@@ -19,16 +20,18 @@ const captureTopics = 'Correct selection Accessibility Select screen area Screen
 
 export const guides = {
   models: {
+    modified:modelRevision, dataset:modelMetadata(false),
     slug: 'best-local-llms-for-writing', date: '2026-07-01T16:58:06+02:00', group: 'Models',
     title: "Which local LLM should you use for writing?",
     search: "Best local LLMs for writing and proofreading on Mac",
-    topics: modelTopics,
-    lead: "Start with Qwen 2.5 3B for a small download or Qwen3 4B Instruct for a bilingual trial. Test accuracy on your drafts before choosing a larger model.",
+    topics: modelTopics+' qwen2.5:1.5b 986 MB comparison French English',
+    lead: "Compare Qwen 2.5 1.5B with Qwen3 4B Instruct on 72 English and French proofreading examples. See what each model fixed and which correct sentences it changed.",
     related: ['hardware', 'evaluation', 'families'],
     body: `
+      ${modelStudy(false)}
       <h2>Choose a first download</h2>
-      <p>${model('qwen2.5:3b', 'Qwen 2.5 3B')} is about 1.9 GB. Pick it first if you want to try a short email or have limited room on your Mac.</p>
-      <p>${model('gemma4:e4b', release.reviewBeforeReplace ? 'Gemma 4 E4B' : 'Gemma 4 4B')} is a larger option. ${release.reviewBeforeReplace ? 'Start here suggests Qwen 2.5 3B below 16 GB of memory and Qwen3 4B Instruct (about 2.5 GB) on Macs with 16 GB or more.' : 'Qelvora recommends Gemma by default. For a smaller download, choose Qwen in Settings → Model.'} Download size and memory use are different measures.</p>
+      <p>Open <strong>Start here</strong> and select a model you already have, if available. On Macs with 16 GB of memory or more, the first suggestion is Qwen3 4B Instruct. To compare the download with other options such as ${model('gemma4:e4b','Gemma 4 E4B')}, choose <strong>All models and downloads</strong>.</p>
+      <p>Try <strong>Correct sample</strong> in both languages. If something changes unexpectedly, copy a draft from the test above into the editor and compare your result to the one recorded here.</p>
       ${screen('setup-download', 'Start here suggests Qwen3 4B Instruct and shows its 2.5 GB download size.', 'Choose All models and downloads to compare sizes before downloading.')}
       <h2>Run a fair comparison</h2>
       ${sample('The meeting start at 2 pm.', 'The meeting starts at 2 pm.')}
@@ -38,7 +41,7 @@ export const guides = {
       <p>With ${model('qwen3:4b-instruct', 'Qwen3 4B Instruct')} on a Mac, Qelvora changed <span lang="fr">“Je vous envoi les documents avant 14 h.”</span> to <span lang="fr">“Je vous envoie les documents avant 14 h.”</span> The English translation kept the deadline. You can <a href="/#demo">switch between both examples</a> on the home page.</p>
       <p>Time the first request separately from the next few. Keep the smallest model that handles your recurring mistakes and leaves enough room for the applications you work in.</p>
       <h2>What changed in a real writing test?</h2>
-      <p>In <a href="${resultsPath(false)}">24 short Qwen3 4B correction examples</a>, 20 outputs matched their references exactly and three differed only by an apostrophe. One switched a sentence to French without being asked. This is a reason to test mixed-language passages separately, even when single-language corrections look good.</p>
+      <p>In our <a href="${resultsPath(false)}#bilingual">follow-up with Qwen3 4B</a>, splitting the four mixed drafts by language produced eight sentences that each matched the reference. Try that approach when a model translates a line on its own.</p>
       <p>If you are choosing by hardware, use the <a href="/blog/best-ollama-models-for-mac-writing/#selector">Mac memory selector</a>. To compare how two models edit with the same constraints, use the <a href="/blog/best-prompts-local-llm-text-correction/">three editing instructions</a>.</p>`
   },
   grammar: {
@@ -90,6 +93,7 @@ export const guides = {
       <p>In <a href="${resultsPath(false)}#results">our English test</a>, Qwen3 changed “Its important to keep its original name.” to “It's important to keep its original name.” The first word means “it is”. The second describes who owns the name.</p>`
   },
   setup: {
+    modified:modelRevision,
     slug: 'ollama-setup-writing-assistant-macos', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: "Set up Ollama and Qelvora for writing on Mac",
     search: "Ollama writing assistant for Mac, step by step",
@@ -103,7 +107,7 @@ export const guides = {
       <p><a href="/#download">Download Qelvora</a>, open the DMG, drag Qelvora to Applications and launch it there. ${release.reviewBeforeReplace ? 'Open Start here from the feather menu if it isn’t already open. If Ollama is running but not connected, click Refresh.' : 'Click the feather in the menu bar and choose Refresh.'}</p>
       <h2>2. Download or choose a model</h2>
       <p>${release.reviewBeforeReplace ? 'In Start here, pick an installed writing model or click Download model. Qelvora suggests Qwen 2.5 3B below 16 GB of memory and Qwen3 4B Instruct (about 2.5 GB) at 16 GB or more. Choose All models and downloads to see the other options.' : 'In Settings → Model, pick an installed local writing model or click Download beside a model. The app recommends Gemma 4 4B. Avoid cloud models if you want to keep your text on this Mac.'}</p>
-      <p>For a smaller download, choose ${model('qwen2.5:3b', 'Qwen 2.5 3B')} (about 1.9 GB). You can also install it in Terminal with <code>ollama pull qwen2.5:3b</code>. Then click Refresh in Qelvora and select that model.</p>
+      <p>Check the model tag before downloading. ${modelNotice(false)} If you install a model in Terminal, click <strong>Refresh</strong> in Qelvora to select it.</p>
       <h2>3. Make your first correction</h2>
       ${release.reviewBeforeReplace ? '<p>When Start here shows Ready for writing, choose English or Français and click <strong>Correct sample</strong>. The sample runs on your chosen model and stays out of history.</p>' : ''}
       <p>For your own test, open <strong>${editor}</strong>, enter the draft below and choose <strong>Correct</strong>. You can do this without allowing Accessibility or Screen Recording.</p>
@@ -116,6 +120,7 @@ export const guides = {
       <p>The Mac app is free. The model is a separate download with its own license. If you have an Intel Mac, read the <a href="/blog/writing-tools-intel-mac/">CPU and compatibility notes</a> before downloading a larger tag.</p>`
   },
   french: {
+    modified:modelRevision,
     slug: 'correcteur-orthographique-local-llm', date: '2026-07-03T13:53:33+02:00', group: 'Français', fr: true,
     title: "Corriger un texte en français sur Mac",
     search: "Correcteur orthographique français sur Mac avec Ollama",
@@ -127,7 +132,7 @@ export const guides = {
       <h2 id="installation">Installer Qelvora et Ollama</h2>
       <p>Sur macOS 14 ou une version plus récente, installe <a href="https://ollama.com/download/mac">Ollama pour Mac</a>, ouvre-le et laisse-le tourner. Puis <a href="/fr/#download">télécharge Qelvora</a>, ouvre le DMG, glisse Qelvora dans Applications et lance-le depuis ce dossier.</p>
       <p>${release.reviewBeforeReplace ? 'Clique sur la plume dans la barre des menus et ouvre <strong>Start here</strong>. Si Ollama reste introuvable, clique sur <strong>Refresh</strong>. Choisis un modèle local installé ou clique sur <strong>Download model</strong>. Une fois le modèle prêt, sélectionne Français et clique sur <strong>Correct sample</strong>. Cet essai reste hors de l’historique.' : 'Clique sur la plume dans la barre des menus, puis sur <strong>Refresh</strong>. Dans <strong>Settings → Model</strong>, choisis un modèle local installé ou télécharge celui que tu veux utiliser.'}</p>
-      <p>Pour un téléchargement plus léger, ${model('qwen2.5:3b', 'Qwen 2.5 3B')} (environ 1,9 Go) est disponible dans <strong>Settings → Model</strong>.</p>
+      <p>Dans <strong>Settings → Model</strong>, vérifie la taille et le nom du modèle. ${modelNotice(true)}</p>
       <h2>Vérifier ce qui change</h2>
       <p>Ouvre <strong>${editor}</strong>, saisis la phrase et choisis <strong>Correct</strong>. Tu peux faire cet essai sans donner accès aux autres applications.</p>
       ${sample('Je vous envoi les documents avant 14 h.', 'Je vous envoie les documents avant 14 h.', 'Correction', 'Brouillon')}
@@ -204,17 +209,18 @@ export const guides = {
       <p>If you only need one paragraph, type it into the editor and leave capture permissions off. Try the <a href="/blog/macos-ai-text-correction-without-cloud/">offline check</a> before using the workflow with your own material.</p>`
   },
   families: {
+    modified:modelRevision,
     slug: 'qwen-deepseek-gemma-writing-mac', date: '2026-07-03T14:10:06+02:00', group: 'Models',
     title: 'Compare Qwen, Gemma and DeepSeek on your drafts',
     search: "Qwen, Gemma and DeepSeek for writing on Mac",
     topics: 'Qwen2.5:3b Gemma4:e4b DeepSeek-R1:7b 1.9 GB',
-    lead: "Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.",
+    lead: "Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. See how two Qwen models handled the same 72 inputs.",
     related: ['evaluation', 'hardware', 'prompts'],
     body: `
       <h2>Choose comparable downloads</h2>
       <p>Start with the file size and the task. The model names below go to Ollama’s listings. Sizes can change as builds are updated.</p>
       <ul>
-        <li>${model('qwen2.5:3b','Qwen 2.5 3B')} is a 1.9 GB starting point for short drafts.</li>
+        <li>${model('qwen2.5:3b','Qwen 2.5 3B')} is about 1.9 GB. ${modelNotice(false)}</li>
         <li>${model('gemma4:e4b','Gemma 4 E4B')} has different packages depending on hardware. Check the listing for your Mac.</li>
         <li>${model('deepseek-r1:7b','DeepSeek R1 7B')} is a reasoning model with a download of about 4.7 GB. For proofreading, check whether you get a usable sentence without extra explanation.</li>
       </ul>
@@ -232,6 +238,7 @@ export const guides = {
       <p>Use the <a href="${resultsPath(false)}#method">same reference sentences as our Qwen3 run</a> to inspect the output from another installed model. There are no measured Gemma or DeepSeek scores here.</p>`
   },
   hardware: {
+    modified:modelRevision,
     slug: 'best-ollama-models-for-mac-writing', date: '2026-07-02T07:56:13+02:00', group: 'Models',
     title: "Pick an Ollama model that fits your Mac",
     search: "Best Ollama models for Mac writing by RAM",
@@ -421,15 +428,16 @@ export const guides = {
       <p>To translate a draft without correcting it, use <a href="/blog/local-ai-translation-macos/">Translate original</a>. To change the tone, use the editor’s writing modes.</p>`
   },
   offline: {
+    modified:modelRevision,
     slug: 'macos-ai-text-correction-without-cloud', date: '2026-07-02T07:56:13+02:00', group: 'Privacy',
     title: 'Check that proofreading works offline',
     search: "How to proofread offline on a Mac with Ollama",
-    topics: 'offline Wi-Fi Refresh Qwen2.5:3b',
+    topics: 'offline Wi-Fi Refresh qwen3:4b-instruct',
     lead: "Once Qelvora, Ollama and a writing model are installed, run a fresh correction without Internet access. This checks whether that model can answer offline.",
     related: ['privacy', 'connection', 'alternatives'],
     body: `
       <h2>Prepare while connected</h2>
-      <p>Install Qelvora and Ollama. Download a text generation model such as <code>qwen2.5:3b</code> and select it. Run a simple correction while connected so you know the editor and model are working.</p>
+      <p>Install Qelvora and Ollama. Download and select a <a href="${modelTestPath(false)}">local writing model</a> such as <code>qwen3:4b-instruct</code>. Run a simple correction while connected so you know the editor and model are working.</p>
       <h2>Run a new sentence without a network</h2>
       <ol>
         <li>Leave Ollama running. Disconnect Wi-Fi and any wired or tethered internet connection when convenient.</li>
