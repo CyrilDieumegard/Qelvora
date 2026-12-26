@@ -27,3 +27,6 @@ node_modules/
 .env
 .env.*
 .wrangler/
+
+# Site verification belongs only in the deployment that uses it.
+/site/indexnow-*.txt

@@ -378,3 +378,15 @@ test('French guide referrals survive setup without including searches or fragmen
   assert.equal(setup.goals[0].page_path,'/fr/');
   assert(!JSON.stringify([guide.goals,setup.goals]).match(/secret|private/));
 });
+
+test('Heavy decoration is deferred and site-verification files remain outside discovery', () => {
+  const rules=JSON.parse(read('_routes.json'));
+  assert(rules.exclude.includes('/indexnow-*'));
+  assert.match(read('_headers'),/\/indexnow-\*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex/);
+  for(const doc of ['robots.txt','sitemap.xml','llms.txt']) assert(!read(doc).includes('indexnow-'));
+  for(const [path,html] of pages){
+    assert.match(html,/<img src="\/assets\/ridge.webp" width="1800" height="600" loading="lazy" fetchpriority="low" decoding="async" alt="">/,path);
+    assert(!html.includes('indexnow-'),path);
+  }
+  assert(!read('styles.css').includes('url("/assets/ridge.webp")'));
+});

@@ -91,6 +91,7 @@ export function footer(fr = false, alternate) {
           : `<a href="${alternate || homeFor(!fr)}" lang="${fr ? 'en' : 'fr'}">${fr ? 'English' : 'Français'}</a>`}
       </nav>
     </div>
+    <div class="footer-ridge"><img src="/assets/ridge.webp" width="1800" height="600" loading="lazy" fetchpriority="low" decoding="async" alt=""></div>
   </footer>`;
 }
 

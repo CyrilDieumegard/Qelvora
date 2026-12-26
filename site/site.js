@@ -111,14 +111,15 @@
       const terms = normalize(search.value).trim().split(/\s+/);
       let count = 0;
       for (const { row, topics } of rows) {
-        row.hidden = (group && row.dataset.group !== group) || !terms.every(term => topics.includes(term));
-        if (!row.hidden) count++;
+        const hide = (group !== '' && row.dataset.group !== group) || !terms.every(term => topics.includes(term));
+        if (row.hidden !== hide) row.hidden = hide;
+        if (!hide) count++;
       }
       empty.hidden = count !== 0;
       announce(count + (count === 1 ? ' guide' : ' guides'));
     }
     search.addEventListener('input', filterGuides);
-    window.addEventListener('pageshow', filterGuides);
+    window.addEventListener('pageshow', () => { if (search.value || group) filterGuides(); });
     empty.querySelector('button').addEventListener('click', () => {
       search.value = '';
       group = '';
