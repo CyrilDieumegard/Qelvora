@@ -53,6 +53,8 @@ For a worked example, see [24 English and French corrections with Qwen3 4B](http
 
 The [English Mac checker comparison](https://qelvora.app/blog/offline-grammar-checkers-mac/#test) and [French comparison](https://qelvora.app/fr/guides/correcteurs-hors-ligne-mac/#test) test spelling alerts and full edits on 24 pairs. Each input has a clean control. [Reproduce the checks](web/evaluation/pairs) or review the [recorded JSON](site/data/mac-proofreading-pairs-0.1.28.json).
 
+The [screenshot translation test](https://qelvora.app/blog/translate-screenshot-mac-offline/#ocr-test) and [French version](https://qelvora.app/fr/guides/traduire-capture-ecran-mac/#ocr-test) separate OCR errors from translation changes. [Reproduce the test](web/evaluation/screen) on 36 generated text images without reading the screen.
+
 ## Develop the Mac app
 
 Use a current Xcode with the macOS SDK. The app uses SwiftUI, AppKit, Vision and Sparkle. Open `Qelvora.xcodeproj` and select the `Qelvora` scheme, or run the scripts from the repository root.

@@ -8,6 +8,8 @@ import { retains } from './evaluation/rewrite-score.mjs';
 import { escapeHTML } from './shell.mjs';
 import { scoreFollowUp } from './evaluation/split.mjs';
 import { score as pairedScore, overlap } from './evaluation/pairs/score.mjs';
+import { score as screenScore, preserves } from './evaluation/screen/score.mjs';
+import { screenData } from './screen-study.mjs';
 import { pairData } from './paired-study.mjs';
 import { guides } from './guides.mjs';
 import { pageRedirect } from './page-redirect.mjs';
@@ -353,7 +355,11 @@ test('Sitemap dates, bylines, schema and guide lists match the delivered pages',
         const data=post.hasPart;
         assert.equal(data['@type'],'Dataset');
         assert.equal(data.url,origin+path);
-        assert(data.name.includes('Qwen3') && data.description.includes('24'));
+        assert(data.name.includes('Qwen3'));
+        if (article.key==='screenTranslation') {
+          assert(data.description.includes('10') && data.description.includes('16') && data.description.includes('24'));
+          assert(data.name.includes('36') && data.name.includes('12'));
+        } else assert(data.description.includes('24'));
         assert.deepEqual(data.inLanguage,['en','fr']);
         assert.equal(data.isAccessibleForFree,true);
         assert.equal(data['@id'],origin+path+'#'+article.dataset.anchor);
@@ -506,6 +512,44 @@ test('Local checker alerts, proposed edits and clean controls stay separate', ()
       assert.equal(overlap(row,{start:row.start-1,end:row.start}),false);
       assert.equal(overlap(row,{start:row.start,end:row.start}),false);
       assert.equal(overlap(row,{start:row.start,end:row.start+1}),true);
+    }
+  }
+});
+
+test('Screen text, OCR output and the direct translation control remain distinguishable', () => {
+  const recorded = JSON.parse(read(screenData));
+  const results = screenScore(recorded);
+  assert.equal(recorded.inputSHA256,'3706b00214430ec0c69650804c336eb8ba10cbd04939f8b1eaec443b653a5ec1');
+  assert.equal(results.lines,12);
+  assert.equal(results.direct,12);
+  assert.equal(results.directDetails,11);
+  assert.deepEqual(results.sizes,[10,16,24].map(px=>({px,reads:12,identical:8,ocrDetails:10,outputs:12,translatedDetails:9})));
+  const changed = recorded.cases.filter(r=>r.images.some(image=>!preserves(image.read,r)));
+  assert.deepEqual(changed.map(r=>r.id),['en01','fr01']);
+  for(const r of changed) {
+    assert(r.fromText.includes('O1'));
+    assert(r.images.every(a=>a.read.includes('01') && a.translated.includes('01')));
+    assert(!preserves('Room B80, O1',r));
+    assert(!preserves('Room B8, O11',r));
+  }
+  for(const fr of [true,false]) {
+    const g=articles.find(a=>a.fr===fr && a.key==='screenTranslation');
+    const path=linkFor(g);
+    const html=pages.get(path);
+    assert.equal(g.dataset.anchor,'ocr-test');
+    assert(html.includes(`href="${screenData}" download`));
+    assert(read('llms.txt').includes(origin+path+'#ocr-test'));
+    assert.equal((html.match(/data-copy="ocr-/g)||[]).length,6);
+    for(const r of recorded.cases.filter(item=>item.target===(fr?'french':'english'))) {
+      const example=r.images.find(a=>a.px===16);
+      assert(html.includes(`id="ocr-${r.id}-line" lang="${r.id.slice(0,2)}">${escapeHTML(r.input)}</span>`),r.id);
+      assert(html.includes(escapeHTML(example.read)),r.id);
+      assert(html.includes(escapeHTML(example.translated)),r.id);
+      if(r.id.endsWith('01')) {
+        assert.equal((html.match(/<strong><code>O1<\/code><\/strong>/g)||[]).length,2);
+        assert.equal((html.match(/<strong><code>01<\/code><\/strong>/g)||[]).length,2);
+        assert(html.replace(/<\/?(?:strong|code)>/g,'').includes(escapeHTML(r.fromText)));
+      }
     }
   }
 });

@@ -73,6 +73,10 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Correcteurs pour le français](${origin}/fr/guides/correcteurs-hors-ligne-mac/#test): Alertes de macOS et de Grammalecte et modifications de Qelvora sur douze paires de phrases.
 - [Reproduce the paired tests](${repo}/tree/main/web/evaluation/pairs): Source, input hash, tool versions, scoring and limitations.
 
+- [Mac screen OCR and translation](${origin}/blog/translate-screenshot-mac-offline/#ocr-test): Compare 36 OCR readings with translations of 12 typed originals. The gate code O1 became 01 before translation at all three sizes.
+- [Traduction de captures sur Mac](${origin}/fr/guides/traduire-capture-ecran-mac/#ocr-test): Comment isoler une erreur de lecture avec les douze mêmes lignes en texte et en image.
+- [Reproduce the OCR test](${repo}/tree/main/web/evaluation/screen): The release recognizer runs on generated text in memory without capturing the screen.
+
 ## [Mac writing guides](${origin}/blog/)
 
 ${readingList(false)}

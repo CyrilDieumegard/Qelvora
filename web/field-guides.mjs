@@ -1,4 +1,5 @@
 import { model, sample, table, resultsPath } from './content.mjs';
+import { screenStudy, screenRevision, screenMetadata } from './screen-study.mjs';
 import { evaluation } from './evaluation.mjs';
 import { pairedTest, pairRevision, pairMetadata, grammalecte } from './paired-study.mjs';
 import { repo, bilingualEdition as published } from './shell.mjs';
@@ -135,12 +136,12 @@ export function fieldGuides(fr) {
       <p><a href="${grammarly}">Grammarly requires a connection</a>. If you are switching, also test the offline option in the editor where you actually write.</p>`
     },
     screenTranslation: {
-      date:published,fr,group:'Translation',related:['translation','discord','capture'],
+      date:published,modified:screenRevision,dataset:screenMetadata(fr),fr,group:'Translation',related:['translation','discord','capture'],
       slug:fr?'traduire-capture-ecran-mac':'translate-screenshot-mac-offline',
       title:fr?'Traduire une zone de l’écran sur Mac':'Translate text in a screenshot on Mac',
       search:fr?'Traduire une capture d’écran hors ligne sur Mac':'Translate a screenshot offline on Mac with OCR',
       topics:'OCR image screenshot Select screen area Translate original capture écran texte non sélectionnable PDF macOS',
-      lead:fr?'Dans Qelvora, choisis Translate original → Screen area, puis la langue. Encadre les mots à traduire. macOS lit l’image et le modèle local traduit le texte.':'Choose Translate original → Screen area in Qelvora, pick a language and draw around the text. macOS reads the words and a local Ollama model translates them.',
+      lead:fr?'Pour traduire une capture hors ligne, ouvre Translate original → Screen area dans Qelvora et choisis la langue. Vérifie les codes dans le texte reconnu.':'To translate a screenshot offline, choose Translate original → Screen area in Qelvora and pick a language. Check the codes in the recognized text.',
       body:fr?`
       <h2>Partir de l’image ou du texte sélectionné</h2>
       <p>Si le texte est sélectionnable, surligne-le et choisis <strong>Translate original → Selected text</strong>. Tu évites ainsi une erreur de reconnaissance. Dans une image, une vidéo en pause ou un PDF numérisé, utilise plutôt une zone de l’écran.</p>
@@ -149,10 +150,10 @@ export function fieldGuides(fr) {
         <li>Encadre une seule colonne. Évite les avatars, la barre de menu et les messages voisins.</li>
         <li>Compare le résultat à l’image, puis copie le passage traduit. Qelvora ne modifie pas l’image.</li></ol>
       <h2>Repérer une erreur avant de la traduire</h2>
-      ${sample('Room B8 · Gate O1 · 17:50', 'B8 ou 88 ? O1 ou 01 ? Recopie les identifiants depuis la source si nécessaire.','À vérifier','Image')}
-      <p>Si le modèle a reçu « 88 » au lieu de « B8 », une traduction fluide ne corrigera pas forcément le numéro. Agrandis la zone et refais la capture. Au besoin, retape la ligne dans <strong>Write or translate</strong> et corrige les caractères avant de traduire.</p>
+      <p>Le Mac lit les caractères avant que le modèle ne traduise la phrase. Compare les noms, les horaires et les numéros à l’image. Agrandir le texte peut aider. Dans <a href="#ocr-test">notre essai sur douze lignes</a>, la même confusion a persisté aux trois tailles.</p>
       <h2>Pourquoi le raccourci corrige-t-il le texte ?</h2>
-      <p>Par défaut, <kbd>⌥</kbd> <kbd>Espace</kbd> lance une correction de zone. Pour obtenir directement la traduction de l’original, utilise le menu décrit ci-dessus. Le <a href="${history}">code du parcours de capture</a> distingue ces deux actions.</p>`:`
+      <p>Par défaut, <kbd>⌥</kbd> <kbd>Espace</kbd> lance une correction de zone. Pour obtenir directement la traduction de l’original, utilise le menu décrit ci-dessus. Le <a href="${history}">code du parcours de capture</a> distingue ces deux actions.</p>
+      ${screenStudy(true)}`:`
       <h2>Start with the original words</h2>
       <p>If you can select the text, highlight it and use <strong>Translate original → Selected text</strong>. This avoids recognition errors. For a screenshot, a paused video or a scanned PDF, use screen capture.</p>
       <ol><li><a href="/blog/ollama-setup-writing-assistant-macos/">Download a writing model</a> and leave Ollama running. Zoom in on small type.</li>
@@ -160,10 +161,10 @@ export function fieldGuides(fr) {
         <li>Draw a rectangle around a single column. Keep avatars, menus and nearby messages out of the box.</li>
         <li>Compare the result with the image, then copy the translated text. The original image stays untouched.</li></ol>
       <h2>Separate recognition errors from translation errors</h2>
-      ${sample('Room B8 · Gate O1 · 17:50','Is it B8 or 88? O1 or 01? Check identifiers against the original image.','Check','Image')}
-      <p>If the model received “88” instead of “B8”, a fluent translation can still direct you to the wrong room. Enlarge the words and try a smaller rectangle. When in doubt, type the line into <strong>Write or translate</strong> and fix any ambiguous characters first.</p>
+      <p>Your Mac reads the text before the model translates it. Compare names, times and numbers with the image. Zooming in can help. In <a href="#ocr-test">our twelve-line test</a>, one mix-up persisted at all three sizes.</p>
       <h2>Why did the shortcut correct my screenshot?</h2>
-      <p>By default, <kbd>⌥</kbd> <kbd>Space</kbd> starts a correction. Use the translation menu above to translate the original directly. The <a href="${history}">capture workflow in the app source</a> shows the two separate actions.</p>`
+      <p>By default, <kbd>⌥</kbd> <kbd>Space</kbd> starts a correction. Use the translation menu above to translate the original directly. The <a href="${history}">capture workflow in the app source</a> shows the two separate actions.</p>
+      ${screenStudy(false)}`
     },
     intel: {
       date:published,fr,group:'Setup',related:['hardware','setup','alternatives'],
