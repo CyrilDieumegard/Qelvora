@@ -36,8 +36,8 @@ img, svg { display: block; max-width: 100%; }
 :where(.enhanced) .example-toolbar.js-only { display: flex !important; }
 :where(.enhanced) button.js-only { display: inline-flex !important; }
 :where(.enhanced) .library-search.js-only { display: block !important; }
-html.enhanced:is([data-platform=windows], [data-platform=linux], [data-platform=ios], [data-platform=android]) .adaptive .download { display: none; }
-html.enhanced:is([data-platform=windows], [data-platform=linux], [data-platform=ios], [data-platform=android]) .adaptive .transfer { display: inline-flex !important; }
+html.enhanced:is([data-platform=windows], [data-platform=linux], [data-platform=chromeos], [data-platform=ios], [data-platform=android]) .adaptive .download { display: none; }
+html.enhanced:is([data-platform=windows], [data-platform=linux], [data-platform=chromeos], [data-platform=ios], [data-platform=android]) .adaptive .transfer { display: inline-flex !important; }
 :focus-visible { outline: 3px solid #084abf; outline-offset: 4px; }
 [tabindex="-1"]:focus { outline: none; }
 [id] { scroll-margin-top: 1.4rem; }

@@ -203,6 +203,30 @@ test('French setup is a single setup action, not a second guide visit', () => {
   assert.equal(details.goals[0].previous_guide, path);
 });
 
+test('Mac downloads and link transfers use the platform reported by modern and older browsers', () => {
+  for (const [client, fallback, ua, touches, expected] of [
+    ['macOS', 'MacIntel', '', 0, 'mac'],
+    [null, 'MacIntel', '', 0, 'mac'],
+    [null, 'MacIntel', '', 5, 'ios'],
+    ['iOS', 'iPhone', '', 5, 'ios'],
+    [null, '', 'iPad', 5, 'ios'],
+    ['Android', 'Linux armv8l', '', 5, 'android'],
+    [null, 'Linux armv8l', 'Android', 5, 'android'],
+    ['Windows', 'Win32', '', 0, 'windows'],
+    ['Chrome OS', 'Linux x86_64', '', 0, 'chromeos'],
+    [null, 'Linux x86_64', 'CrOS x86_64', 0, 'chromeos'],
+    ['Linux', 'Linux x86_64', '', 0, 'linux'],
+    [null, '', '', 0, 'other']
+  ]) {
+    const navigator = { userAgentData:client ? {platform:client} : undefined,
+      platform:fallback, userAgent:ua, maxTouchPoints:touches };
+    const root = {lang:'en', dataset:{}, classList:{add() {}}};
+    const document = {documentElement:root, getElementById:()=>null, querySelectorAll:()=>[]};
+    runInNewContext(read('site.js'), {document, navigator, window:{addEventListener() {}}});
+    assert.equal(root.dataset.platform, expected, client || fallback || ua);
+  }
+});
+
 test('Guide search matches model tags and Mac controls without sending the query', () => {
   const rows = articles.map(guide => ({
     guide, textContent: guide.group + ' ' + guide.title, dataset: {topics: searchTopics(guide)}

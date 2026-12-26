@@ -4,15 +4,17 @@
   const french = root.lang === 'fr';
   const byId = id => document.getElementById(id);
 
-  // An iPad in desktop mode also identifies as MacIntel.
+  // Chromium reports macOS via client hints. WebKit and desktop-mode iPads can report MacIntel.
   const device = navigator.userAgentData?.platform || navigator.platform || '';
-  const ua = navigator.userAgent;
+  const ua = navigator.userAgent || '';
+  const appleDesktop = /^mac/i.test(device);
   let platform = 'other';
-  if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(device) && navigator.maxTouchPoints > 1)) platform = 'ios';
-  else if (/Android/.test(ua)) platform = 'android';
-  else if (/Mac/.test(device)) platform = 'mac';
-  else if (/Win/.test(device)) platform = 'windows';
-  else if (/Linux|CrOS/.test(device)) platform = 'linux';
+  if (/^(iOS|iPhone|iPad|iPod)/i.test(device) || /iPhone|iPad|iPod/.test(ua) || (appleDesktop && navigator.maxTouchPoints > 1)) platform = 'ios';
+  else if (/Android/i.test(device) || /Android/.test(ua)) platform = 'android';
+  else if (appleDesktop) platform = 'mac';
+  else if (/^win/i.test(device)) platform = 'windows';
+  else if (/Chrome OS|CrOS/i.test(device) || /\bCrOS\b/.test(ua)) platform = 'chromeos';
+  else if (/Linux/i.test(device)) platform = 'linux';
   root.dataset.platform = platform;
 
   const announce = message => { byId('announcement').textContent = message; };
