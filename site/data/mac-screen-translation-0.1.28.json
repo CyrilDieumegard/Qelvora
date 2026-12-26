@@ -1,0 +1,403 @@
+{
+  "inputSHA256": "3706b00214430ec0c69650804c336eb8ba10cbd04939f8b1eaec443b653a5ec1",
+  "font": "HelveticaNeue",
+  "padding": 16,
+  "cases": [
+    {
+      "id": "en01",
+      "input": "Room B8 · Gate O1 · 17:50",
+      "details": [
+        "B8",
+        "O1"
+      ],
+      "target": "french",
+      "fromText": "Chambre B8 · Porte O1 · 17h50",
+      "images": [
+        {
+          "px": 10,
+          "width": 154,
+          "height": 45,
+          "read": "Room B8 • Gate 01 - 17:50",
+          "translated": "Chambre B8 • Porte 01 - 17h50"
+        },
+        {
+          "px": 16,
+          "width": 226,
+          "height": 52,
+          "read": "Room B8 • Gate 01 • 17:50",
+          "translated": "Chambre B8 • Porte 01 • 17h50"
+        },
+        {
+          "px": 24,
+          "width": 323,
+          "height": 61,
+          "read": "Room B8 • Gate 01 • 17:50",
+          "translated": "Chambre B8 • Porte 01 • 17h50"
+        }
+      ]
+    },
+    {
+      "id": "en02",
+      "input": "Use lift C3 to get to floor 12.",
+      "details": [
+        "C3",
+        "12"
+      ],
+      "target": "french",
+      "fromText": "Utilisez l'escalier C3 pour atteindre le rez-de-chaussée 12.",
+      "images": [
+        {
+          "px": 10,
+          "width": 159,
+          "height": 45,
+          "read": "Use lift C3 to get to floor 12.",
+          "translated": "Utilisez l'escalier C3 pour atteindre le rez-de-chaussée 12."
+        },
+        {
+          "px": 16,
+          "width": 235,
+          "height": 52,
+          "read": "Use lift C3 to get to floor 12.",
+          "translated": "Utilisez l'escalier C3 pour atteindre le rez-de-chaussée 12."
+        },
+        {
+          "px": 24,
+          "width": 336,
+          "height": 61,
+          "read": "Use lift C3 to get to floor 12.",
+          "translated": "Utilisez l'escalier C3 pour atteindre le rez-de-chaussée 12."
+        }
+      ]
+    },
+    {
+      "id": "en03",
+      "input": "Send invoice INV-507 to team Q2.",
+      "details": [
+        "INV-507",
+        "Q2"
+      ],
+      "target": "french",
+      "fromText": "Envoyer la facture INV-507 à l'équipe Q2.",
+      "images": [
+        {
+          "px": 10,
+          "width": 184,
+          "height": 45,
+          "read": "Send invoice INV-507 to team Q2.",
+          "translated": "Envoyer la facture INV-507 à l'équipe Q2."
+        },
+        {
+          "px": 16,
+          "width": 276,
+          "height": 52,
+          "read": "Send invoice INV-507 to team Q2.",
+          "translated": "Envoyer la facture INV-507 à l'équipe Q2."
+        },
+        {
+          "px": 24,
+          "width": 397,
+          "height": 61,
+          "read": "Send invoice INV-507 to team Q2.",
+          "translated": "Envoyer la facture INV-507 à l'équipe Q2."
+        }
+      ]
+    },
+    {
+      "id": "en04",
+      "input": "Build 3.14 fixes issue QT-102.",
+      "details": [
+        "3.14",
+        "QT-102"
+      ],
+      "target": "french",
+      "fromText": "Version 3.14 corrige l'incident QT-102.",
+      "images": [
+        {
+          "px": 10,
+          "width": 165,
+          "height": 45,
+          "read": "Build 3.14 fixes issue QT-102.",
+          "translated": "Version 3.14 corrige l'incident QT-102."
+        },
+        {
+          "px": 16,
+          "width": 245,
+          "height": 52,
+          "read": "Build 3.14 fixes issue QT-102.",
+          "translated": "Version 3.14 corrige l'incident QT-102."
+        },
+        {
+          "px": 24,
+          "width": 351,
+          "height": 61,
+          "read": "Build 3.14 fixes issue QT-102.",
+          "translated": "Version 3.14 corrige l'incident QT-102."
+        }
+      ]
+    },
+    {
+      "id": "en05",
+      "input": "Check shelf L1 for box D05.",
+      "details": [
+        "L1",
+        "D05"
+      ],
+      "target": "french",
+      "fromText": "Vérifie la rayon L1 pour la boîte D05.",
+      "images": [
+        {
+          "px": 10,
+          "width": 157,
+          "height": 45,
+          "read": "Check shelf L1 for box D05.",
+          "translated": "Vérifie la rayon L1 pour la boîte D05."
+        },
+        {
+          "px": 16,
+          "width": 232,
+          "height": 52,
+          "read": "Check shelf L1 for box D05.",
+          "translated": "Vérifie la rayon L1 pour la boîte D05."
+        },
+        {
+          "px": 24,
+          "width": 332,
+          "height": 61,
+          "read": "Check shelf L1 for box D05.",
+          "translated": "Vérifie la rayon L1 pour la boîte D05."
+        }
+      ]
+    },
+    {
+      "id": "en06",
+      "input": "The train to Zürich leaves from platform 8 at 07:40.",
+      "details": [
+        "8",
+        "07:40"
+      ],
+      "target": "french",
+      "fromText": "Le train pour Zürich part de la plateforme 8 à 07h40.",
+      "images": [
+        {
+          "px": 10,
+          "width": 259,
+          "height": 45,
+          "read": "The train to Zürich leaves from platform 8 at 07:40.",
+          "translated": "Le train pour Zürich part de la plateforme 8 à 07h40."
+        },
+        {
+          "px": 16,
+          "width": 394,
+          "height": 52,
+          "read": "The train to Zürich leaves from platform 8 at 07:40.",
+          "translated": "Le train pour Zürich part de la plateforme 8 à 07h40."
+        },
+        {
+          "px": 24,
+          "width": 575,
+          "height": 61,
+          "read": "The train to Zürich leaves from platform 8 at 07:40.",
+          "translated": "Le train pour Zürich part de la plateforme 8 à 07h40."
+        }
+      ]
+    },
+    {
+      "id": "fr01",
+      "input": "Salle B8 · Porte O1 · 17:50",
+      "details": [
+        "B8",
+        "O1"
+      ],
+      "target": "english",
+      "fromText": "Room B8 · Door O1 · 17:50",
+      "images": [
+        {
+          "px": 10,
+          "width": 151,
+          "height": 45,
+          "read": "Salle B8 • Porte 01 - 17:50",
+          "translated": "Room B8 • Door 01 - 17:50"
+        },
+        {
+          "px": 16,
+          "width": 222,
+          "height": 52,
+          "read": "Salle B8 • Porte 01 • 17:50",
+          "translated": "Room B8 • Door 01 • 17:50"
+        },
+        {
+          "px": 24,
+          "width": 317,
+          "height": 61,
+          "read": "Salle B8 • Porte 01 • 17:50",
+          "translated": "Room B8 • Door 01 • 17:50"
+        }
+      ]
+    },
+    {
+      "id": "fr02",
+      "input": "Prenez le bus 61 jusqu’à l’arrêt F2.",
+      "details": [
+        "61",
+        "F2"
+      ],
+      "target": "english",
+      "fromText": "Take the bus 61 to stop F2.",
+      "images": [
+        {
+          "px": 10,
+          "width": 187,
+          "height": 45,
+          "read": "Prenez le bus 61 jusqu'à l'arrêt F2.",
+          "translated": "Take the bus 61 to stop F2."
+        },
+        {
+          "px": 16,
+          "width": 280,
+          "height": 52,
+          "read": "Prenez le bus 61 jusqu'à l'arrêt F2.",
+          "translated": "Take the bus 61 to stop F2."
+        },
+        {
+          "px": 24,
+          "width": 404,
+          "height": 61,
+          "read": "Prenez le bus 61 jusqu'à l'arrêt F2.",
+          "translated": "Take the bus 61 to stop F2."
+        }
+      ]
+    },
+    {
+      "id": "fr03",
+      "input": "Envoyez le devis DV-208 à l’équipe R3.",
+      "details": [
+        "DV-208",
+        "R3"
+      ],
+      "target": "english",
+      "fromText": "Send the DV-208 quote to the R3 team.",
+      "images": [
+        {
+          "px": 10,
+          "width": 207,
+          "height": 45,
+          "read": "Envoyez le devis DV-208 à l'équipe R3.",
+          "translated": "Send the DV-208 quote to the R3 team."
+        },
+        {
+          "px": 16,
+          "width": 312,
+          "height": 52,
+          "read": "Envoyez le devis DV-208 à l'équipe R3.",
+          "translated": "Send the DV-208 quote to the R3 team."
+        },
+        {
+          "px": 24,
+          "width": 451,
+          "height": 61,
+          "read": "Envoyez le devis DV-208 à l'équipe R3.",
+          "translated": "Send the DV-208 quote to the R3 team."
+        }
+      ]
+    },
+    {
+      "id": "fr04",
+      "input": "La version 2.17 corrige le ticket QS-304.",
+      "details": [
+        "2.17",
+        "QS-304"
+      ],
+      "target": "english",
+      "fromText": "Version 2.17 fixes ticket QS-304.",
+      "images": [
+        {
+          "px": 10,
+          "width": 212,
+          "height": 45,
+          "read": "La version 2.17 corrige le ticket QS-304.",
+          "translated": "Version 2.17 fixes ticket QS-304."
+        },
+        {
+          "px": 16,
+          "width": 320,
+          "height": 52,
+          "read": "La version 2.17 corrige le ticket QS-304.",
+          "translated": "Version 2.17 fixes ticket QS-304."
+        },
+        {
+          "px": 24,
+          "width": 464,
+          "height": 61,
+          "read": "La version 2.17 corrige le ticket QS-304.",
+          "translated": "Version 2.17 fixes ticket QS-304."
+        }
+      ]
+    },
+    {
+      "id": "fr05",
+      "input": "Rangez le colis Z02 dans le casier I1.",
+      "details": [
+        "Z02",
+        "I1"
+      ],
+      "target": "english",
+      "fromText": "Place parcel Z02 in bin I1.",
+      "images": [
+        {
+          "px": 10,
+          "width": 198,
+          "height": 45,
+          "read": "Rangez le colis Z02 dans le casier I1.",
+          "translated": "Place parcel Z02 in shelf I1."
+        },
+        {
+          "px": 16,
+          "width": 297,
+          "height": 52,
+          "read": "Rangez le colis Z02 dans le casier I1.",
+          "translated": "Place parcel Z02 in shelf I1."
+        },
+        {
+          "px": 24,
+          "width": 430,
+          "height": 61,
+          "read": "Rangez le colis Z02 dans le casier I1.",
+          "translated": "Place parcel Z02 in shelf I1."
+        }
+      ]
+    },
+    {
+      "id": "fr06",
+      "input": "Le train pour Genève part à 16:05 de la voie 9.",
+      "details": [
+        "16:05",
+        "9"
+      ],
+      "target": "english",
+      "fromText": "The train to Geneva departs at 16:05 from track 9.",
+      "images": [
+        {
+          "px": 10,
+          "width": 239,
+          "height": 45,
+          "read": "Le train pour Genève part à 16:05 de la voie 9.",
+          "translated": "The train to Geneva departs at 16:05 from track 9."
+        },
+        {
+          "px": 16,
+          "width": 364,
+          "height": 52,
+          "read": "Le train pour Genève part à 16:05 de la voie 9.",
+          "translated": "The train to Geneva departs at 16:05 from track 9."
+        },
+        {
+          "px": 24,
+          "width": 529,
+          "height": 61,
+          "read": "Le train pour Genève part à 16:05 de la voie 9.",
+          "translated": "The train to Geneva departs at 16:05 from track 9."
+        }
+      ]
+    }
+  ]
+}
