@@ -86,7 +86,7 @@ export function article(guide) {
       about:{'@id':softwareId},
       ...(citations.length?{citation:citations}:{}),
       ...(dataset?{hasPart:{'@type':'Dataset','@id':url+'#'+dataset.anchor,name:dataset.name,
-        description:dataset.description,url,license:dataLicense,inLanguage:['en','fr'],isAccessibleForFree:true,
+        description:dataset.description,url,license:dataset.license || dataLicense,inLanguage:['en','fr'],isAccessibleForFree:true,
         creator:publisher,distribution:dataset.files.map(path=>({'@type':'DataDownload',contentUrl:origin+path,encodingFormat:'application/json'}))}}:{}) },
     { '@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:['Qelvora','Guides',title].map((name,i)=>({
       '@type':'ListItem',position:i+1,name,item:[origin+homeFor(fr),directory,url][i]
@@ -102,7 +102,7 @@ export function article(guide) {
       <p class="article-lead">${escapeHTML(lead)}</p>
       <p class="byline">${byline} · ${fr?'Mis à jour le':'Updated'} <time datetime="${modified}">${dateText}</time> · <a href="${repo}/releases/tag/v${guide.dataset?'0.1.28':release.version}">v${guide.dataset?'0.1.28':release.version}</a></p>
       ${sections(body,fr)}${dataset?`
-      <p class="byline"><a href="${dataLicense}" rel="license">${fr?'Licence MIT des fichiers du projet':'MIT license for project files'}</a> · ${fr?'Le modèle possède sa propre licence.':'The model has its own license.'}</p>`:''}
+      <p class="byline"><a href="${dataset.license || dataLicense}" rel="license">${fr?'Licence MIT des fichiers du projet':'MIT license for project files'}</a> · ${fr?'Le modèle possède sa propre licence.':'The model has its own license.'}</p>`:''}
     </article>
     ${rail(guide)}
   </main>` });

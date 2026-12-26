@@ -1,5 +1,6 @@
 import { model, sample, table, resultsPath } from './content.mjs';
 import { evaluation } from './evaluation.mjs';
+import { pairedTest, pairRevision, pairMetadata, grammalecte } from './paired-study.mjs';
 import { repo, bilingualEdition as published } from './shell.mjs';
 
 // The comparisons use the vendors' stated requirements, never inferred test scores.
@@ -22,8 +23,11 @@ function comparison(fr) {
       [`<a href="${fr?spellingFR:spelling}">macOS</a>`,
         fr?'Vérifier les mots pendant la frappe dans une app compatible.':'Flag spelling issues as you type in a supported app.',
         fr?'La grammaire dépend de la langue et de la région.':'Grammar support varies by language and region.'],
+      [`<a href="${grammalecte}">Grammalecte</a>`,
+        fr?'Vérifier un texte en français et consulter les explications.':'Get grammar and spelling feedback in French.',
+        fr?'Choisir l’extension pour LibreOffice ou le module Python selon son usage.':'Choose the LibreOffice extension or the Python package.'],
       ['<a href="https://writewithharper.com/">Harper</a>',
-        fr?'Obtenir des suggestions sans modèle génératif.':'Get local feedback without a generative model.',
+        fr?'Relire un texte anglais sans modèle génératif.':'Get local feedback in English without a generative model.',
         fr?'Choisir la version de bureau ou une extension adaptée à son éditeur.':'Choose the desktop version or an extension for your editor.'],
       ['<a href="https://refine.sh/">Refine</a>',
         fr?'Voir des suggestions pendant la frappe avec un modèle intégré.':'See as-you-type suggestions with a bundled model.',
@@ -39,8 +43,8 @@ function comparison(fr) {
 
 export function fieldGuides(fr) {
   const sources = fr
-    ? 'Comparaison des fonctions annoncées par les éditeurs, consultées le 26 décembre 2026. Les liens du tableau ouvrent les sources. Seul Qelvora a fait l’objet de notre essai de correction.'
-    : 'Feature comparison based on vendor documentation checked December 26, 2026. Each name links to the source. Our correction test covers Qelvora only.';
+    ? 'Comparaison des fonctions annoncées par les éditeurs, consultées le 26 décembre 2026. Les liens du tableau ouvrent les sources. L’essai ci-dessous porte sur trois moteurs locaux accessibles gratuitement.'
+    : 'Feature comparison based on vendor documentation checked December 26, 2026. Each name links to the source. The separate test below covers three freely available local engines.';
   return {
     evaluation: evaluation(fr),
     macSpelling: {
@@ -64,6 +68,7 @@ export function fieldGuides(fr) {
       <p>Un nom propre revient souvent ? Après avoir vérifié sa graphie, fais un clic avec Contrôle et choisis « Mémoriser l’orthographe ». Pour une exception limitée à ce document, utilise « Ignorer l’orthographe ».</p>
       <h2>Vérifier le français et l’anglais</h2>
       <p>Dans le menu Orthographe des réglages de saisie, choisis Configurer. Sélectionne les deux langues. Compare « Merci pour votre message » et <span lang="en">“Thank you for your message.”</span> dans deux paragraphes distincts. La vérification grammaticale dépend de la langue et de la région.</p>
+      <p>Pour savoir quoi attendre du correcteur, <a href="/fr/guides/correcteurs-hors-ligne-mac/#test">compare les alertes de macOS et de Grammalecte</a> sur les mêmes phrases.</p>
       <p>Les intitulés peuvent varier avec macOS. Consulte les <a href="${spellingFR}">réglages décrits par Apple</a> pour ta version.</p>
       <h2>Le mot existe, mais la phrase reste fausse</h2>
       <p>« Envoi » est juste dans « Merci pour votre envoi ». Dans « Je vous envoi le devis », le verbe doit s’écrire « envoie ». Pour ce genre de doute, sélectionne la phrase entière et utilise <a href="/fr/guides/orthographe-mots-contexte-mac/">la correction en contexte</a>. Qelvora intervient à ta demande et nécessite un modèle Ollama installé sur le Mac.</p>`:`
@@ -78,6 +83,7 @@ export function fieldGuides(fr) {
       <h2>Turn automatic replacements on or off</h2>
       <p>In the Keyboard settings above, look for “Correct spelling automatically.” Enable it to replace mistakes as you type. If you prefer to review each edit in one particular app, check the same option under Spelling and Grammar in that app.</p>
       <p>If a surname keeps getting flagged, verify the spelling first. Control-click it and choose Learn Spelling for future documents or Ignore Spelling for this one.</p>
+      <p><a href="/blog/offline-grammar-checkers-mac/#test">Compare macOS and Harper on the same twelve sentences</a> to see which words each checker flagged.</p>
       <h2>Check English and French together</h2>
       <p>In the Spelling menu under Text Input, choose Set Up and select both languages. Type “Thank you for your message” and <span lang="fr">“Merci pour votre message.”</span> in separate paragraphs. The grammar check is a separate option. Availability varies by language and region.</p>
       <p>Menu wording can vary by system version. See <a href="${spelling}">Apple’s spelling settings</a> for the controls on your Mac.</p>
@@ -85,18 +91,21 @@ export function fieldGuides(fr) {
       <p>“Your” is right in “your ticket” and wrong in “Your going to need a ticket.” For this kind of mistake, try a <a href="/blog/local-spell-checker-llm-mac/">check with the full sentence</a>. With Qelvora, you choose what to review and when. You need Ollama and a downloaded model.</p>`
     },
     alternatives: {
-      date:published, group:'Proofreading',fr, related:['compare','evaluation','offline'],
+      date:published, modified:pairRevision, group:'Proofreading',fr, related:['compare','evaluation','offline'],
+      dataset:pairMetadata(fr),
       slug:fr?'correcteurs-hors-ligne-mac':'offline-grammar-checkers-mac',
       title:fr?'Quel correcteur hors ligne choisir sur Mac ?':'Which offline grammar checker fits your Mac?',
-      search:fr?'Correcteurs hors ligne sur Mac, cinq outils comparés':'Offline grammar checkers for Mac compared',
-      topics:'Grammarly LanguageTool Harper Refine Grambo local open source gratuit macOS système alternatives',
-      lead:fr?'Pour souligner les fautes en cours de frappe, commence par macOS. Pour choisir ton modèle ou traduire un extrait à l’écran, essaie Qelvora avec Ollama.':'Try macOS for spelling as you type. For an on-demand check with a model you choose, or to read text from a screenshot, try Qelvora with Ollama.',
+      search:fr?'Correcteurs hors ligne sur Mac · 12 exemples en français':'Offline grammar checkers for Mac · 12 examples',
+      topics:'Grammarly LanguageTool Harper Refine Grambo Grammalecte NSSpellChecker macOS Ollama Qwen3 local open source gratuit système alternatives fautes témoin French English',
+      lead:fr?'Compare six outils pour Mac. Découvre les résultats de macOS, de Grammalecte et de Qelvora sur 12 phrases en français, avec et sans faute.':'Compare six Mac tools. See what macOS and Harper flagged and how Qelvora edited 12 English sentences, each with a clean version.',
       body:fr?`
       <h2>Commencer dans son éditeur</h2>
       <p>Dans une application compatible, ouvre Édition → Orthographe et grammaire. Active la vérification pendant la frappe. Saisis une faute de frappe puis une erreur d’accord. Si les deux sont repérées et si tu comprends la correction, tu as peut-être déjà tout ce qu’il te faut.</p>
+      <p><a href="#test">Voir les douze phrases françaises et les résultats</a></p>
       ${comparison(true)}
       <p class="source-note">${sources}</p>
       <p>Si les fautes ne sont soulignées que dans certaines apps, <a href="/fr/guides/activer-correcteur-orthographique-mac/">vérifie les réglages du clavier et de l’éditeur</a> avant de changer de logiciel.</p>
+      ${pairedTest(true)}
       <h2 id="languagetool">Peut-on utiliser LanguageTool hors ligne ?</h2>
       <p>Les pages officielles donnent deux indications à distinguer. Le <a href="${ltHelp}">centre d’aide</a> évoque un usage hors ligne de l’application de bureau. La <a href="${ltApp}">FAQ pour Mac</a> précise qu’une connexion est nécessaire aux vérifications avancées. Avant de partir en voyage, essaie la fonction dont tu as besoin sur une phrase inédite, une fois hors ligne.</p>
       <p>Pour un usage technique, le <a href="${ltServer}">serveur local de LanguageTool</a> traite les textes sur ta machine avec ses règles de base. Les règles d’IA du service en ligne en sont exclues. Qelvora utilise, lui, un modèle de langue local et te propose une phrase à relire.</p>
@@ -109,9 +118,11 @@ export function fieldGuides(fr) {
       <p><a href="${grammarly}">Grammarly indique avoir besoin d’une connexion</a>. Si tu hésites à changer d’outil, vérifie que celui que tu choisis fonctionne dans l’application où tu rédiges vraiment tes messages.</p>`:`
       <h2>Try the built-in check first</h2>
       <p>In an app that supports it, open Edit → Spelling and Grammar and enable checking as you type. Enter a misspelled word and a sentence with a wrong verb. If the editor catches what matters and gives you a useful suggestion, you may already have enough.</p>
+      <p><a href="#test">See the twelve English examples and results</a></p>
       ${comparison(false)}
       <p class="source-note">${sources}</p>
       <p>If only one app ignores typos, <a href="/blog/turn-on-spell-check-mac/">check the app and keyboard settings</a> before switching tools.</p>
+      ${pairedTest(false)}
       <h2 id="languagetool">Can I use LanguageTool offline?</h2>
       <p>LanguageTool’s <a href="${ltHelp}">help center</a> mentions offline desktop use. The <a href="${ltApp}">Mac product FAQ</a> says advanced checks need an internet connection. Test the feature you rely on with a fresh sentence while disconnected before a trip.</p>
       <p>For technical users, the <a href="${ltServer}">local LanguageTool server</a> supports basic rules. The vendor’s cloud AI rules are excluded. Qelvora uses a local generative model instead and returns a complete edit for you to review.</p>

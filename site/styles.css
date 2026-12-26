@@ -523,6 +523,22 @@ body:not(.home) .setup-link:hover { background: #fff; }
 .comparison th { background: var(--mist); font-weight: 625; }
 .comparison tbody th { background: none; font-weight: 555; }
 .comparison td { color: var(--text); }
+/* The original sentence stays intact on phones. Results wrap below it. */
+.pair-set .trial { display:flex; flex-wrap:wrap; gap:.15em .8em; align-items:center; justify-content:space-between; }
+.trial strong { background:var(--mist); border-radius:.15em; color:var(--ink); }
+.trial .text-link { min-height:44px; color:var(--link); font-size:.94em; }
+.trial-info { display:flex; flex-wrap:wrap; gap:.45em 2em; margin-top:.35em; font-size:.95em; }
+.trial-info > div { flex:1 0 7em; }
+.trial-info dt { font-size:.94em; color:var(--text); }
+.trial-info dd { font-weight:590; }
+.pair-set li { padding:.45em 0 .95em; }
+.pair-set li + li { border-top:1px solid var(--line); }
+@media (max-width: 560px) {
+  .trial-info { display:grid; gap:.1em; }
+  .trial-info > div { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:.4em; }
+  .pair-set .trial { display:block; }
+  .pair-set .trial > span { display:block; }
+}
 .test-line { white-space: pre-line; }
 .model-choice {
   padding: clamp(1.05rem,2.3vw,2rem); background: var(--mist); border-radius: .68em;

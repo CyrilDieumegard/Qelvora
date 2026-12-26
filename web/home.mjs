@@ -20,7 +20,7 @@ const english = {
     ['Models','Choose an Ollama model for your Mac','/blog/best-ollama-models-for-mac-writing/'],
     ['Proofreading','Check grammar in a draft','/blog/local-grammar-checker-macos/'],
     ['Translation','Translate a message without losing the tone','/blog/local-ai-translation-macos/'],
-    ['Comparison','Compare offline grammar checkers for Mac','/blog/offline-grammar-checkers-mac/'],
+    ['Comparison','Compare six Mac checkers and try the examples','/blog/offline-grammar-checkers-mac/'],
     ['Test','See 24 English and French corrections with Qwen3',resultsPath(false)]
   ],
   questions: [
@@ -53,7 +53,7 @@ const french = {
     ['Modèles','Choisir un modèle Ollama pour son Mac','/fr/guides/modele-ollama-memoire-mac/'],
     ['Correction','Corriger un texte en français','/blog/correcteur-orthographique-local-llm/'],
     ['Traduction','Traduire un message sans perdre le ton','/fr/guides/traduire-hors-ligne-mac/'],
-    ['Comparatif','Comparer les correcteurs hors ligne pour Mac','/fr/guides/correcteurs-hors-ligne-mac/'],
+    ['Comparatif','Comparer six correcteurs et essayer les exemples','/fr/guides/correcteurs-hors-ligne-mac/'],
     ['Essai','Voir 24 corrections en français et en anglais avec Qwen3',resultsPath(true)]
   ],
   questions:[

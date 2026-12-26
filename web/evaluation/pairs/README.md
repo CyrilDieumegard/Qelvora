@@ -32,7 +32,7 @@ pairs=web/evaluation/pairs
 node "$pairs/run.mjs" inputs > "$out/input.json"
 shasum -a 256 "$out/input.json"
 "$out/run" < "$out/input.json" > "$out/qelvora.json"
-swiftc -parse-as-library "$pairs/Check.swift" -o "$out/check-mac"
+swiftc -parse-as-library -module-cache-path "$out/swift-mac" "$pairs/Check.swift" -o "$out/check-mac"
 "$out/check-mac" < "$out/input.json" > "$out/mac.json"
 ```
 
@@ -53,5 +53,7 @@ PYTHONPATH="$out/gramma" python3 -B "$pairs/gramma.py" < "$out/input.json" > "$o
 node "$pairs/run.mjs" combine "$out" > "$out/cases.json"
 node "$pairs/summarize.mjs" "$out/cases.json"
 ```
+
+Use distinct module caches for the Swift executables. A shared cache on our Mac produced a Foundation module conflict. With separate caches, a second run on the same machine reproduced the 48 full Qelvora outputs and the recorded flag data for the 48 native checks, 24 Harper checks and 24 Grammalecte checks. That repeat verifies the procedure and adds no new sentences to the sample.
 
 Keep each new run separate from the recording and note the actual machine, language services and versions. These commands compare language output. They do not measure network traffic, latency or the quality of a particular app's interface.

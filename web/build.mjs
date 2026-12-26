@@ -69,6 +69,10 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Ollama rewriting tests](${origin}/blog/best-prompts-local-llm-text-correction/#editing-modes): 24 drafts in two languages. Compare three writing modes for literal details and language changes. Two separate French follow-ups are included.
 - [Garder le français avec Ollama](${origin}/fr/guides/prompts-correction-reformulation-ollama/#french-prompt): Consigne testée, exemples relus et sorties en JSON.
 
+- [Offline Mac grammar checkers](${origin}/blog/offline-grammar-checkers-mac/#test): What macOS and Harper flagged, and what Qelvora changed in 12 faulty and 12 clean English inputs.
+- [Correcteurs pour le français](${origin}/fr/guides/correcteurs-hors-ligne-mac/#test): Alertes de macOS et de Grammalecte et modifications de Qelvora sur douze paires de phrases.
+- [Reproduce the paired tests](${repo}/tree/main/web/evaluation/pairs): Source, input hash, tool versions, scoring and limitations.
+
 ## [Mac writing guides](${origin}/blog/)
 
 ${readingList(false)}

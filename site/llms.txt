@@ -27,6 +27,10 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Ollama rewriting tests](https://qelvora.app/blog/best-prompts-local-llm-text-correction/#editing-modes): 24 drafts in two languages. Compare three writing modes for literal details and language changes. Two separate French follow-ups are included.
 - [Garder le français avec Ollama](https://qelvora.app/fr/guides/prompts-correction-reformulation-ollama/#french-prompt): Consigne testée, exemples relus et sorties en JSON.
 
+- [Offline Mac grammar checkers](https://qelvora.app/blog/offline-grammar-checkers-mac/#test): What macOS and Harper flagged, and what Qelvora changed in 12 faulty and 12 clean English inputs.
+- [Correcteurs pour le français](https://qelvora.app/fr/guides/correcteurs-hors-ligne-mac/#test): Alertes de macOS et de Grammalecte et modifications de Qelvora sur douze paires de phrases.
+- [Reproduce the paired tests](https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation/pairs): Source, input hash, tool versions, scoring and limitations.
+
 ## [Mac writing guides](https://qelvora.app/blog/)
 
 - [Which local LLM should you use for writing?](https://qelvora.app/blog/best-local-llms-for-writing/): Start with Qwen 2.5 3B for a small download or Qwen3 4B Instruct for a bilingual trial. Test accuracy on your drafts before choosing a larger model.
@@ -61,7 +65,7 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Make a coding request easier to verify](https://qelvora.app/blog/polish-coding-assistant-prompts-local-ai/): Turn a vague coding request into a reproducible case, a limit on what may change and a visible acceptance test. Keep paths and commands intact.
 - [Can Qwen3 4B proofread without translating?](https://qelvora.app/blog/qwen3-4b-proofreading-test/): Qwen3 4B Instruct matched 20 of 24 references exactly in Qelvora. Three differed only by an apostrophe. One sentence changed languages.
 - [How do I turn on spell check on my Mac?](https://qelvora.app/blog/turn-on-spell-check-mac/): Open System Settings → Keyboard → Text Input → Edit. Pick the spelling languages. If only one Mac app misses typos, check its Edit menu.
-- [Which offline grammar checker fits your Mac?](https://qelvora.app/blog/offline-grammar-checkers-mac/): Try macOS for spelling as you type. For an on-demand check with a model you choose, or to read text from a screenshot, try Qelvora with Ollama.
+- [Which offline grammar checker fits your Mac?](https://qelvora.app/blog/offline-grammar-checkers-mac/): Compare six Mac tools. See what macOS and Harper flagged and how Qelvora edited 12 English sentences, each with a clean version.
 - [Translate text in a screenshot on Mac](https://qelvora.app/blog/translate-screenshot-mac-offline/): Choose Translate original → Screen area in Qelvora, pick a language and draw around the text. macOS reads the words and a local Ollama model translates them.
 - [Writing tools for an Intel Mac](https://qelvora.app/blog/writing-tools-intel-mac/): On an Intel Mac running macOS 14 or later, Qelvora can use an Ollama model on the CPU. Start small and test one paragraph before committing to a large download.
 - [Antidote or Qelvora for French proofreading?](https://qelvora.app/blog/antidote-alternative-mac-french/): Qelvora offers free local edits with Ollama. Choose Antidote if you need dictionaries, typography checks or explanations of French grammar rules.
@@ -100,7 +104,7 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Corriger un texte en français sur Mac](https://qelvora.app/blog/correcteur-orthographique-local-llm/): Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.
 - [Qwen3 4B corrige-t-il sans traduire ?](https://qelvora.app/fr/guides/test-correction-qwen3-4b/): Sur 24 corrections avec Qelvora, 20 correspondent exactement à la référence. Trois diffèrent par une apostrophe. Une phrase a changé de langue.
 - [Comment activer le correcteur d’orthographe sur Mac ?](https://qelvora.app/fr/guides/activer-correcteur-orthographique-mac/): Ouvre Réglages Système → Clavier → Entrée de texte → Modifier. Choisis les langues à vérifier. Si une seule app pose problème, regarde son menu Édition.
-- [Quel correcteur hors ligne choisir sur Mac ?](https://qelvora.app/fr/guides/correcteurs-hors-ligne-mac/): Pour souligner les fautes en cours de frappe, commence par macOS. Pour choisir ton modèle ou traduire un extrait à l’écran, essaie Qelvora avec Ollama.
+- [Quel correcteur hors ligne choisir sur Mac ?](https://qelvora.app/fr/guides/correcteurs-hors-ligne-mac/): Compare six outils pour Mac. Découvre les résultats de macOS, de Grammalecte et de Qelvora sur 12 phrases en français, avec et sans faute.
 - [Traduire une zone de l’écran sur Mac](https://qelvora.app/fr/guides/traduire-capture-ecran-mac/): Dans Qelvora, choisis Translate original → Screen area, puis la langue. Encadre les mots à traduire. macOS lit l’image et le modèle local traduit le texte.
 - [Corriger et reformuler sur Mac Intel](https://qelvora.app/fr/guides/outils-ecriture-mac-intel/): Sur un Mac Intel avec macOS 14 ou plus récent, Qelvora peut utiliser un modèle Ollama sur le processeur. Commence par un message court et un petit modèle.
 - [Antidote ou Qelvora pour corriger le français ?](https://qelvora.app/fr/guides/alternative-antidote-mac/): Qelvora corrige gratuitement avec Ollama. Antidote va plus loin pour expliquer les règles, consulter un dictionnaire ou vérifier la typographie.

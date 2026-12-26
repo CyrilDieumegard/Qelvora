@@ -7,6 +7,8 @@ import { recording, recordingPath, totals } from './evaluation/recording.mjs';
 import { retains } from './evaluation/rewrite-score.mjs';
 import { escapeHTML } from './shell.mjs';
 import { scoreFollowUp } from './evaluation/split.mjs';
+import { score as pairedScore, overlap } from './evaluation/pairs/score.mjs';
+import { pairData } from './paired-study.mjs';
 import { guides } from './guides.mjs';
 import { pageRedirect } from './page-redirect.mjs';
 import { release, dmg, origin, libraryFor, homeFor } from './shell.mjs';
@@ -464,5 +466,46 @@ test('All guides offer the same release file and a copy option for non-Mac reade
     assert(html.includes(`class="button download" href="${dmg}"`),g.key);
     assert(html.includes('data-copy="mac"'),g.key);
     assert(html.includes('data-placement="article_cta"'),g.key);
+  }
+});
+
+test('Local checker alerts, proposed edits and clean controls stay separate', () => {
+  const packet=JSON.parse(read(pairData));
+  const data=packet.cases;
+  const summaries=pairedScore(data);
+  assert.equal(data.length,24);
+  assert.deepEqual(summaries.map(s=>[s.lang,s.total,s.mac.target,s.mac.proposal,s.other.target,s.other.proposal,s.other.otherOnly,s.exact,s.unchanged]),[
+    ['fr',12,4,4,10,9,1,12,11],
+    ['en',12,4,4,7,7,0,12,11]
+  ]);
+  for (const item of summaries) {
+    assert.equal(item.mac.anyControl+item.other.anyControl,0);
+    const guide=articles.find(g=>g.fr===(item.lang==='fr') && g.key==='alternatives');
+    const path=linkFor(guide);
+    const html=pages.get(path);
+    const rows=data.filter(row=>row.id.startsWith(item.lang));
+    for(const group of ['typo','agreement','context']){
+      assert.equal(rows.filter(r=>r.group===group).length,4);
+      assert(html.includes(`id="pair-${group}"`),path);
+    }
+    const changed=rows.filter(r=>r.control.qelvora!==r.reference);
+    assert.equal(changed.length,1);
+    assert(html.includes(escapeHTML(changed[0].control.qelvora)),path);
+    assert(html.includes(escapeHTML(changed[0].reference)),path);
+    assert(html.includes(`href="${packet.protocol}"`),path);
+    assert(html.includes(`href="${pairData}" download`),path);
+    assert(read('llms.txt').includes(origin+path+'#test'));
+    assert.equal((html.match(/data-copy="trial-/g)||[]).length,12);
+    for (const row of rows) {
+      const id='trial-'+row.id;
+      const text=html.split(`id="${id}-line">`)[1].split('</span>')[0];
+      assert.equal(text.replace(/<\/?strong>/g,''),escapeHTML(row.input),id);
+      assert(text.includes(`<strong>${escapeHTML(row.error)}</strong>`));
+      assert(html.includes(`data-copy="${id}" aria-describedby="${id}-line"`));
+      assert.equal(row.test.qelvora,row.reference);
+      assert.equal(overlap(row,{start:row.start-1,end:row.start}),false);
+      assert.equal(overlap(row,{start:row.start,end:row.start}),false);
+      assert.equal(overlap(row,{start:row.start,end:row.start+1}),true);
+    }
   }
 });

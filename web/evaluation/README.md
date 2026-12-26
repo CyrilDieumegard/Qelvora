@@ -9,7 +9,7 @@ From the root of a current clone on a Mac with the Swift toolchain, Node.js and 
 ```sh
 out="$(mktemp -d)"
 git archive v0.1.28 Qelvora/CorrectionEngine Qelvora/Models | tar -x -C "$out"
-swiftc -parse-as-library "$out"/Qelvora/CorrectionEngine/*.swift "$out"/Qelvora/Models/*.swift web/evaluation/Run.swift -o "$out/run"
+swiftc -parse-as-library -module-cache-path "$out/swift-ollama" "$out"/Qelvora/CorrectionEngine/*.swift "$out"/Qelvora/Models/*.swift web/evaluation/Run.swift -o "$out/run"
 "$out/run" < web/evaluation/cases.json > "$out/my-results.json"
 node web/evaluation/score.mjs "$out/my-results.json"
 node web/evaluation/score.mjs site/data/qwen3-4b-qelvora-0.1.28.json
@@ -57,3 +57,7 @@ node web/evaluation/recording.mjs
 ```
 
 The last command scores the published file, including its reviewed language labels. For new runs, read the outputs before assigning language labels. Keep `.correction`, `.concise` and `.professional` separate and compare each run by ID. The JSON archive holds the exact draft, both chosen strings and an array of three outputs per mode in pass order. The additional keys `natural` and `direct` are present only on French drafts.
+
+## Local checker comparisons
+
+A [separate paired test](pairs/README.md) covers French and English spelling, agreement, word choice and changes to sentences that were already correct. It uses different inputs and a separate count.
