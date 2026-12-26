@@ -66,7 +66,7 @@ The preview has its own bundle identifier. It skips update checks and Services r
 
 ## Edit the website
 
-Use Node.js 22 or newer, npm and Python 3. Edit `web/home.mjs`, `web/guides.mjs`, `web/fr-guides.mjs` and `web/field-guides.mjs`. Each guide key needs both language versions. Preserve existing paths and update editorial dates only for substantial changes. The styles and browser scripts live in `site/`. Commit the generated pages with their source.
+Use Node.js 22 or newer, npm and Python 3. Edit `web/home.mjs`, `web/guides.mjs`, `web/fr-guides.mjs` and `web/field-guides.mjs`. Each guide key needs both language versions. Preserve existing paths and update editorial dates only for substantial changes. Use the original publication timestamp for `date` and the last substantive revision for `modified`, in ISO 8601 format with the Swiss time zone offset. The build never inserts the current time. The styles and browser scripts live in `site/`. Every 2× screenshot in a guide has a lossless WebP next to its original PNG. Preserve the ICC profile, verify the decoded pixels and change both asset names for a new capture. Commit the generated pages with their source.
 
 ```sh
 npm ci

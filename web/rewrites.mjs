@@ -1,4 +1,4 @@
-import { escapeHTML as escape, icon } from './shell.mjs';
+import { escapeHTML as escape, icon, writingStudy } from './shell.mjs';
 import { sample, table } from './content.mjs';
 import { labels, recording, recordingPath, totals } from './evaluation/recording.mjs';
 
@@ -114,7 +114,13 @@ function results(fr) {
 
 export function withWritingEvidence(guide) {
   const {fr,key}=guide;
-  if(key==='prompts') return {...guide,body:guide.body+results(fr),dataset:[recordingPath],
+  if(key==='prompts') return {...guide,modified:writingStudy,body:guide.body+results(fr),
+    dataset:{
+      anchor:'editing-modes', files:[recordingPath],
+      name:fr ? 'Qwen3 4B Instruct · 288 réponses à 24 brouillons' : 'Qwen3 4B Instruct · 288 responses to 24 drafts',
+      description:fr ? 'Trois modes de Qelvora 0.1.28, trois passages sur 24 textes français et anglais, puis deux essais complémentaires sur les 12 textes français. Les réponses incluent la langue observée.' :
+        'Three Qelvora 0.1.28 modes, three passes over 24 English and French drafts, plus two follow-ups on the 12 French drafts. The responses include reviewed language labels.'
+    },
     topics:guide.topics+' Qwen3 4B Instruct qwen3:4b-instruct '+(fr?'rester en français traduction involontaire langue réponse anglais':'keep original language French rewrite preserve names')};
   const story=(fr?frenchExamples:en)[key];
   if(!story) return guide;
@@ -131,5 +137,5 @@ export function withWritingEvidence(guide) {
       ${sample(quote(record.input,lang),quote(edited.text,edited.language),label,fr?'Brouillon':'Draft')}
       <p>${escape(note)}</p>
       <p class="byline">${fr?'Premier essai':'First run'} · ${source} · Qwen3 4B Instruct · <a href="${promptPath(fr)}#${anchor}">${action}</a></p>`;
-  return {...guide, body:guide.body+added};
+  return {...guide, modified:writingStudy, body:guide.body+added};
 }

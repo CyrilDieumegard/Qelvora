@@ -1,10 +1,12 @@
-import { page, icon, escapeHTML, download, origin, updated, libraryFor, homeFor, repo,
+import { page, icon, escapeHTML, download, origin, bilingualEdition, libraryFor, homeFor, repo,
   release, developer, publisher, softwareId, website } from './shell.mjs';
 import { guides } from './guides.mjs';
 import { frenchGuides } from './fr-guides.mjs';
 import { fieldGuides } from './field-guides.mjs';
 import { withWritingEvidence } from './rewrites.mjs';
 
+// Stable copy of the project's existing license alongside the published JSON.
+const dataLicense = repo+'/blob/0726c2c6f287301ded8a162333294eceb9876e3b/LICENSE';
 const categories = {
   Setup:'Installation', Models:'Modèles', Proofreading:'Correction', Translation:'Traduction',
   Privacy:'Confidentialité', Writing:'Rédaction', Development:'Développement'
@@ -17,7 +19,7 @@ const localized = { ...frenchGuides, grammar:{ ...french,group:'Proofreading',le
 const catalog = fr => fr ? localized : english;
 const registered = [english,localized].flatMap((group,lang)=>Object.entries(group).map(([key,g])=>{
   if (!categories[g.group] || !catalog(!lang)[key]) throw new Error('Missing category or translation for '+key);
-  return withWritingEvidence({...g,key,fr:!!lang,modified:g.modified || updated});
+  return withWritingEvidence({...g,key,fr:!!lang,modified:g.modified || bilingualEdition});
 }));
 export const articles = registered;
 export const linkFor = g => (g.fr && !g.legacyRoute && g.slug !== french.slug ? libraryFor(true) : libraryFor(false)) + g.slug + '/';
@@ -67,7 +69,7 @@ function sections(body,fr) {
 }
 
 export function article(guide) {
-  const {fr,title,search,lead,body,date,modified} = guide;
+  const {fr,title,search,lead,body,date,modified,dataset} = guide;
   const path = linkFor(guide);
   const url = origin+path;
   const directory = origin+libraryFor(fr);
@@ -83,13 +85,14 @@ export function article(guide) {
       mainEntityOfPage:url,inLanguage:lang,isPartOf:{'@type':'CollectionPage','@id':directory+'#guides',name,url:directory},
       about:{'@id':softwareId},
       ...(citations.length?{citation:citations}:{}),
-      ...(guide.dataset?{hasPart:{'@type':'Dataset',name:title,description:lead,url,
-        creator:publisher,distribution:guide.dataset.map(path=>({'@type':'DataDownload',contentUrl:origin+path,encodingFormat:'application/json'}))}}:{}) },
+      ...(dataset?{hasPart:{'@type':'Dataset','@id':url+'#'+dataset.anchor,name:dataset.name,
+        description:dataset.description,url,license:dataLicense,inLanguage:['en','fr'],isAccessibleForFree:true,
+        creator:publisher,distribution:dataset.files.map(path=>({'@type':'DataDownload',contentUrl:origin+path,encodingFormat:'application/json'}))}}:{}) },
     { '@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:['Qelvora','Guides',title].map((name,i)=>({
       '@type':'ListItem',position:i+1,name,item:[origin+homeFor(fr),directory,url][i]
     })) }
   ];
-  const dateText = new Intl.DateTimeFormat(fr?'fr-FR':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(modified));
+  const dateText = new Intl.DateTimeFormat(fr?'fr-FR':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Zurich'}).format(new Date(modified));
   const byline = author === developer ? `<a href="${developer.url}">${developer.name}</a>` : `<a href="${repo}">Qelvora</a>`;
   return page({ title:search+' | Qelvora',description:lead,kind:'article',path,fr,graph,alternate:peer(guide),date,modified,
     content:`<main id="main" class="container article-layout" tabindex="-1">
@@ -98,7 +101,8 @@ export function article(guide) {
       <h1>${escapeHTML(title)}</h1>
       <p class="article-lead">${escapeHTML(lead)}</p>
       <p class="byline">${byline} · ${fr?'Mis à jour le':'Updated'} <time datetime="${modified}">${dateText}</time> · <a href="${repo}/releases/tag/v${guide.dataset?'0.1.28':release.version}">v${guide.dataset?'0.1.28':release.version}</a></p>
-      ${sections(body,fr)}
+      ${sections(body,fr)}${dataset?`
+      <p class="byline"><a href="${dataLicense}" rel="license">${fr?'Licence MIT des fichiers du projet':'MIT license for project files'}</a> · ${fr?'Le modèle possède sa propre licence.':'The model has its own license.'}</p>`:''}
     </article>
     ${rail(guide)}
   </main>` });

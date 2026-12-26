@@ -35,7 +35,7 @@ for (const [path,{html}] of pages) save(path+'index.html', html);
 save('/404.html',notFound());
 save('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...pages].map(([path,{modified}])=>`  <url><loc>${escapeHTML(origin+path)}</loc><lastmod>${modified}</lastmod></url>`).join('\n')}
+${[...pages].map(([path,{modified}])=>`  <url><loc>${escapeHTML(origin+path)}</loc><lastmod>${modified.slice(0,10)}</lastmod></url>`).join('\n')}
 </urlset>`);
 
 const readingList = fr => articles.filter(g=>g.fr===fr)

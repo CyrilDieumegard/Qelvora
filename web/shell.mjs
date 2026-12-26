@@ -5,8 +5,11 @@ export const origin = 'https://qelvora.app';
 export const repo = 'https://github.com/CyrilDieumegard/Qelvora';
 export const release = JSON.parse(readFileSync(new URL('release.json', import.meta.url)));
 export const dmg = `${repo}/releases/download/v${release.version}/Qelvora-${release.version}.dmg`;
-// Date of the editorial revision, never the build date.
-export const updated = '2026-12-26';
+// Editorial timestamps from the source history. Never use the build clock.
+// 1ee5d82 published the bilingual edition, 0726c2c added the writing experiment.
+export const bilingualEdition = '2026-12-26T01:03:25+01:00';
+export const writingStudy = '2026-12-26T01:36:16+01:00';
+export const updated = writingStudy;
 export const homeFor = fr => fr ? '/fr/' : '/';
 export const libraryFor = fr => fr ? '/fr/guides/' : '/blog/';
 export const developer = { '@type': 'Person', '@id': origin + '/#developer', name: 'Cyril Dieumegard', url: 'https://github.com/CyrilDieumegard' };

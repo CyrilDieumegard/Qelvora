@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { escapeHTML as escape, repo } from './shell.mjs';
+import { escapeHTML as escape, repo, bilingualEdition, writingStudy } from './shell.mjs';
 import { sample, table } from './content.mjs';
 
 const dataURL = '/data/qwen3-4b-qelvora-0.1.28.json';
@@ -46,7 +46,13 @@ export function evaluation(fr = false) {
   ].join('\n      ');
   return {
     slug:fr ? 'test-correction-qwen3-4b' : 'qwen3-4b-proofreading-test',
-    date:'2026-12-26', group:'Models', fr, dataset:[dataURL,followUp],
+    date:bilingualEdition, modified:writingStudy, group:'Models', fr,
+    dataset:{
+      anchor:'results', files:[dataURL,followUp],
+      name:fr ? 'Qwen3 4B Instruct et Qelvora · 24 corrections bilingues' : 'Qwen3 4B Instruct and Qelvora · 24 bilingual proofreading cases',
+      description:fr ? 'Entrées, références et réponses de Qelvora 0.1.28 sur 24 textes en anglais, en français ou dans les deux langues. Quatre traductions et un second essai sur huit phrases sont comptés séparément.' :
+        'Inputs, references and Qelvora 0.1.28 outputs for 24 English, French and mixed-language texts. Four translations and a follow-up with eight individual sentences are counted separately.'
+    },
     title:fr ? 'Qwen3 4B corrige-t-il sans traduire ?' : 'Can Qwen3 4B proofread without translating?',
     search:fr ? 'Test de Qwen3 4B sur 24 textes français et anglais' : 'Qwen3 4B proofreading test in English and French',
     lead:fr ? 'Sur 24 corrections avec Qelvora, 20 correspondent exactement à la référence. Trois diffèrent par une apostrophe. Une phrase a changé de langue.' :

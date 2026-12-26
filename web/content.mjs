@@ -9,9 +9,13 @@ const sizes = { 'setup-download': [920, 690], 'setup-ready': [920, 690], review:
 export function screen(name, alt, caption, fr = false) {
   const [width, height] = sizes[name];
   const src = `/assets/qelvora-${name}-0.1.28.png`;
+  const compressed = src.replace(/\.png$/,'.webp');
   const enlarge = fr ? 'Agrandir la capture' : 'Enlarge screenshot';
   return `<figure class="app-screen">
-        <a href="${src}"><img src="${src}" loading="lazy" decoding="async" alt="${alt}" width="${width}" height="${height}"><span class="sr-only"> · ${enlarge}</span></a>
+        <a href="${src}"><picture>
+          <source type="image/webp" srcset="${compressed}">
+          <img src="${src}" loading="lazy" decoding="async" alt="${alt}" width="${width}" height="${height}">
+        </picture><span class="sr-only"> · ${enlarge}</span></a>
         <figcaption>Qelvora 0.1.28 · ${caption}</figcaption>
       </figure>`;
 }

@@ -19,7 +19,7 @@ const captureTopics = 'Correct selection Accessibility Select screen area Screen
 
 export const guides = {
   models: {
-    slug: 'best-local-llms-for-writing', date: '2026-07-01', group: 'Models',
+    slug: 'best-local-llms-for-writing', date: '2026-07-01T16:58:06+02:00', group: 'Models',
     title: "Which local LLM should you use for writing?",
     search: "Best local LLMs for writing and proofreading on Mac",
     topics: modelTopics,
@@ -42,7 +42,7 @@ export const guides = {
       <p>If you are choosing by hardware, use the <a href="/blog/best-ollama-models-for-mac-writing/#selector">Mac memory selector</a>. To compare how two models edit with the same constraints, use the <a href="/blog/best-prompts-local-llm-text-correction/">three editing instructions</a>.</p>`
   },
   grammar: {
-    slug: 'local-grammar-checker-macos', date: '2026-07-03', group: 'Proofreading',
+    slug: 'local-grammar-checker-macos', date: '2026-07-03T13:53:33+02:00', group: 'Proofreading',
     title: "Check grammar offline on your Mac",
     search: "Offline grammar checker for Mac with Ollama",
     topics: 'Qwen3:4b-instruct selection screenshot More natural',
@@ -67,7 +67,7 @@ export const guides = {
       <p>In our <a href="${resultsPath(false)}#results">recorded test</a>, “The list of changes are in build 2.7.1.” became “The list of changes is in build 2.7.1.” The subject is “list”. The version number had to stay identical.</p>`
   },
   spelling: {
-    slug: 'local-spell-checker-llm-mac', date: '2026-07-03', group: 'Proofreading',
+    slug: 'local-spell-checker-llm-mac', date: '2026-07-03T13:53:33+02:00', group: 'Proofreading',
     title: "Check spelling in context on a Mac",
     search: "Local spell checker for Mac using Ollama",
     topics: 'Qwen3:4b-instruct screenshot OCR shortcut',
@@ -90,7 +90,7 @@ export const guides = {
       <p>In <a href="${resultsPath(false)}#results">our English test</a>, Qwen3 changed “Its important to keep its original name.” to “It's important to keep its original name.” The first word means “it is”. The second describes who owns the name.</p>`
   },
   setup: {
-    slug: 'ollama-setup-writing-assistant-macos', date: '2026-07-03', group: 'Setup',
+    slug: 'ollama-setup-writing-assistant-macos', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: "Set up Ollama and Qelvora for writing on Mac",
     search: "Ollama writing assistant for Mac, step by step",
     topics: 'macOS 14 download DMG Applications Refresh Qwen2.5:3b 1.9 GB Gemma4:e4b Accessibility Screen Recording ' +
@@ -116,7 +116,7 @@ export const guides = {
       <p>The Mac app is free. The model is a separate download with its own license. If you have an Intel Mac, read the <a href="/blog/writing-tools-intel-mac/">CPU and compatibility notes</a> before downloading a larger tag.</p>`
   },
   french: {
-    slug: 'correcteur-orthographique-local-llm', date: '2026-07-03', group: 'Français', fr: true,
+    slug: 'correcteur-orthographique-local-llm', date: '2026-07-03T13:53:33+02:00', group: 'Français', fr: true,
     title: "Corriger un texte en français sur Mac",
     search: "Correcteur orthographique français sur Mac avec Ollama",
     topics: 'français macOS 14 installation Qwen2.5:3b Qwen3:4b-instruct Refresh historique presse-papiers accessibilité traduction anglais ' +
@@ -148,7 +148,7 @@ export const guides = {
       <p>Pour choisir ton premier téléchargement, <a href="/fr/guides/modele-ollama-memoire-mac/">indique la mémoire de ton Mac</a>. Pour corriger un message déjà rédigé dans une autre app, consulte <a href="/fr/guides/corriger-texte-selectionne-mac/">les options de sélection et de remplacement</a>.</p>`
   },
   translation: {
-    slug: 'local-ai-translation-macos', date: '2026-07-02', group: 'Translation',
+    slug: 'local-ai-translation-macos', date: '2026-07-02T07:56:13+02:00', group: 'Translation',
     title: "Translate a message offline on Mac with Ollama",
     search: "Offline translation for Mac with a local Ollama model",
     topics: 'Qwen3:4b-instruct English French Spanish German Italian Chinese Japanese ' +
@@ -175,7 +175,7 @@ export const guides = {
       <p>For a scanned document, <a href="/blog/translate-screenshot-mac-offline/">translate a single column</a>. Check order numbers against the image before relying on the result.</p>`
   },
   privacy: {
-    slug: 'private-ai-writing-assistant-macos', date: '2026-07-01', group: 'Privacy',
+    slug: 'private-ai-writing-assistant-macos', date: '2026-07-01T16:58:06+02:00', group: 'Privacy',
     title: "What stays on your Mac with Qelvora?",
     search: "Private AI writing on Mac with a local model",
     topics: 'Accessibility Screen Recording local model cloud permissions clear history ' +
@@ -204,7 +204,7 @@ export const guides = {
       <p>If you only need one paragraph, type it into the editor and leave capture permissions off. Try the <a href="/blog/macos-ai-text-correction-without-cloud/">offline check</a> before using the workflow with your own material.</p>`
   },
   families: {
-    slug: 'qwen-deepseek-gemma-writing-mac', date: '2026-07-03', group: 'Models',
+    slug: 'qwen-deepseek-gemma-writing-mac', date: '2026-07-03T14:10:06+02:00', group: 'Models',
     title: 'Compare Qwen, Gemma and DeepSeek on your drafts',
     search: "Qwen, Gemma and DeepSeek for writing on Mac",
     topics: 'Qwen2.5:3b Gemma4:e4b DeepSeek-R1:7b 1.9 GB',
@@ -232,7 +232,7 @@ export const guides = {
       <p>Use the <a href="${resultsPath(false)}#method">same reference sentences as our Qwen3 run</a> to inspect the output from another installed model. There are no measured Gemma or DeepSeek scores here.</p>`
   },
   hardware: {
-    slug: 'best-ollama-models-for-mac-writing', date: '2026-07-02', group: 'Models',
+    slug: 'best-ollama-models-for-mac-writing', date: '2026-07-02T07:56:13+02:00', group: 'Models',
     title: "Pick an Ollama model that fits your Mac",
     search: "Best Ollama models for Mac writing by RAM",
     topics: modelTopics + ' macOS 14 Intel Apple silicon RAM memory',
@@ -255,7 +255,7 @@ export const guides = {
       <p>Keep a small list of errors your first model makes, such as lost negations or changes to formal address. Try a second tag on those exact lines. Keep the change only if the improvement is worth the extra waiting time on your machine.</p>`
   },
   connection: {
-    slug: 'local-ollama-text-correction', date: '2026-07-01', group: 'Setup',
+    slug: 'local-ollama-text-correction', date: '2026-07-01T16:58:06+02:00', group: 'Setup',
     title: "Correct text with Ollama and fix connection problems",
     search: "Ollama text correction on Mac and connection fixes",
     topics: 'Refresh connection refused localhost port 11434 api/tags missing model ' +
@@ -280,7 +280,7 @@ export const guides = {
       <p>If the first run is slow, let the model load. If short passages work but a long one stops mid-sentence, split the draft at a paragraph boundary. If the editor works but another app does not, check the <a href="/blog/macos-text-correction-workflow-any-app/">capture method</a>.</p>`
   },
   prompts: {
-    slug: 'best-prompts-local-llm-text-correction', date: '2026-07-03', group: 'Proofreading',
+    slug: 'best-prompts-local-llm-text-correction', date: '2026-07-03T14:10:06+02:00', group: 'Proofreading',
     title: 'Ollama prompts for proofreading and rewriting on Mac',
     search: "Ollama prompts for proofreading and rewriting",
     topics: 'Shorter More professional More natural More playful writing mode',
@@ -302,7 +302,7 @@ export const guides = {
       <p>Use that instruction when testing a model directly. In Qelvora, paste just the draft. The <a href="https://github.com/CyrilDieumegard/Qelvora/blob/v0.1.28/Qelvora/CorrectionEngine/CorrectionPrompt.swift">built-in prompts</a> already include language preservation. Even so, one example in the <a href="${resultsPath(false)}#bilingual">bilingual test</a> changed language. If that happens, separate the two passages and rerun them.</p>`
   },
   bilingual: {
-    slug: 'local-spell-checker-french-english-macos', date: '2026-07-03', group: 'Translation',
+    slug: 'local-spell-checker-french-english-macos', date: '2026-07-03T14:10:06+02:00', group: 'Translation',
     title: "Check French and English in the same draft",
     search: "French and English spell checker for Mac",
     lead: "Qelvora can proofread a bilingual message with a local Ollama model. Check both languages separately if a sentence changes language or tone.",
@@ -322,7 +322,7 @@ export const guides = {
       <p>In the <a href="${resultsPath(false)}#split">follow-up on the same four messages</a>, all eight sentences kept their language when we submitted them separately. Select the French paragraph, check it, then return to the English paragraph. Use <a href="/blog/local-ai-translation-macos/">Translate original</a> only when switching languages is the goal.</p>`
   },
   translationPrivacy: {
-    slug: 'local-ai-translation-privacy-guide', date: '2026-07-03', group: 'Privacy',
+    slug: 'local-ai-translation-privacy-guide', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Keep a translation local from draft to paste',
     search: "What stays on your Mac during local translation?",
     topics: 'clipboard history local cloud model',
@@ -344,7 +344,7 @@ export const guides = {
       <p>To avoid temporary copies when a source app hides the selection, type the anonymized sentence directly in the editor. Review <a href="/blog/private-ai-writing-assistant-macos/">what the Mac app stores</a> before working on a shared computer.</p>`
   },
   capture: {
-    slug: 'macos-text-correction-workflow-any-app', date: '2026-07-03', group: 'Setup',
+    slug: 'macos-text-correction-workflow-any-app', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: "Correct selected text or a screenshot on Mac",
     search: "Correct selected text in Mac apps with Ollama",
     topics: captureTopics,
@@ -371,7 +371,7 @@ export const guides = {
       <p>${release.reviewBeforeReplace ? 'Qelvora captures a screen area only on request. Selections and screen areas default to correction. Review the screen result and choose <strong>Copy</strong>. For a different writing style, type or paste the text in <strong>Write or translate</strong> and select a writing mode. For <a href="/blog/local-ai-translation-macos/">direct translation</a>, choose <strong>Translate original</strong> in the feather menu.' : 'Screen recognition gives you text to copy. It cannot change the words in an image.'}</p>`
   },
   discord: {
-    slug: 'local-discord-spell-checker-macos', date: '2026-07-16', group: 'Proofreading',
+    slug: 'local-discord-spell-checker-macos', date: '2026-07-16T15:12:00+02:00', group: 'Proofreading',
     title: 'Proofread Discord text on your Mac',
     search: "Discord spell checker and screen OCR for Mac",
     topics: 'Screen Recording shortcut Option Space screenshot',
@@ -396,7 +396,7 @@ export const guides = {
       <p>Check the time and channel against Discord before replying. The <a href="/blog/translate-screenshot-mac-offline/">screenshot translation guide</a> shows how to spot a letter mistaken for a number.</p>`
   },
   menu: {
-    slug: 'macos-ai-writing-menu-bar-app', date: '2026-07-03', group: 'Setup',
+    slug: 'macos-ai-writing-menu-bar-app', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: 'Find Qelvora in the Mac menu bar',
     search: 'Use the Qelvora AI writing menu bar app on macOS',
     topics: 'feather Refresh shortcut Option Space Settings ' + editor,
@@ -421,7 +421,7 @@ export const guides = {
       <p>To translate a draft without correcting it, use <a href="/blog/local-ai-translation-macos/">Translate original</a>. To change the tone, use the editor’s writing modes.</p>`
   },
   offline: {
-    slug: 'macos-ai-text-correction-without-cloud', date: '2026-07-02', group: 'Privacy',
+    slug: 'macos-ai-text-correction-without-cloud', date: '2026-07-02T07:56:13+02:00', group: 'Privacy',
     title: 'Check that proofreading works offline',
     search: "How to proofread offline on a Mac with Ollama",
     topics: 'offline Wi-Fi Refresh Qwen2.5:3b',
@@ -450,7 +450,7 @@ export const guides = {
       <p>See <a href="/blog/private-ai-writing-assistant-macos/">the data flow and history settings</a> for stored copies. If you prefer feedback while typing, compare <a href="/blog/offline-grammar-checkers-mac/">other offline Mac tools</a>.</p>`
   },
   checklist: {
-    slug: 'local-ai-writing-security-checklist', date: '2026-07-03', group: 'Privacy',
+    slug: 'local-ai-writing-security-checklist', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Before you proofread a confidential draft',
     search: "Local AI writing privacy checklist for Mac",
     topics: 'signature DMG checksum SHA-256 clipboard history permissions',
@@ -475,7 +475,7 @@ export const guides = {
       <p>For the app’s storage rules, read the <a href="/blog/private-ai-writing-assistant-macos/">privacy guide</a>. For team use, <a href="/blog/local-llm-writing-workflow-small-teams/">agree which drafts are eligible</a> before anyone uses a real example.</p>`
   },
   copy: {
-    slug: 'ai-writing-without-copy-paste-cloud', date: '2026-07-03', group: 'Privacy',
+    slug: 'ai-writing-without-copy-paste-cloud', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Edit a paragraph without opening a cloud chat',
     search: "Edit selected Mac text without a cloud chat",
     topics: 'clipboard Accessibility selection screen area ' + (release.reviewBeforeReplace ? 'Allow temporary Copy Services' : ''),
@@ -497,7 +497,7 @@ export const guides = {
       <p>Read the <a href="/blog/macos-text-correction-workflow-any-app/#choices">permissions table</a> before switching capture methods. A screen capture gives you a result to copy, so it may be the wrong choice for a clipboard-free workflow.</p>`
   },
   compare: {
-    slug: 'local-grammar-checker-vs-grammarly', date: '2026-07-03', group: 'Proofreading',
+    slug: 'local-grammar-checker-vs-grammarly', date: '2026-07-03T14:10:06+02:00', group: 'Proofreading',
     title: "Qelvora vs. Grammarly for Mac",
     search: "Offline Grammarly alternative for Mac with Ollama",
     lead: "Qelvora is a free, open-source alternative for proofreading on demand with a downloaded Ollama model. Grammarly needs Internet access to suggest edits.",
@@ -521,7 +521,7 @@ export const guides = {
       <p class="source-note">Feature comparison based on the linked documentation as of December 26, 2026. We haven’t measured Grammarly’s accuracy against a local model.</p>`
   },
   alternative: {
-    slug: 'private-chatgpt-alternative-mac', date: '2026-07-02', group: 'Privacy',
+    slug: 'private-chatgpt-alternative-mac', date: '2026-07-02T07:56:13+02:00', group: 'Privacy',
     title: 'When a local editor is enough',
     search: "Local alternative to ChatGPT for editing on Mac",
     lead: "For a finished draft, Qelvora can correct grammar, shorten text or adjust tone using a local model. Research and open-ended conversation need different tools.",
@@ -540,7 +540,7 @@ export const guides = {
       <p>If your draft combines a question and an answer, check that the model corrected the question instead of answering it. For a real example of an unintended transformation, inspect the <a href="${resultsPath(false)}#bilingual">language switch in our test</a>.</p>`
   },
   email: {
-    slug: 'local-llm-email-assistant-mac', date: '2026-07-03', group: 'Writing',
+    slug: 'local-llm-email-assistant-mac', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Edit an email without changing the request',
     search: "Proofread emails on Mac with a local AI assistant",
     lead: "Edit only your reply in Qelvora. Check the request, the person responsible and the deadline before pasting the result back into your email app.",
@@ -559,7 +559,7 @@ export const guides = {
       <p>If the recipient reads another language, <a href="/blog/local-ai-translation-macos/">translate the approved wording</a>. For a chain that includes other people’s contact details, <a href="/blog/ai-writing-without-copy-paste-cloud/">select only your reply</a>.</p>`
   },
   supportTone: {
-    slug: 'improve-customer-support-replies-ai-mac', date: '2026-07-02', group: 'Writing',
+    slug: 'improve-customer-support-replies-ai-mac', date: '2026-07-02T07:56:13+02:00', group: 'Writing',
     title: 'Write a clearer reply to a frustrated customer',
     search: "Rewrite support replies on Mac without overpromising",
     lead: "Use a local rewrite to acknowledge the problem, summarize what you checked and offer one next step. Keep unconfirmed deadlines out of the reply.",
@@ -581,7 +581,7 @@ export const guides = {
       <p>Use the second wording only if those controls exist and you have confirmed the file is available. Before pasting the reply, run the <a href="/blog/local-ai-proofreading-for-customer-support/">status and wording check</a>.</p>`
   },
   supportCheck: {
-    slug: 'local-ai-proofreading-for-customer-support', date: '2026-07-03', group: 'Writing',
+    slug: 'local-ai-proofreading-for-customer-support', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Proofread support replies before they leave the queue',
     search: "Proofread support tickets with a local Mac model",
     lead: "Compare the corrected reply with the actual ticket. Keep refund status, conditions and next steps intact, especially when translating for a customer.",
@@ -604,7 +604,7 @@ export const guides = {
       <p>To soften a reply, use a <a href="/blog/improve-customer-support-replies-ai-mac/">separate tone pass</a>. To change languages, keep a copy of the approved wording and <a href="/blog/local-ai-translation-privacy-guide/">remove identifying details first</a>.</p>`
   },
   notes: {
-    slug: 'local-ai-notes-meeting-summaries-mac', date: '2026-07-03', group: 'Writing',
+    slug: 'local-ai-notes-meeting-summaries-mac', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Turn meeting notes into a short follow-up',
     search: "Edit meeting notes locally on Mac with Ollama",
     lead: "Turn rough notes into a follow-up by preserving the difference between an idea, a decision and an assigned task. Shorten one topic at a time.",
@@ -623,7 +623,7 @@ export const guides = {
       <p>The last sentence would be appropriate only if the group agreed how to decide. Otherwise replace it with “When should we confirm the pilot date?” Leave the question open in the <a href="/blog/local-llm-email-assistant-mac/">follow-up email</a>. Qelvora edits the text you provide and has no independent record of the meeting.</p>`
   },
   teams: {
-    slug: 'local-llm-writing-workflow-small-teams', date: '2026-07-03', group: 'Writing',
+    slug: 'local-llm-writing-workflow-small-teams', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Agree on a writing workflow for a small team',
     search: "Local AI editing workflow for small Mac teams",
     lead: "Give each writer the same sample, model tag and review criteria. Compare corrections offline before agreeing on a shared workflow for real drafts.",
@@ -647,7 +647,7 @@ export const guides = {
       <p>When someone installs a new model, repeat the <a href="${resultsPath(false)}#results">English, French and mixed-language checks</a>. For customer messages, include a case where the <a href="/blog/local-ai-proofreading-for-customer-support/">ticket is still under review</a>.</p>`
   },
   founders: {
-    slug: 'private-ai-writing-for-founders-macos', date: '2026-07-03', group: 'Writing',
+    slug: 'private-ai-writing-for-founders-macos', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Edit a founder update without inflating progress',
     search: "Edit a founder update locally on Mac",
     lead: "Separate invitations, completed trials and paying customers before shortening an update. Use Qelvora for wording and verify every number against the source.",
@@ -666,7 +666,7 @@ export const guides = {
       <p>For a product update, link to the <a href="/blog/local-ai-for-release-notes-changelogs/">release people can download</a>. For a request to a specific reader, use a <a href="/blog/local-llm-email-assistant-mac/">separate email with one clear action</a>.</p>`
   },
   developers: {
-    slug: 'private-ai-writing-for-developers', date: '2026-07-03', group: 'Development',
+    slug: 'private-ai-writing-for-developers', date: '2026-07-03T14:10:06+02:00', group: 'Development',
     title: 'Proofread technical writing without changing identifiers',
     search: "Proofread developer documentation locally on Mac",
     lead: "Keep commands, paths and code outside the edit when possible. Correct the prose in Qelvora and compare identifiers literally before merging a change.",
@@ -685,7 +685,7 @@ export const guides = {
       <p>Keep a <a href="/blog/github-issues-release-notes-ai-writing/">reproduction and expected result</a> side by side. For a user-facing note, <a href="/blog/local-ai-for-release-notes-changelogs/">describe the fixed behavior</a> once it ships.</p>`
   },
   issue: {
-    slug: 'github-issues-release-notes-ai-writing', date: '2026-07-02', group: 'Development',
+    slug: 'github-issues-release-notes-ai-writing', date: '2026-07-02T07:56:13+02:00', group: 'Development',
     title: 'Write a GitHub issue someone can reproduce',
     search: "Write a reproducible GitHub issue with local AI",
     lead: "Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.",
@@ -707,7 +707,7 @@ export const guides = {
       <p>In the fictional clipboard example, paste into a blank document to verify which language was copied. For an actual Qelvora problem, check <a href="https://github.com/CyrilDieumegard/Qelvora/issues">existing issues</a> and use a synthetic input that is safe to share.</p>`
   },
   release: {
-    slug: 'local-ai-for-release-notes-changelogs', date: '2026-07-03', group: 'Development',
+    slug: 'local-ai-for-release-notes-changelogs', date: '2026-07-03T14:10:06+02:00', group: 'Development',
     title: 'Turn verified changes into release notes',
     search: "Write release notes and changelogs locally on Mac",
     lead: "Start from a published build and turn each verified change into one useful sentence. Keep version numbers, limitations and upgrade steps attached to the claim.",
@@ -726,7 +726,7 @@ export const guides = {
       <p>A useful release note names the affected action. Add a link to the <a href="/blog/macos-text-correction-workflow-any-app/#choices">workflow and its exceptions</a> when a short sentence would hide a meaningful limitation.</p>`
   },
   codingPrompts: {
-    slug: 'polish-coding-assistant-prompts-local-ai', date: '2026-07-03', group: 'Development',
+    slug: 'polish-coding-assistant-prompts-local-ai', date: '2026-07-03T14:10:06+02:00', group: 'Development',
     title: 'Make a coding request easier to verify',
     search: "Edit prompts for coding assistants with a local LLM",
     lead: "Turn a vague coding request into a reproducible case, a limit on what may change and a visible acceptance test. Keep paths and commands intact.",

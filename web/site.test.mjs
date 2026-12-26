@@ -42,7 +42,7 @@ test('Every article has a stable route, an entry in the index and a canonical UR
       assert(pages.get(libraryFor(guide.fr)).includes(`href="${path}"`),path);
       assert(read('llms.txt').includes(origin+path),path);
       assert.equal(graph[0].mainEntityOfPage,origin+path);
-      assert(graph[0].datePublished <= graph[0].dateModified);
+      assert(Date.parse(graph[0].datePublished) <= Date.parse(graph[0].dateModified));
       assert.equal(graph[0].inLanguage,guide.fr?'fr':'en');
     }
   }
@@ -90,6 +90,14 @@ test('Native examples include accessible text and reserve the correct space on s
       const png = readFileSync(file(src));
       assert.equal(png.readUInt32BE(16), Number(width) * 2, src);
       assert.equal(png.readUInt32BE(20), Number(height) * 2, src);
+      const webp=src.replace(/\.png$/,'.webp');
+      assert(body.includes(`<source type="image/webp" srcset="${webp}">`));
+      const encoded=readFileSync(file(webp));
+      assert.equal(encoded.toString('ascii',8,16),'WEBPVP8X');
+      assert(encoded.includes(Buffer.from('VP8L')) && encoded.includes(Buffer.from('ICCP')));
+      assert(encoded.length < png.length,webp);
+      assert.equal(encoded.readUIntLE(24,3)+1,png.readUInt32BE(16));
+      assert.equal(encoded.readUIntLE(27,3)+1,png.readUInt32BE(20));
       screens.add(src);
     }
   }
@@ -328,12 +336,30 @@ test('Sitemap dates, bylines, schema and guide lists match the delivered pages',
       const [post,crumbs]=graph;
       assert.equal(post.headline,article.title);
       assert.equal(post.description,article.lead);
-      assert.equal(post.dateModified,dates.get(path));
+      assert.equal(post.dateModified.slice(0,10),dates.get(path));
+      for (const [kind,stamp] of [['published',post.datePublished],['modified',post.dateModified]]) {
+        assert.match(stamp,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/,path);
+        assert(Number.isFinite(Date.parse(stamp)),path);
+        assert(html.includes(`<meta property="article:${kind}_time" content="${stamp}">`),path);
+      }
       assert(html.includes(`<time datetime="${post.dateModified}">`));
       assert(html.includes(`>${post.author.name}</a> · `),path);
       assert.equal(crumbs.itemListElement.at(-1).item,origin+path);
       assert.equal(crumbs.itemListElement[1].item,origin+libraryFor(article.fr));
       for(const source of post.citation||[]) assert(html.includes(`href="${source}"`),source);
+      if (article.dataset) {
+        const data=post.hasPart;
+        assert.equal(data['@type'],'Dataset');
+        assert.equal(data.url,origin+path);
+        assert(data.name.includes('Qwen3') && data.description.includes('24'));
+        assert.deepEqual(data.inLanguage,['en','fr']);
+        assert.equal(data.isAccessibleForFree,true);
+        assert.equal(data['@id'],origin+path+'#'+article.dataset.anchor);
+        assert(ids(html).includes(article.dataset.anchor));
+        assert(html.includes(`href="${data.license}" rel="license"`));
+        assert.match(data.license,/^https:\/\/github\.com\/CyrilDieumegard\/Qelvora\/blob\/[0-9a-f]{40}\/LICENSE$/);
+        assert.deepEqual(data.distribution.map(f=>new URL(f.contentUrl).pathname),article.dataset.files);
+      } else assert.equal(post.hasPart,undefined);
       for(const resource of post.hasPart?.distribution||[]) {
         const local = new URL(resource.contentUrl).pathname;
         assert(existsSync(file(local)),local);

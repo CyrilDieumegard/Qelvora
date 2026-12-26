@@ -1,4 +1,5 @@
 import { model, sample, screen, table, resultsPath, modelPicker } from './content.mjs';
+import { bilingualEdition } from './shell.mjs';
 
 const results = resultsPath(true);
 const example = (input,output,label = 'Proposition') => sample(input,output,label,'Brouillon');
@@ -548,5 +549,5 @@ const local = {
 };
 
 export const frenchGuides = Object.fromEntries(Object.entries(local).map(([key,value])=>[
-  key, { ...value, fr:true, date:'2026-12-26' }
+  key, { ...value, fr:true, date:bilingualEdition }
 ]));

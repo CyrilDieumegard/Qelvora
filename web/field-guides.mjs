@@ -1,6 +1,6 @@
 import { model, sample, table, resultsPath } from './content.mjs';
 import { evaluation } from './evaluation.mjs';
-import { repo } from './shell.mjs';
+import { repo, bilingualEdition as published } from './shell.mjs';
 
 // The comparisons use the vendors' stated requirements, never inferred test scores.
 const mac = 'https://docs.ollama.com/macos';
@@ -15,7 +15,6 @@ const antidote = 'https://www.antidote.info/fr/antidote-12';
 const requirements = antidote+'/compatibilites/mac';
 const web = 'https://www.antidote.info/fr/antidote-web';
 const grammarly = 'https://support.grammarly.com/hc/en-us/articles/115000091011-Can-I-use-Grammarly-offline';
-const published = '2026-12-26';
 
 function comparison(fr) {
   return table(fr?'Comment chaque outil intervient sur Mac':'How each Mac tool checks text',
