@@ -2,8 +2,8 @@ import { model, sample, table, resultsPath, modelTestPath } from './content.mjs'
 import { modelRevision } from './model-study.mjs';
 import { screenStudy, screenRevision, screenMetadata } from './screen-study.mjs';
 import { evaluation } from './evaluation.mjs';
-import { pairedTest, pairRevision, pairMetadata, grammalecte } from './paired-study.mjs';
-import { repo, bilingualEdition as published } from './shell.mjs';
+import { pairedTest, pairMetadata, grammalecte } from './paired-study.mjs';
+import { repo, guideRevision, bilingualEdition as published } from './shell.mjs';
 
 // The comparisons use the vendors' stated requirements, never inferred test scores.
 const mac = 'https://docs.ollama.com/macos';
@@ -93,7 +93,7 @@ export function fieldGuides(fr) {
       <p>“Your” is right in “your ticket” and wrong in “Your going to need a ticket.” For this kind of mistake, try a <a href="/blog/local-spell-checker-llm-mac/">check with the full sentence</a>. With Qelvora, you choose what to review and when. You need Ollama and a downloaded model.</p>`
     },
     alternatives: {
-      date:published, modified:pairRevision, group:'Proofreading',fr, related:['compare','evaluation','offline'],
+      date:published, modified:guideRevision, group:'Proofreading',fr, related:['compare','evaluation','offline'],
       dataset:pairMetadata(fr),
       slug:fr?'correcteurs-hors-ligne-mac':'offline-grammar-checkers-mac',
       title:fr?'Quel correcteur hors ligne choisir sur Mac ?':'Which offline grammar checker fits your Mac?',
@@ -117,7 +117,7 @@ export function fieldGuides(fr) {
       <h2>Essayer un message que tu pourrais envoyer</h2>
       ${sample('Les deux pièces jointe ne sont pas définitives.', 'Les deux pièces jointes ne sont pas définitives.', 'Référence', 'Brouillon')}
       <p>Vérifie l’accord, puis regarde si la négation est restée. Relance la vérification sur la phrase correcte. Un outil qui la réécrit sans nécessité peut te coûter du temps. Pour l’usage hors ligne, refais l’essai une fois les téléchargements terminés et Internet coupé.</p>
-      <p><a href="${grammarly}">Grammarly indique avoir besoin d’une connexion</a>. Si tu hésites à changer d’outil, vérifie que celui que tu choisis fonctionne dans l’application où tu rédiges vraiment tes messages.</p>`:`
+      <p><a href="${grammarly}">Grammarly indique avoir besoin d’une connexion</a>. Avant de choisir <a href="/fr/guides/alternative-grammarly-mac/">une alternative à Grammarly</a>, vérifie son fonctionnement dans l’application où tu rédiges tes messages.</p>`:`
       <h2>Try the built-in check first</h2>
       <p>In an app that supports it, open Edit → Spelling and Grammar and enable checking as you type. Enter a misspelled word and a sentence with a wrong verb. If the editor catches what matters and gives you a useful suggestion, you may already have enough.</p>
       <p><a href="#test">See the twelve English examples and results</a></p>
@@ -134,7 +134,7 @@ export function fieldGuides(fr) {
       <h2>Use the same draft in each app</h2>
       ${sample('The two attachments is not final.', 'The two attachments are not final.', 'Reference')}
       <p>Check that the verb changes and the negative survives. Next, run the corrected version through the tool. Does it leave the sentence alone? To check offline use, repeat with a new sentence after all downloads have finished and your Mac is disconnected.</p>
-      <p><a href="${grammarly}">Grammarly requires a connection</a>. If you are switching, also test the offline option in the editor where you actually write.</p>`
+      <p><a href="${grammarly}">Grammarly requires a connection</a>. Before choosing <a href="/blog/local-grammar-checker-vs-grammarly/">a local alternative to Grammarly</a>, try it in the editor where you usually write.</p>`
     },
     screenTranslation: {
       date:published,modified:screenRevision,dataset:screenMetadata(fr),fr,group:'Translation',related:['translation','discord','capture'],

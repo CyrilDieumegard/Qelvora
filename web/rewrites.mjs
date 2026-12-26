@@ -137,5 +137,7 @@ export function withWritingEvidence(guide) {
       ${sample(quote(record.input,lang),quote(edited.text,edited.language),label,fr?'Brouillon':'Draft')}
       <p>${escape(note)}</p>
       <p class="byline">${fr?'Premier essai':'First run'} · ${source} · Qwen3 4B Instruct · <a href="${promptPath(fr)}#${anchor}">${action}</a></p>`;
-  return {...guide, modified:writingStudy, body:guide.body+added};
+  // A later editorial correction to a guide should keep its own timestamp.
+  const modified = Date.parse(guide.modified) > Date.parse(writingStudy) ? guide.modified : writingStudy;
+  return {...guide, modified, body:guide.body+added};
 }

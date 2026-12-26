@@ -330,6 +330,30 @@ test('All pages are at most two ordinary links from either home page without Jav
   }
 });
 
+test('A reader can go from any guide to every other guide in the same language via its text', () => {
+  // Leave out the guide directory, language switch, bylines and related links in the rail.
+  for (const fr of [false,true]) {
+    const group = new Set(articles.filter(g=>g.fr===fr).map(linkFor));
+    const links = new Map();
+    for (const path of group) {
+      const body = pages.get(path).match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1]
+        .replace(/<p class="byline">[\s\S]*?<\/p>/g,'');
+      const destinations = new Set();
+      for (const [,href] of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+        const url = new URL(href, origin + path);
+        if (url.origin===origin && url.pathname!==path && group.has(url.pathname)) destinations.add(url.pathname);
+      }
+      links.set(path,destinations);
+    }
+    for (const start of group) {
+      const reached = new Set([start]);
+      for (const path of reached) for (const dst of links.get(path)) reached.add(dst);
+      const missing = [...group].filter(path=>!reached.has(path));
+      assert.deepEqual(missing,[],`No reading path from ${start} to ${missing.join(', ')}`);
+    }
+  }
+});
+
 test('Sitemap dates, bylines, schema and guide lists match the delivered pages', () => {
   const entries=Array.from(read('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g));
   const dates=new Map(entries.map(([,url,date])=>[new URL(url).pathname,date]));

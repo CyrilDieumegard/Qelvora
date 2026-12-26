@@ -1,5 +1,5 @@
 import { model, sample, screen, table, resultsPath, modelPicker, modelNotice, modelTestPath } from './content.mjs';
-import { bilingualEdition } from './shell.mjs';
+import { bilingualEdition, guideRevision } from './shell.mjs';
 
 import { modelStudy, modelRevision, modelMetadata } from './model-study.mjs';
 const results = resultsPath(true);
@@ -15,7 +15,7 @@ const editor = '<strong lang="en">Write or translate</strong>';
 // Keep the English labels that users will see in the Mac app.
 const local = {
   setup:{
-    modified:modelRevision,
+    modified:guideRevision,
     slug:'installer-ollama-mac',group:'Setup',
     title:'Installer Ollama et Qelvora sur Mac',
     search:'Installer Ollama sur Mac pour corriger ses textes',
@@ -25,10 +25,10 @@ const local = {
     body:`
       <h2 id="installation">Ouvrir les deux applications</h2>
       <p>Vérifie dans le menu Pomme → À propos de ce Mac que tu utilises au moins macOS 14. Installe <a href="https://ollama.com/download/mac">Ollama pour Mac</a> et ouvre-le. Il exécute le modèle qui va relire ton texte.</p>
-      <p><a href="/fr/#download">Télécharge Qelvora</a>, ouvre le fichier DMG et glisse l’application dans Applications. Lance-la depuis ce dossier. Dans la barre des menus, clique sur la plume puis sur <strong>Start here</strong>. Utilise <strong>Refresh</strong> si Ollama vient de démarrer.</p>
+      <p><a href="/fr/#download">Télécharge Qelvora</a>, ouvre le fichier DMG et glisse l’application dans Applications. Lance-la depuis ce dossier. Dans la barre des menus, clique sur <a href="${route}qelvora-barre-des-menus-mac/">la plume de Qelvora</a> puis sur <strong>Start here</strong>. Utilise <strong>Refresh</strong> si Ollama vient de démarrer.</p>
       <h2>Choisir le modèle de correction</h2>
       <p>Si tu vois déjà un modèle de génération de texte installé, sélectionne-le. Sinon, clique sur <strong>Download model</strong>. Qelvora propose ${qwen25} (environ 1,9 Go) en dessous de 16 Go de mémoire et ${qwen3} (environ 2,5 Go) à partir de 16 Go.</p>
-      <p>${modelNotice(true)}</p>
+      <p>${modelNotice(true)} Sur un Mac Intel, vérifie <a href="${route}outils-ecriture-mac-intel/">les contraintes du processeur</a> avant de choisir un gros modèle.</p>
       ${screen('setup-download','Start here propose le téléchargement de Qwen3 4B Instruct, environ 2,5 Go.','All models and downloads donne accès aux autres modèles.',true)}
       <h2>Faire un premier essai</h2>
       <p>Quand <strong>Ready for writing</strong> apparaît, choisis Français puis <strong>Correct sample</strong>. Cet exemple reste hors de l’historique. Pour tester une autre phrase, ouvre ${editor}, saisis le brouillon et clique sur <strong>Correct</strong>.</p>
@@ -56,7 +56,7 @@ const local = {
       <p>Si tu constates un changement de langue ou une négation oubliée, garde l’exemple sans les données personnelles. Teste exactement la même phrase avec le second modèle. Les <a href="${results}#results">24 corrections enregistrées</a> peuvent servir de point de départ.</p>`
   },
   models:{
-    modified:modelRevision, dataset:modelMetadata(true),
+    modified:guideRevision, dataset:modelMetadata(true),
     slug:'modele-ia-local-correction-francais',group:'Models',
     title:'Quel modèle local pour corriger le français ?',
     search:'Modèle Ollama pour le français · Qwen 1.5B ou 4B ?',
@@ -73,13 +73,13 @@ const local = {
         ['Nous n’avons pas encore signé le contrat.','La négation et « encore » doivent rester.']
       ])}
       <h2>Choisir deux candidats comparables</h2>
-      <p>Si tu testes une autre paire, note les noms complets et les réglages. Donne la même phrase à chaque modèle dans une nouvelle demande. Vérifie la <a href="${route}modele-ollama-memoire-mac/">mémoire de ton Mac</a> avant de choisir. Commence par le modèle qui laisse assez de mémoire à tes autres applications.</p>
+      <p>Pour <a href="${route}qwen-gemma-deepseek-redaction-mac/">comparer Qwen, Gemma et DeepSeek</a> sur ton Mac, note les noms complets et les réglages. Donne la même phrase à chaque modèle dans une nouvelle demande. Vérifie la <a href="${route}modele-ollama-memoire-mac/">mémoire de ton Mac</a> avant de choisir. Commence par le modèle qui laisse assez de mémoire à tes autres applications.</p>
       <h2>Ce que montre l’essai de Qwen3</h2>
       <p>Dans <a href="${results}">notre série de 24 corrections</a>, les dix phrases françaises ont conservé leur sens. Une apostrophe courbe a été remplacée par une droite. Dans un message bilingue, une consigne anglaise a été traduite malgré la demande de correction.</p>
       <p>Pour un texte bilingue, corrige chaque langue séparément. Compare le résultat au message de départ avant de remplacer le texte.</p>`
   },
   families:{
-    modified:modelRevision,
+    modified:guideRevision,
     slug:'qwen-gemma-deepseek-redaction-mac',group:'Models',
     title:'Comparer Qwen, Gemma et DeepSeek pour écrire',
     search:'Qwen, Gemma ou DeepSeek pour écrire sur Mac',
@@ -93,10 +93,11 @@ const local = {
       ${example('Je peux relire la PR #54 lundi, mais je ne peux pas la valider.', 'La relecture est possible. La validation ne l’est pas. Le lundi et le numéro doivent rester.', 'À vérifier')}
       <p>Commence avec <strong>Correct</strong>. Refuse une proposition qui supprime la négation ou ajoute une explication dans le message. Pour un modèle de raisonnement, vérifie particulièrement que la sortie contient seulement le texte à envoyer.</p>
       <h2>Comparer l’effort de relecture</h2>
-      <p>Relève séparément le délai de la première réponse, celui de la suivante et le nombre de retouches que tu ferais avant l’envoi. Refais le test avec <strong>Shorter</strong> pour vérifier que le modèle sait raccourcir sans effacer la réserve.</p>
+      <p>Relève séparément le délai de la première réponse, celui de la suivante et le nombre de retouches que tu ferais avant l’envoi. Refais le test avec <strong>Shorter</strong> pour vérifier que le modèle raccourcit le passage sans effacer la réserve. Vérifie aussi la langue. Dans <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">notre essai avec Qwen3 4B Instruct</a>, ce mode a rendu 12 réponses en anglais sur 36 demandes en français.</p>
       <p>Reprends <a href="${results}#method">les 24 messages de référence</a> avec un autre modèle installé sur ton Mac. Nous n’avons pas mesuré les résultats de Gemma et de DeepSeek.</p>`
   },
   connection:{
+    modified:guideRevision,
     slug:'ollama-ne-repond-pas-mac',group:'Setup',
     title:'Ollama ne répond pas sur Mac, que vérifier ?',
     search:'Ollama sur Mac, connexion refusée ou modèle absent',
@@ -105,7 +106,7 @@ const local = {
     related:['setup','capture','hardware'],
     body:`
       <h2>Relancer la détection</h2>
-      <p>Ouvre Ollama sur ce Mac, puis choisis <strong>Start here → Refresh</strong> dans Qelvora. Pour une correction simple, sélectionne un modèle installé et clique sur <strong>Correct sample</strong>. Pour reformuler, utilise ${editor} puis <strong>More natural</strong>.</p>
+      <p>Ouvre Ollama sur ce Mac, puis choisis <strong>Start here → Refresh</strong> dans Qelvora. Pour une correction simple, sélectionne un modèle installé et clique sur <strong>Correct sample</strong>. Si tu reçois une proposition en anglais après une demande en français, la connexion fonctionne. Pour une correction en français, commence par <strong>Correct</strong> et consulte <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">les résultats par mode de rédaction</a>.</p>
       <h2>Lire la réponse du serveur local</h2>
       <p>Dans le Terminal, lance <code>curl http://127.0.0.1:11434/api/tags</code>. La commande <a href="https://docs.ollama.com/api/tags">demande la liste des modèles</a> sans transmettre de brouillon.</p>
       ${table('Interpréter le premier résultat',['Résultat','Prochaine action'],[
@@ -142,6 +143,7 @@ const local = {
       <p>Pour quitter complètement l’application, choisis <strong>Quit</strong> dans le menu de Qelvora.</p>`
   },
   capture:{
+    modified:guideRevision,
     slug:'corriger-texte-selectionne-mac',group:'Setup',
     title:'Corriger le texte sélectionné dans une app Mac',
     search:'Corriger un texte sélectionné sur Mac avec Ollama',
@@ -158,12 +160,12 @@ const local = {
       ])}
       <h2>Faire un essai sans risquer un document</h2>
       <p>Ouvre une note d’essai, écris « Les fichiers est prêt. » et sélectionne la phrase. Choisis <strong>Correct selection</strong>. Qelvora lit normalement la sélection via Accessibilité. Relis le résultat et utilise <strong>Replace selection</strong> uniquement si la sélection est toujours celle que tu voulais corriger.</p>
-      <p>Si tu as modifié le brouillon entre-temps, relance la correction sur la nouvelle version. Dans un champ en lecture seule, copie le résultat vers un éditeur.</p>
+      <p>Si tu as modifié le brouillon entre-temps, relance la correction sur la nouvelle version. Pour <a href="${route}corriger-sans-copier-coller-mac/">éviter le presse-papiers</a>, essaie d’abord la sélection dans une note de test. Dans un champ en lecture seule, copie le résultat vers un éditeur.</p>
       <h2>Quand l’application masque le texte</h2>
       <p>Colle le passage dans ${editor} ou choisis <strong>Services → Correct with Qelvora</strong> si l’application le propose. Le service distinct <strong>Replace with Qelvora</strong> demande un remplacement direct. Le <a href="${released}/App/QelvoraServiceProvider.swift">code des deux services</a> détaille cette différence.</p>
       <p><strong>Settings → Capture → Allow temporary Copy</strong> permet d’essayer la commande Copier de l’app. Cette option est désactivée par défaut. Un gestionnaire de presse-papiers peut retenir la copie. Si cette méthode a fonctionné, reporte le texte relu manuellement.</p>
       <h2>Pour un texte dans une image</h2>
-      <p>Appuie sur <kbd>⌥</kbd> <kbd>Espace</kbd> et encadre une colonne. Compare les mots reconnus avec l’image et copie le résultat. Pour changer directement la langue, passe par <a href="${route}traduire-capture-ecran-mac/">Translate original → Screen area</a>.</p>`
+      <p>Appuie sur <kbd>⌥</kbd> <kbd>Espace</kbd> et encadre une colonne. Compare les mots reconnus avec l’image et copie le résultat. Pour <a href="${route}correcteur-discord-mac/">un message Discord</a>, vérifie les mentions et le nom du salon dans l’application. Pour changer directement la langue, passe par <a href="${route}traduire-capture-ecran-mac/">Translate original → Screen area</a>.</p>`
   },
   spelling:{
     slug:'orthographe-mots-contexte-mac',group:'Proofreading',
@@ -185,6 +187,7 @@ const local = {
       <p>Pour une <a href="${route}traduire-capture-ecran-mac/">image</a>, agrandis le texte avant la lecture. Les lettres « rn » peuvent être confondues avec un « m » dès la reconnaissance.</p>`
   },
   bilingual:{
+    modified:guideRevision,
     slug:'correction-francais-anglais-mac',group:'Translation',
     title:'Relire un message en français et en anglais',
     search:'Correcteur français et anglais sur Mac avec Ollama',
@@ -195,9 +198,10 @@ const local = {
       <h2>Conserver la langue de chaque phrase</h2>
       <p>Un message peut commencer en français et donner une consigne en anglais à une autre équipe. Colle seulement les deux phrases utiles dans ${editor}. Choisis <strong>Correct</strong> et relis aussi la phrase qui ne contenait aucune faute.</p>
       ${example('Merci pour ton aide. <span lang="en">The train leave at 6 pm.</span>', 'Merci pour ton aide. <span lang="en">The train leaves at 6 pm.</span>', 'Résultat')}
-      <p>Avec Qwen3 4B Instruct, les deux langues sont restées à leur place dans cet essai. Dans <a href="${results}#bilingual">un autre message du même test</a>, une instruction en anglais est passée en français. Dans le <a href="${results}#split">second essai sur les quatre messages</a>, les huit phrases traitées séparément ont toutes conservé leur langue.</p>
+      <p>Avec Qwen3 4B Instruct, les deux langues sont restées à leur place dans cet essai. Sur <a href="${route}modele-ia-local-correction-francais/#model-test">la même phrase avec Qwen 2.5 1.5B</a>, la seconde partie est passée en français. Dans <a href="${results}#bilingual">un autre message du même test</a>, une instruction en anglais est passée en français. Dans le <a href="${results}#split">second essai sur les quatre messages</a>, les huit phrases traitées séparément ont toutes conservé leur langue.</p>
       <h2>Garder le niveau de politesse</h2>
-      <p>Dans « Tu peux me confirmer la date ? », passer à « Pourriez-vous » modifie la relation avec le destinataire. Pour une simple faute d’accord, garde le mode Correct. <strong>More professional</strong> est destiné à une modification volontaire du ton.</p>
+      <p>Dans « Tu peux me confirmer la date ? », passer à « Pourriez-vous » modifie la relation avec le destinataire. Pour une simple faute d’accord, garde le mode Correct. Tu peux aussi <a href="${route}correcteurs-hors-ligne-mac/#test">comparer les corrections de trois outils sur douze phrases</a>.</p>
+      <p>Si tu souhaites aussi modifier le ton, relis le résultat dans la langue de départ. Dans <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">notre essai avec Qwen3 4B Instruct</a>, <strong>More professional</strong> a rendu 33 réponses en anglais sur 36 demandes en français.</p>
       <h2>Vérifier les délais</h2>
       <p>« Avant 14 h » correspond à <span lang="en">“before 2 pm”</span>. <span lang="en">“At 2 pm”</span> désigne une heure précise. Pour envoyer une seule version dans l’autre langue, passe ensuite à <a href="${route}traduire-hors-ligne-mac/">la traduction du texte corrigé</a>.</p>`
   },
@@ -241,6 +245,7 @@ const local = {
       <p>Si tu copies la traduction, vérifie les outils qui mémorisent le presse-papiers. Si tu la colles dans une messagerie, celle-ci peut synchroniser le brouillon. Consulte les <a href="${route}confidentialite-qelvora/">réglages de confidentialité de Qelvora</a> pour distinguer ces étapes.</p>`
   },
   privacy:{
+    modified:guideRevision,
     slug:'confidentialite-qelvora',group:'Privacy',
     title:'Que fait Qelvora de tes textes ?',
     search:'Confidentialité de Qelvora sur Mac et historique',
@@ -250,6 +255,7 @@ const local = {
     body:`
       <h2>Du brouillon au modèle</h2>
       <p>L’application communique avec Ollama sur <code>127.0.0.1:11434</code>. Comme <a href="https://docs.ollama.com/cloud">Ollama peut aussi utiliser des modèles distants</a>, Qelvora vérifie le nom et les métadonnées du modèle avant d’envoyer le texte. Elle refuse les modèles distants ou impossibles à vérifier. Utilise une installation locale que tu connais.</p>
+      <p>Tu passes habituellement par un chat pour corriger un message ? Regarde <a href="${route}alternative-chatgpt-correction-mac/#recorded-edit">comment le modèle a relu une question sur une réservation</a> avant de lui confier un vrai brouillon.</p>
       <h2>Les autorisations dépendent de ton usage</h2>
       <ul><li>${editor} utilise uniquement le texte que tu fournis.</li>
       <li><strong>Correct selection</strong> lit la sélection via Accessibilité. L’option <strong>Allow temporary Copy</strong> est désactivée par défaut. Un gestionnaire de presse-papiers peut conserver cette copie si tu l’actives.</li>
@@ -349,6 +355,7 @@ const local = {
       <p>Choisis <strong>Translate original → Screen area</strong> puis la langue. Le raccourci de capture par défaut lance une correction. Pour lire l’original sans le reformuler, suis le <a href="${route}traduire-capture-ecran-mac/">parcours de traduction d’une capture</a>.</p>`
   },
   compare:{
+    modified:guideRevision,
     slug:'alternative-grammarly-mac',group:'Proofreading',
     title:'Qelvora ou Grammarly pour relire un texte sur Mac ?',
     search:'Alternative gratuite à Grammarly sur Mac hors ligne',
@@ -365,10 +372,11 @@ const local = {
       <p>Le <a href="https://support.grammarly.com/hc/en-us/articles/115000091011-Can-I-use-Grammarly-offline">support de Grammarly</a> précise la nécessité d’une connexion. Consulte aussi ses <a href="https://support.grammarly.com/hc/en-us/articles/360041105652-Grammarly-with-other-apps-Slack-Skype-Apple-Mail-Discord-etc">indications sur les applications compatibles</a>. Le téléchargement de Qelvora est gratuit. Il faut prévoir de la place pour le modèle et de la mémoire pour l’exécuter.</p>
       <h2>Faire le même essai dans chaque éditeur</h2>
       ${example('Les deux prochaines réunion sont facultatives. Le délai n’a pas changé.', 'Vérifier le pluriel, le caractère facultatif des réunions et le maintien du délai.', 'Contrôle')}
-      <p>Essaie ensuite une phrase déjà correcte. Observe le nombre de modifications que tu accepterais et le temps de retour dans ton document. Pour obtenir des suggestions locales pendant la frappe, compare <a href="${route}correcteurs-hors-ligne-mac/">d’autres correcteurs sur Mac</a>.</p>
+      <p>Pour <a href="/blog/correcteur-orthographique-local-llm/">tester les accords avec Qelvora</a>, vérifie d’abord que « réunion » passe au pluriel. Essaie ensuite une phrase déjà correcte. Observe le nombre de modifications que tu accepterais et le temps de retour dans ton document. Pour obtenir des suggestions locales pendant la frappe, compare <a href="${route}correcteurs-hors-ligne-mac/">d’autres correcteurs sur Mac</a>.</p>
       <p class="source-note">Fonctions documentées au 26 décembre 2026. Nous n’avons pas mesuré la précision de Grammarly face au modèle local.</p>`
   },
   alternative:{
+    modified:guideRevision,
     slug:'alternative-chatgpt-correction-mac',group:'Privacy',
     title:'Quand un éditeur local suffit pour remplacer un chat',
     search:'Alternative locale à ChatGPT pour relire sur Mac',
@@ -383,9 +391,10 @@ const local = {
       <h2>Reconnaître les autres besoins</h2>
       <p>Vérifier une actualité, rechercher une source ou discuter de plusieurs hypothèses demande un autre outil. Le mode de correction de Qelvora traite même une question comme du texte à éditer. Vérifie les faits avant de les lui confier.</p>
       <h2>Passer d’une consigne à un mode</h2>
-      <p>Pour rendre une phrase plus naturelle, essaie <strong>More natural</strong>. Pour saisir tes propres instructions, consulte <a href="${route}prompts-correction-reformulation-ollama/">les exemples de requêtes directes à Ollama</a>. Si tu travailles sans réseau, <a href="${route}verifier-correction-hors-ligne/">vérifie d’abord une correction hors ligne</a>.</p>`
+      <p>Pour un brouillon en français, commence par <strong>Correct</strong>. Avec Qwen3 4B Instruct, <strong>More natural</strong> a conservé le français dans 13 de nos 36 essais. Pour travailler le ton, essaie plutôt <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">la consigne française dans Ollama</a>. Si tu travailles sans réseau, <a href="${route}verifier-correction-hors-ligne/">vérifie d’abord une correction hors ligne</a>.</p>`
   },
   email:{
+    modified:guideRevision,
     slug:'corriger-mail-mac-ollama',group:'Writing',
     title:'Relire un mail sans changer la demande',
     search:'Corriger un mail sur Mac avec Ollama',
@@ -398,11 +407,12 @@ const local = {
       ${example('Bonjour Ana, peux-tu m’envoyé le projet vendredi ? Je vérifierai les chiffres lundi.', 'Bonjour Ana, peux-tu m’envoyer le projet vendredi ? Je vérifierai les chiffres lundi.')}
       <p>Le premier verbe concerne Ana. Le contrôle des chiffres est à ta charge. Une version plus concise doit conserver les deux personnes et les deux dates.</p>
       <h2>Garder la question ouverte</h2>
-      <p>« Vendredi te conviendrait ? » demande une décision. « À vendredi » suppose un accord. Si <strong>Shorter</strong> transforme la question en rendez-vous, conserve ta demande initiale.</p>
+      <p>« Vendredi te conviendrait ? » demande une décision. « À vendredi » suppose un accord. Si <strong>Shorter</strong> transforme la question en rendez-vous, conserve ta demande initiale. Pour un mail de suivi, compare les dates avec <a href="${route}reformuler-notes-reunion-mac/">les décisions consignées en réunion</a>. Vérifie aussi la langue de la réponse.</p>
       <h2>Revenir dans la messagerie</h2>
       <p>Vérifie le destinataire, l’objet, la pièce jointe mentionnée et les jours de la semaine dans le brouillon final. Pour écrire dans une autre langue, pars du <a href="${route}traduire-hors-ligne-mac/">texte corrigé</a> puis contrôle à nouveau l’échéance.</p>`
   },
   supportTone:{
+    modified:guideRevision,
     slug:'reformuler-reponse-client-mac',group:'Writing',
     title:'Répondre à un client sans promettre un délai',
     search:'Reformuler une réponse client avec une IA locale',
@@ -411,12 +421,12 @@ const local = {
     related:['supportCheck','email','translationPrivacy'],
     body:`
       <h2>Écrire le constat avant de modifier le ton</h2>
-      <p>Imaginons un export en attente. Tu sais qu’il figure dans la file et que le client doit éviter de recommencer. Tu ignores quand le fichier sera disponible. Dans ${editor}, essaie <strong>More natural</strong> puis relis les délais et le statut.</p>
+      <p>Imaginons un export en attente. Tu sais qu’il figure dans la file et que le client doit éviter de recommencer. Tu ignores quand le fichier sera disponible. Dans ${editor}, commence par <strong>Correct</strong> puis relis les délais et le statut. Avec Qwen3 4B Instruct, <strong>More natural</strong> a gardé le français dans 13 de nos 36 essais. Pour changer le ton, tu peux aussi <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">essayer la consigne française dans Ollama</a>.</p>
       ${example('Export en file. Ne relancez rien. Pas de délai.', 'Votre export est toujours en attente. Laissez la demande en cours pour éviter un doublon. Nous n’avons pas encore d’heure de fin.')}
       <h2>Adapter la suite à l’état réel</h2>
       <p>Si l’export est toujours en attente, garde cette formulation. Si tu as vérifié que le fichier est prêt, indique le chemin de téléchargement exact dans le produit. La phrase « tout sera réglé sous peu » n’aide dans aucun des deux cas.</p>
       <h2>Vérifier une dernière fois le ticket</h2>
-      <p>Regarde si le statut a changé pendant la relecture. Ne colle pas une réponse devenue obsolète. La <a href="${route}relire-ticket-support/">vérification du ticket</a> sert à confronter chaque verbe à une action effectivement réalisée.</p>`
+      <p>Regarde si le statut a changé pendant la relecture. Si tu réponds par mail, <a href="${route}corriger-mail-mac-ollama/">relis ta réponse sans les anciens messages du fil</a>. La <a href="${route}relire-ticket-support/">vérification du ticket</a> sert à confronter chaque verbe à une action effectivement réalisée.</p>`
   },
   supportCheck:{
     slug:'relire-ticket-support',group:'Writing',
@@ -440,6 +450,7 @@ const local = {
       <p>Prépare trois tickets fictifs et recommence après un changement de modèle. Fais relire les sorties par la personne qui connaît la procédure. Une <a href="${route}reformuler-reponse-client-mac/">reformulation plus chaleureuse</a> reste une étape distincte.</p>`
   },
   notes:{
+    modified:guideRevision,
     slug:'reformuler-notes-reunion-mac',group:'Writing',
     title:'Transformer des notes de réunion en suivi clair',
     search:'Résumer des notes de réunion en local sur Mac',
@@ -451,11 +462,12 @@ const local = {
       <p>Écris une ligne par sujet. Ajoute un responsable et une date seulement si la personne et l’échéance ont été convenues. Si tu pars d’une transcription autorisée, prends le passage utile et retire les discussions sans rapport.</p>
       ${example('Jo propose vendredi pour le pilote. Aucune date fixée. Ana vérifie la capacité mercredi.', 'Ana vérifiera la capacité mercredi. Vendredi reste une option pour le pilote.')}
       <h2>Raccourcir un sujet à la fois</h2>
-      <p>Colle le passage dans ${editor}. Utilise <strong>Shorter</strong> et vérifie les mots « si », « sous réserve » et « à confirmer ». Ana est responsable de la vérification. Rien n’indique qu’elle a accepté de lancer le pilote.</p>
+      <p>Colle le passage dans ${editor}. Après <strong>Shorter</strong>, vérifie que la réponse reste en français. Repère ensuite les mots « si », « sous réserve » et « à confirmer ». Ana est responsable de la vérification. Rien n’indique qu’elle a accepté de lancer le pilote. Si tu réutilises cette décision dans <a href="${route}reviser-bilan-startup-mac/">un bilan d’activité</a>, conserve la condition de départ.</p>
       <h2>Terminer par la question utile</h2>
       <p>« Nous déciderons mercredi » serait un nouvel engagement. Si la réunion n’a pas fixé le moment de la décision, demande plutôt « Quand pourrons-nous confirmer la date du pilote ? ». Dans le <a href="${route}corriger-mail-mac-ollama/">mail de suivi</a>, relis les destinataires et les responsabilités.</p>`
   },
   teams:{
+    modified:guideRevision,
     slug:'redaction-ia-locale-equipe-mac',group:'Writing',
     title:'Partager une méthode de relecture dans une équipe',
     search:'Organiser la relecture avec une IA locale sur Mac',
@@ -464,7 +476,7 @@ const local = {
     related:['checklist','models','supportCheck'],
     body:`
       <h2>Commencer par un seul usage</h2>
-      <p>Partez d’une tâche fréquente, par exemple une réponse liée à une livraison. Chacun travaille sur son Mac avec le même modèle local, le même mode et le même texte fictif. Le partage de la méthode ne nécessite pas de partager des brouillons clients.</p>
+      <p>Partez d’une tâche fréquente, par exemple une réponse liée à une livraison. Chacun travaille sur son Mac avec le même modèle local, le même mode et le même texte fictif. Sur un poste partagé, <a href="${route}checklist-texte-confidentiel-mac/">vérifiez aussi les copies conservées</a> avant d’utiliser un message client.</p>
       ${example('La pièce pourra partir après [DATE] si le composant arrive.', 'Refuser une version qui annonce un départ le [DATE] ou enlève la condition.', 'Critère')}
       <h2>Comparer ce que chacun garderait</h2>
       <p>Relevez le nom complet du modèle, le mode, les modifications acceptables et la raison des refus. « Remplace pourra par partira » permet de refaire l’essai. « Le ton est mauvais » laisse trop de place à l’interprétation.</p>
@@ -472,6 +484,7 @@ const local = {
       <p>Décidez qui vérifie les cas ambigus et quels documents restent exclus selon vos règles. Pour un nouveau modèle, reprenez les <a href="${results}#results">exemples bilingues</a>. Pour le service client, prévoyez aussi un <a href="${route}relire-ticket-support/">ticket en attente de décision</a>.</p>`
   },
   founders:{
+    modified:guideRevision,
     slug:'reviser-bilan-startup-mac',group:'Writing',
     title:'Raccourcir un bilan sans exagérer les résultats',
     search:'Relire un bilan de startup avec une IA locale',
@@ -480,7 +493,7 @@ const local = {
     related:['notes','release','checklist'],
     body:`
       <h2>Associer chaque chiffre à une action</h2>
-      <p>Sur une copie de ton bilan, note ce qui a été livré, ce que les personnes ont fait et ce qui reste à confirmer. Utilise des chiffres fictifs pendant l’essai. Dans ${editor}, choisis <strong>Shorter</strong>.</p>
+      <p>Sur une copie de ton bilan, note ce qui a été livré, ce que les personnes ont fait et ce qui reste à confirmer. Utilise des chiffres fictifs pendant l’essai. Dans ${editor}, essaie <strong>Shorter</strong>. Si le résultat change de langue, garde l’original et <a href="${route}prompts-correction-reformulation-ollama/#french-prompt">précise la langue directement dans Ollama</a>.</p>
       ${example('Nous avons invité 12 équipes. Quatre ont essayé la version. Deux ont demandé les tarifs.', 'Quatre des 12 équipes invitées ont essayé la version. Deux ont demandé les tarifs.')}
       <p>Une demande de tarifs ne prouve pas une vente. Si tu ignores si les deux équipes appartiennent aux quatre qui ont testé la version, évite une phrase comme « parmi elles, deux ont demandé les tarifs ».</p>
       <h2>Vérifier ce qui a vraiment été livré</h2>
@@ -506,6 +519,7 @@ const local = {
       <p>Utilise la capture pour comprendre un message, puis recopie les éléments techniques depuis la source. Une confusion entre « O » et « 0 » suffit à casser une référence. Avant publication, relis les différences dans l’éditeur de code.</p>`
   },
   issue:{
+    modified:guideRevision,
     slug:'rediger-issue-github',group:'Development',
     title:'Rédiger un signalement GitHub reproductible',
     search:'Rédiger une issue GitHub avec une IA locale',
@@ -517,11 +531,12 @@ const local = {
       <p>Imagine un site de démonstration où le bouton Copier conserve le texte de la langue précédente. Au lieu d’écrire « la copie est cassée », décris l’état initial et l’action qui provoque le problème.</p>
       <ol><li>Version du site et navigateur utilisés.</li><li>Afficher l’exemple anglais, passer au français puis cliquer sur Copier.</li><li>Coller dans un document vide et noter la langue obtenue.</li><li>Préciser que le texte collé devrait correspondre à la version française affichée.</li></ol>
       <h2>Corriger seulement l’explication</h2>
-      <p>Dans ${editor}, choisis <strong>Correct</strong>. Garde les extraits de journaux et les libellés exacts en dehors de la correction. Relis l’ordre des étapes. Si la panne n’arrive qu’une fois sur trois, conserve cette fréquence.</p>
+      <p>Dans ${editor}, choisis <strong>Correct</strong>. Comme pour <a href="${route}relire-documentation-technique-mac/">la relecture d’une documentation technique</a>, garde les extraits de journaux et les libellés exacts en dehors de la correction. Relis l’ordre des étapes. Si la panne n’arrive qu’une fois sur trois, conserve cette fréquence.</p>
       <h2>Après la correction</h2>
       <p>Refais la manipulation sur la version corrigée. Pour un problème réel de Qelvora, consulte les <a href="https://github.com/CyrilDieumegard/Qelvora/issues">signalements ouverts</a> et utilise une phrase que tu peux partager. Lors de la publication, résume le comportement visible dans les <a href="${route}notes-version-mac/">notes de version</a>.</p>`
   },
   release:{
+    modified:guideRevision,
     slug:'notes-version-mac',group:'Development',
     title:'Écrire des notes de version à partir de changements vérifiés',
     search:'Rédiger des notes de version en local sur Mac',
@@ -530,7 +545,7 @@ const local = {
     related:['issue','developers','founders'],
     body:`
       <h2>Vérifier la version disponible</h2>
-      <p>Pars du fichier proposé au téléchargement. Pour chaque changement, note une action visible et laisse les travaux en cours dans une autre liste. Relis la description dans ${editor}, puis essaie <strong>Shorter</strong> si elle est longue.</p>
+      <p>Pars du fichier proposé au téléchargement. Pour chaque changement, note une action visible et laisse les travaux en cours dans une autre liste. Relis la description dans ${editor}, puis essaie <strong>Shorter</strong> si elle est longue. Assure-toi que la langue reste la même et que le verbe indique toujours ce qui a été corrigé.</p>
       ${example('Correction du problème où la fenêtre d’export oubliait parfois le dossier choisi précédemment.', 'La fenêtre d’export garde en mémoire le dernier dossier choisi.')}
       <h2>Préciser la commande concernée</h2>
       <p>Dans <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">Qelvora 0.1.28</a>, la commande <strong>Correct selection</strong> permet de relire la correction avant le remplacement. Dire « Qelvora demande toujours confirmation » serait trop large. Le service macOS <strong>Replace with Qelvora</strong> demande explicitement un remplacement direct.</p>

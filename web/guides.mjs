@@ -1,4 +1,4 @@
-import { release } from './shell.mjs';
+import { release, guideRevision } from './shell.mjs';
 
 // Every article has one public slug. Short, stable keys connect the reading paths.
 // Content is authored here, never loaded from a visitor or a remote CMS.
@@ -20,7 +20,7 @@ const captureTopics = 'Correct selection Accessibility Select screen area Screen
 
 export const guides = {
   models: {
-    modified:modelRevision, dataset:modelMetadata(false),
+    modified:guideRevision, dataset:modelMetadata(false),
     slug: 'best-local-llms-for-writing', date: '2026-07-01T16:58:06+02:00', group: 'Models',
     title: "Which local LLM should you use for writing?",
     search: "Best local LLMs for writing and proofreading on Mac",
@@ -39,7 +39,7 @@ export const guides = {
       <p>Now try a sentence that needs no change. “The refund has not been approved yet.” Check that the negative survives. A missed comma is easier to catch than an accidental promise.</p>
       <h2>Try one of your actual tasks</h2>
       <p>With ${model('qwen3:4b-instruct', 'Qwen3 4B Instruct')} on a Mac, Qelvora changed <span lang="fr">“Je vous envoi les documents avant 14 h.”</span> to <span lang="fr">“Je vous envoie les documents avant 14 h.”</span> The English translation kept the deadline. You can <a href="/#demo">switch between both examples</a> on the home page.</p>
-      <p>Time the first request separately from the next few. Keep the smallest model that handles your recurring mistakes and leaves enough room for the applications you work in.</p>
+      <p>For another model family, try the <a href="/blog/qwen-deepseek-gemma-writing-mac/">same pull request example with Gemma or DeepSeek</a>. Time the first request separately from the next few. Keep the smallest model that handles your recurring mistakes and leaves enough room for the applications you work in.</p>
       <h2>What changed in a real writing test?</h2>
       <p>In our <a href="${resultsPath(false)}#bilingual">follow-up with Qwen3 4B</a>, splitting the four mixed drafts by language produced eight sentences that each matched the reference. Try that approach when a model translates a line on its own.</p>
       <p>If you are choosing by hardware, use the <a href="/blog/best-ollama-models-for-mac-writing/#selector">Mac memory selector</a>. To compare how two models edit with the same constraints, use the <a href="/blog/best-prompts-local-llm-text-correction/">three editing instructions</a>.</p>`
@@ -93,7 +93,7 @@ export const guides = {
       <p>In <a href="${resultsPath(false)}#results">our English test</a>, Qwen3 changed “Its important to keep its original name.” to “It's important to keep its original name.” The first word means “it is”. The second describes who owns the name.</p>`
   },
   setup: {
-    modified:modelRevision,
+    modified:guideRevision,
     slug: 'ollama-setup-writing-assistant-macos', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: "Set up Ollama and Qelvora for writing on Mac",
     search: "Ollama writing assistant for Mac, step by step",
@@ -104,7 +104,7 @@ export const guides = {
     body: `
       <h2>1. Start both apps</h2>
       <p>On macOS 14 or later, install <a href="https://ollama.com/download/mac">Ollama for Mac</a>, open it and leave it running. Ollama runs the model. The Qelvora disk image contains the editor and does not include Ollama or the model files.</p>
-      <p><a href="/#download">Download Qelvora</a>, open the DMG, drag Qelvora to Applications and launch it there. ${release.reviewBeforeReplace ? 'Open Start here from the feather menu if it isn’t already open. If Ollama is running but not connected, click Refresh.' : 'Click the feather in the menu bar and choose Refresh.'}</p>
+      <p><a href="/#download">Download Qelvora</a>, open the DMG, drag Qelvora to Applications and launch it there. ${release.reviewBeforeReplace ? 'Open Start here from the <a href="/blog/macos-ai-writing-menu-bar-app/">feather menu</a> if it isn’t already open. If Ollama is running but not connected, click Refresh.' : 'Click the feather in the menu bar and choose Refresh.'}</p>
       <h2>2. Download or choose a model</h2>
       <p>${release.reviewBeforeReplace ? 'In Start here, pick an installed writing model or click Download model. Qelvora suggests Qwen 2.5 3B below 16 GB of memory and Qwen3 4B Instruct (about 2.5 GB) at 16 GB or more. Choose All models and downloads to see the other options.' : 'In Settings → Model, pick an installed local writing model or click Download beside a model. The app recommends Gemma 4 4B. Avoid cloud models if you want to keep your text on this Mac.'}</p>
       <p>Check the model tag before downloading. ${modelNotice(false)} If you install a model in Terminal, click <strong>Refresh</strong> in Qelvora to select it.</p>
@@ -114,7 +114,7 @@ export const guides = {
       ${sample('The files is ready.', 'The files are ready.')}
       ${screen('setup-ready', 'Start here shows Ollama connected, Qwen3 4B Instruct ready and the English sample.', 'Once both checks are green, try a sample or choose Write my own.')}
       <h2>If the list stays empty</h2>
-      <p>In Terminal, run <code>curl http://127.0.0.1:11434/api/tags</code>. This requests the <a href="https://docs.ollama.com/api/tags">local model list</a> without sending a draft. If the connection fails, reopen Ollama. An empty <code>models</code> array means it is running but has no installed models.</p>
+      <p>In Terminal, run <code>curl http://127.0.0.1:11434/api/tags</code>. This requests the <a href="https://docs.ollama.com/api/tags">local model list</a> without sending a draft. If the connection fails, reopen Ollama and <a href="/blog/local-ollama-text-correction/">check which step failed</a> before downloading the model again. An empty <code>models</code> array means it is running but has no installed models.</p>
       <h2>What to enable after the first correction</h2>
       <p>Stop here if you only want to work in the editor. To check a draft in another app, try <a href="/blog/macos-text-correction-workflow-any-app/">Correct selection</a> on a disposable note. For an image, use <a href="/blog/translate-screenshot-mac-offline/">screen translation</a>. Each feature has a separate permission.</p>
       <p>The Mac app is free. The model is a separate download with its own license. If you have an Intel Mac, read the <a href="/blog/writing-tools-intel-mac/">CPU and compatibility notes</a> before downloading a larger tag.</p>`
@@ -180,6 +180,7 @@ export const guides = {
       <p>For a scanned document, <a href="/blog/translate-screenshot-mac-offline/">translate a single column</a>. Check order numbers against the image before relying on the result.</p>`
   },
   privacy: {
+    modified:guideRevision,
     slug: 'private-ai-writing-assistant-macos', date: '2026-07-01T16:58:06+02:00', group: 'Privacy',
     title: "What stays on your Mac with Qelvora?",
     search: "Private AI writing on Mac with a local model",
@@ -189,7 +190,7 @@ export const guides = {
     related: ['offline', 'checklist', 'translationPrivacy'],
     body: `
       <h2>Where the words go</h2>
-      <p>Qelvora connects to Ollama at <code>${release.reviewBeforeReplace ? '127.0.0.1' : 'localhost'}:11434</code> on your Mac. A downloaded local model processes the passage there. <a href="https://docs.ollama.com/cloud">Ollama also supports cloud inference</a>. ${release.reviewBeforeReplace ? 'Before sending a draft, Qelvora checks the model name and Ollama’s metadata. It refuses models identified as remote or unverifiable.' : 'In version 0.1.27, choose a downloaded model yourself and avoid cloud tags. A local server address alone does not establish where the model runs.'}</p>
+      <p>Qelvora connects to Ollama at <code>${release.reviewBeforeReplace ? '127.0.0.1' : 'localhost'}:11434</code> on your Mac. A downloaded local model processes the passage there. If you usually paste a draft into a chat, see <a href="/blog/private-chatgpt-alternative-mac/#recorded-edit">how a local rewrite handled a question about a room booking</a>. <a href="https://docs.ollama.com/cloud">Ollama also supports cloud inference</a>. ${release.reviewBeforeReplace ? 'Before sending a draft, Qelvora checks the model name and Ollama’s metadata. It refuses models identified as remote or unverifiable.' : 'In version 0.1.27, choose a downloaded model yourself and avoid cloud tags. A local server address alone does not establish where the model runs.'}</p>
       <h2>What you allow</h2>
       <ul>
         <li><strong>${editor}</strong> uses the text you type or paste. No capture permission is required.</li>
@@ -309,6 +310,7 @@ export const guides = {
       <p>Use that instruction when testing a model directly. In Qelvora, paste just the draft. The <a href="https://github.com/CyrilDieumegard/Qelvora/blob/v0.1.28/Qelvora/CorrectionEngine/CorrectionPrompt.swift">built-in prompts</a> already include language preservation. Even so, one example in the <a href="${resultsPath(false)}#bilingual">bilingual test</a> changed language. If that happens, separate the two passages and rerun them.</p>`
   },
   bilingual: {
+    modified:guideRevision,
     slug: 'local-spell-checker-french-english-macos', date: '2026-07-03T14:10:06+02:00', group: 'Translation',
     title: "Check French and English in the same draft",
     search: "French and English spell checker for Mac",
@@ -325,7 +327,7 @@ export const guides = {
       <p>French <span lang="fr">“avant 14 h”</span> means “before 2 pm.” Dropping “before” changes the agreement. Read deadlines, quantities and negatives again after any translation.</p>
       <p lang="fr"><a href="/fr/guides/correction-francais-anglais-mac/">Lire ce guide en français</a></p>
       <h2>What a bilingual correction can miss</h2>
-      <p>With Qwen3 4B Instruct, <span lang="fr">“Les clés sont arrivé.”</span> became <span lang="fr">“Les clés sont arrivées.”</span> The next sentence, “Please check the door.”, also changed to French. The <a href="${resultsPath(false)}#bilingual">full input and output</a> show why it is worth checking the supposedly unchanged part of a message.</p>
+      <p>With Qwen3 4B Instruct, <span lang="fr">“Les clés sont arrivé.”</span> became <span lang="fr">“Les clés sont arrivées.”</span> The next sentence, “Please check the door.”, also changed to French. The <a href="${resultsPath(false)}#bilingual">full input and output</a> show why it is worth checking the supposedly unchanged part of a message. In a <a href="/blog/best-local-llms-for-writing/#model-test">second test with the same four bilingual messages</a>, Qwen 2.5 1.5B switched languages in all four. Qwen3 4B Instruct did so in one.</p>
       <p>In the <a href="${resultsPath(false)}#split">follow-up on the same four messages</a>, all eight sentences kept their language when we submitted them separately. Select the French paragraph, check it, then return to the English paragraph. Use <a href="/blog/local-ai-translation-macos/">Translate original</a> only when switching languages is the goal.</p>`
   },
   translationPrivacy: {
@@ -351,6 +353,7 @@ export const guides = {
       <p>To avoid temporary copies when a source app hides the selection, type the anonymized sentence directly in the editor. Review <a href="/blog/private-ai-writing-assistant-macos/">what the Mac app stores</a> before working on a shared computer.</p>`
   },
   capture: {
+    modified:guideRevision,
     slug: 'macos-text-correction-workflow-any-app', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: "Correct selected text or a screenshot on Mac",
     search: "Correct selected text in Mac apps with Ollama",
@@ -374,7 +377,7 @@ export const guides = {
       ${hiddenSelection}
       <h2>For a screenshot, draw around the words</h2>
       <p>Press <kbd>⌥</kbd> <kbd>Space</kbd> or choose <strong>Select screen area</strong>. The default shortcut opens a rectangular selector. If another app uses those keys, change the shortcut in Qelvora settings.</p>
-      <p>The screen route needs Screen Recording permission. Keep the selection to a single text column and exclude names in sidebars. Check the first and last words of every line. A cropped word can turn an accurate edit into a misleading suggestion.</p>
+      <p>The screen route needs Screen Recording permission. Keep the selection to a single text column and exclude names in sidebars. If you are <a href="/blog/local-discord-spell-checker-macos/">checking a Discord message</a>, verify each @mention in the app before you send it. Check the first and last words of every line. A cropped word can turn an accurate edit into a misleading suggestion.</p>
       <p>${release.reviewBeforeReplace ? 'Qelvora captures a screen area only on request. Selections and screen areas default to correction. Review the screen result and choose <strong>Copy</strong>. For a different writing style, type or paste the text in <strong>Write or translate</strong> and select a writing mode. For <a href="/blog/local-ai-translation-macos/">direct translation</a>, choose <strong>Translate original</strong> in the feather menu.' : 'Screen recognition gives you text to copy. It cannot change the words in an image.'}</p>`
   },
   discord: {
@@ -505,6 +508,7 @@ export const guides = {
       <p>Read the <a href="/blog/macos-text-correction-workflow-any-app/#choices">permissions table</a> before switching capture methods. A screen capture gives you a result to copy, so it may be the wrong choice for a clipboard-free workflow.</p>`
   },
   compare: {
+    modified:guideRevision,
     slug: 'local-grammar-checker-vs-grammarly', date: '2026-07-03T14:10:06+02:00', group: 'Proofreading',
     title: "Qelvora vs. Grammarly for Mac",
     search: "Offline Grammarly alternative for Mac with Ollama",
@@ -523,7 +527,7 @@ export const guides = {
       <p>If you want suggestions in a particular application as you type, check <a href="https://support.grammarly.com/hc/en-us/articles/360041105652-Grammarly-with-other-apps-Slack-Skype-Apple-Mail-Discord-etc">Grammarly’s app guidance</a>. Qelvora works on demand. You open a draft, select text or draw a rectangle when you want a second pass.</p>
       <h2>Compare with the same sample</h2>
       ${sample('The next two meetings is optional. We haven’t changed the deadline.', 'Fix the verb, keep the negative and preserve the distinction between the meetings and the deadline.')}
-      <p>Try one sentence you know is already correct and one that contains a typical mistake. Count how many suggested edits you would keep. Then repeat in the app where you write most. Include setup, unwanted rewrites and the work of moving the result back in your comparison.</p>
+      <p>Try one sentence you know is already correct and one that contains a typical mistake. For a <a href="/blog/local-grammar-checker-macos/">grammar check in Qelvora</a>, include a sentence with a subject and verb that disagree. Count how many suggested edits you would keep. Then repeat in the app where you write most. Include setup, unwanted rewrites and the work of moving the result back in your comparison.</p>
       <h2>When the choice is less clear</h2>
       <p>If you want a local tool that highlights errors as you type, <a href="/blog/offline-grammar-checkers-mac/">compare Refine, Harper and other Mac options</a>. For one-off checks from screenshots, <a href="/blog/translate-screenshot-mac-offline/">Qelvora’s screen workflow</a> may be useful even if you keep a separate typing assistant.</p>
       <p class="source-note">Feature comparison based on the linked documentation as of December 26, 2026. We haven’t measured Grammarly’s accuracy against a local model.</p>`
@@ -548,6 +552,7 @@ export const guides = {
       <p>If your draft combines a question and an answer, check that the model corrected the question instead of answering it. For a real example of an unintended transformation, inspect the <a href="${resultsPath(false)}#bilingual">language switch in our test</a>.</p>`
   },
   email: {
+    modified:guideRevision,
     slug: 'local-llm-email-assistant-mac', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Edit an email without changing the request',
     search: "Proofread emails on Mac with a local AI assistant",
@@ -559,11 +564,12 @@ export const guides = {
       ${sample('Hi Ana, can you sends the updated draft by Friday? I’ll check the figures on Monday.', 'Hi Ana, can you send the updated draft by Friday? I’ll check the figures on Monday.', 'Possible correction')}
       <h2>Make one change at a time</h2>
       <p>Run Correct first. Check that Ana still sends the draft and that you still check the figures. If you also want a different tone, try More professional on the original and compare the two messages.</p>
-      <p>Notice the difference between “by Friday” and “on Friday”. One allows an earlier delivery. “I’ll check” also carries a different commitment from “I’ll approve”. Keep the version that reflects the conversation.</p>
+      <p>Notice the difference between “by Friday” and “on Friday”. One allows an earlier delivery. “I’ll check” also carries a different commitment from “I’ll approve”. If this is a follow-up, compare the promise in the email with the <a href="/blog/local-ai-notes-meeting-summaries-mac/">decision in your meeting notes</a>.</p>
       <h2>Before sending</h2>
       <p>Copy only the revised paragraph back. Check the name, recipients, attachment and actual date in your email app. Qelvora edits the selected text and cannot confirm that the document you mentioned is attached.</p>
       <h2>Keep the question open</h2>
       <p>“Would Friday work?” asks for a decision. “See you Friday” assumes it. Before using a shorter version, underline the sentence that requires a reply. If the rewrite turns it into a statement, keep your original question.</p>
+      <p>If you share an inbox, <a href="/blog/local-llm-writing-workflow-small-teams/">agree on a reply your team can use for testing</a> before editing real customer messages.</p>
       <p>If the recipient reads another language, <a href="/blog/local-ai-translation-macos/">translate the approved wording</a>. For a chain that includes other people’s contact details, <a href="/blog/ai-writing-without-copy-paste-cloud/">select only your reply</a>.</p>`
   },
   supportTone: {
@@ -631,6 +637,7 @@ export const guides = {
       <p>The last sentence would be appropriate only if the group agreed how to decide. Otherwise replace it with “When should we confirm the pilot date?” Leave the question open in the <a href="/blog/local-llm-email-assistant-mac/">follow-up email</a>. Qelvora edits the text you provide and has no independent record of the meeting.</p>`
   },
   teams: {
+    modified:guideRevision,
     slug: 'local-llm-writing-workflow-small-teams', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Agree on a writing workflow for a small team',
     search: "Local AI editing workflow for small Mac teams",
@@ -649,7 +656,7 @@ export const guides = {
       </ul>
       <h2>Agree on exceptions</h2>
       <p>Choose who reviews unusual cases and which material must stay out of editing tools. Qelvora is a utility on each Mac. It has no shared approval queue. Keep your team’s policy, sample set and approval record in the tools you already use.</p>
-      <p>${history} Include this check when setting up a shared workstation.</p>
+      <p>${history} On a shared workstation, also <a href="/blog/local-ai-writing-security-checklist/">check clipboard history and where the reply will be pasted</a>.</p>
       <h2>Keep a small record of exceptions</h2>
       <p>For each rejected edit, write down the model tag, writing mode, fictional input and reason for rejecting the result. “Changed may to will” is easier to reproduce than “bad tone”. Keep private client material out of the examples.</p>
       <p>When someone installs a new model, repeat the <a href="${resultsPath(false)}#results">English, French and mixed-language checks</a>. For customer messages, include a case where the <a href="/blog/local-ai-proofreading-for-customer-support/">ticket is still under review</a>.</p>`
@@ -674,6 +681,7 @@ export const guides = {
       <p>For a product update, link to the <a href="/blog/local-ai-for-release-notes-changelogs/">release people can download</a>. For a request to a specific reader, use a <a href="/blog/local-llm-email-assistant-mac/">separate email with one clear action</a>.</p>`
   },
   developers: {
+    modified:guideRevision,
     slug: 'private-ai-writing-for-developers', date: '2026-07-03T14:10:06+02:00', group: 'Development',
     title: 'Proofread technical writing without changing identifiers',
     search: "Proofread developer documentation locally on Mac",
@@ -685,7 +693,7 @@ export const guides = {
       ${sample('The flag <code>--dry-run</code> show which files would change.', 'The flag <code>--dry-run</code> shows which files would change.', 'Possible correction')}
       <p>Check that both hyphens are ASCII hyphens and that “would” remains conditional. A typographic dash or a claim that files “will” change alters how a reader understands the command.</p>
       <h2>Review changes in your editor</h2>
-      <p>Run Correct first, paste back only the prose and read the document diff. Check inline function names, capitalization, paths and version numbers. A fluent explanation can still be wrong about the software.</p>
+      <p>Run Correct first, paste back only the prose and read the document diff. Check inline function names, capitalization, paths and version numbers. A fluent explanation can still be wrong about the software. If the paragraph is <a href="/blog/polish-coding-assistant-prompts-local-ai/">a prompt for a coding assistant</a>, check that it still rules out changes you meant to forbid.</p>
       <h2>When text comes from a screenshot</h2>
       <p>Use rectangular capture for a paragraph in a screenshot. For an exact error code or a command, obtain the original text whenever possible. Character recognition can confuse a zero with the letter O or lose indentation.</p>
       <h2>Protect negative examples</h2>
@@ -693,6 +701,7 @@ export const guides = {
       <p>Keep a <a href="/blog/github-issues-release-notes-ai-writing/">reproduction and expected result</a> side by side. For a user-facing note, <a href="/blog/local-ai-for-release-notes-changelogs/">describe the fixed behavior</a> once it ships.</p>`
   },
   issue: {
+    modified:guideRevision,
     slug: 'github-issues-release-notes-ai-writing', date: '2026-07-02T07:56:13+02:00', group: 'Development',
     title: 'Write a GitHub issue someone can reproduce',
     search: "Write a reproducible GitHub issue with local AI",
@@ -704,7 +713,7 @@ export const guides = {
       ${sample('When I switch the example to French and press Copy, the clipboard still contains the English text.', 'The report names the starting action and observable result. Add the version and whether it happens every time.')}
       <p>This is a fictional example of an issue report. “The language selector is broken” gives a maintainer much less to test.</p>
       <h2>Edit just the explanation</h2>
-      <p>Use Correct in Qelvora, then compare the sequence of steps with the original. Preserve menu labels exactly. Put any guessed cause under a separate heading and label it as a hypothesis.</p>
+      <p>Use Correct in Qelvora, then compare the sequence of steps with the original. Preserve menu labels exactly. When <a href="/blog/private-ai-writing-for-developers/">editing technical instructions</a>, leave commands and error output outside the selection. Put any guessed cause under a separate heading and label it as a hypothesis.</p>
       <h2>After a fix is verified</h2>
       <p>Use the same steps to check the patch. A release note for the example could say “Copy now uses the currently displayed translation.” Publish a fix note only after you can reproduce the corrected behavior in the version you are describing.</p>
       <h2>Paste a structure into your issue draft</h2>

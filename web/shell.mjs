@@ -9,6 +9,8 @@ export const dmg = `${repo}/releases/download/v${release.version}/Qelvora-${rele
 // 1ee5d82 published the bilingual edition, 0726c2c added the writing experiment.
 export const bilingualEdition = '2026-12-26T01:03:25+01:00';
 export const writingStudy = '2026-12-26T01:36:16+01:00';
+// Contextual guide links and precautions for the French writing modes.
+export const guideRevision = '2026-12-26T13:58:27+01:00';
 // Home FAQs and the two guide lists now include the December model comparison.
 export const updated = '2026-12-26T13:37:21+01:00';
 export const homeFor = fr => fr ? '/fr/' : '/';
