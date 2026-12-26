@@ -57,7 +57,7 @@
       <p class="article-lead">Turn rough notes into a follow-up by preserving the difference between an idea, a decision and an assigned task. Shorten one topic at a time.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#label-the-status-of-each-line">Label the status of each line</a></li><li><a href="#shorten-one-topic-at-a-time">Shorten one topic at a time</a></li><li><a href="#send-a-useful-follow-up">Send a useful follow-up</a></li><li><a href="#a-follow-up-you-can-check-against-the-notes">A follow-up you can check against the notes</a></li></ol>
+      <ol><li><a href="#label-the-status-of-each-line">Label the status of each line</a></li><li><a href="#shorten-one-topic-at-a-time">Shorten one topic at a time</a></li><li><a href="#send-a-useful-follow-up">Send a useful follow-up</a></li><li><a href="#a-follow-up-you-can-check-against-the-notes">A follow-up you can check against the notes</a></li><li><a href="#recorded-edit">Does a task read like a promise?</a></li></ol>
       </details>
 
       <h2 id="label-the-status-of-each-line">Label the status of each line</h2>
@@ -71,6 +71,12 @@
       <h2 id="a-follow-up-you-can-check-against-the-notes">A follow-up you can check against the notes</h2>
       <blockquote>Ana will check capacity on Wednesday. Friday is an option for the pilot. We’ll decide after the capacity check.</blockquote>
       <p>The last sentence would be appropriate only if the group agreed how to decide. Otherwise replace it with “When should we confirm the pilot date?” Leave the question open in the <a href="/blog/local-llm-email-assistant-mac/">follow-up email</a>. Qelvora edits the text you provide and has no independent record of the meeting.</p>
+      <h2 id="recorded-edit">Does a task read like a promise?</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">- Mia to send the draft by 3 May.
+- The client hasn’t agreed to the launch yet.</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="en">- Mia will send the draft by 3 May.
+- The client hasn’t agreed to the launch yet.</span></dd></dl>
+      <p>The note “Mia to send” became “Mia will send”. That can sound like a commitment. If Mia has yet to accept the action, label it “Proposed owner” before editing. Both versions correctly leave the launch unapproved.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { articles, linkFor, searchTopics } from './articles.mjs';
+import { recording, recordingPath, totals } from './evaluation/recording.mjs';
+import { retains } from './evaluation/rewrite-score.mjs';
+import { escapeHTML } from './shell.mjs';
 import { scoreFollowUp } from './evaluation/split.mjs';
 import { guides } from './guides.mjs';
 import { pageRedirect } from './page-redirect.mjs';
@@ -389,4 +392,51 @@ test('Heavy decoration is deferred and site-verification files remain outside di
     assert(!html.includes('indexnow-'),path);
   }
   assert(!read('styles.css').includes('url("/assets/ridge.webp")'));
+});
+
+test('Each proofread draft links its observed rewrite to the method in its own language', () => {
+  assert.equal(totals.reduce((n,r)=>n+r.answers,0),288);
+  assert.equal(articles.filter(g=>g.body.includes('id="recorded-edit"')).length,24);
+  for (const fr of [true,false]) {
+    const prompts=articles.find(g=>g.key==='prompts' && g.fr===fr);
+    const page=pages.get(linkFor(prompts));
+    assert(page.includes(`id="french-line" lang="fr">${escapeHTML(recording.directPrompt)}</blockquote>`));
+    assert(page.includes('data-copy="french"'));
+    assert(page.includes(`href="${recordingPath}" download`));
+    assert(page.includes('id="editing-modes"') && page.includes('id="french-prompt"'));
+    assert(read('llms.txt').includes(origin+linkFor(prompts)+'#'));
+    const rows=recording.cases.filter(c=>c.id.endsWith(fr?'-fr':'-en'));
+    assert.equal(rows.length,12);
+    for(const row of rows) {
+      const guide=articles.find(g=>g.key===row.id.split('-')[0] && g.fr===fr);
+      const html=pages.get(linkFor(guide)).split('id="recorded-edit"')[1];
+      assert(html.includes(escapeHTML(row.input)),row.id);
+      const passages=Array.from(html.matchAll(/<span class="test-line" lang="(\w+)">([^<]+)<\/span>/g));
+      assert.equal(passages.length,2,row.id);
+      assert(Object.values(row.outputs).some(([first])=>first.language===passages[1][1] &&
+        escapeHTML(first.text)===passages[1][2].replaceAll('&#32;',' ')),row.id);
+      assert(html.includes(`href="${linkFor(prompts)}#`),row.id);
+    }
+  }
+});
+
+test('Literal checks distinguish whole numbers, punctuation and whitespace', () => {
+  assert.equal(retains('A-144','A-14'),false);
+  assert.equal(retains('120 entries','12'),false);
+  assert.equal(retains('MiaBella','Mia'),false);
+  assert.equal(retains('À 16 h.','16 h'),true);
+  assert.equal(retains('À 16\u00a0h.','16 h'),false);
+  assert.equal(retains('version 2.8','v2.8'),false);
+  assert.equal(retains('“Connect”','Conect'),false);
+  assert.equal(retains('Bonjour @Mia,','@Mia'),true);
+  assert.equal(retains('Bonjour @Mia,',''),false);
+});
+
+test('All guides offer the same release file and a copy option for non-Mac readers', () => {
+  for(const g of articles) {
+    const html=pages.get(linkFor(g));
+    assert(html.includes(`class="button download" href="${dmg}"`),g.key);
+    assert(html.includes('data-copy="mac"'),g.key);
+    assert(html.includes('data-placement="article_cta"'),g.key);
+  }
 });

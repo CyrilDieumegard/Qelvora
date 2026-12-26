@@ -57,7 +57,7 @@
       <p class="article-lead">Distingue les invitations, les essais et les demandes de prix. Raccourcis le bilan dans Qelvora puis vérifie que chaque nombre désigne toujours la même chose.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#associer-chaque-chiffre-a-une-action">Associer chaque chiffre à une action</a></li><li><a href="#verifier-ce-qui-a-vraiment-ete-livre">Vérifier ce qui a vraiment été livré</a></li><li><a href="#finir-par-une-demande-precise">Finir par une demande précise</a></li></ol>
+      <ol><li><a href="#associer-chaque-chiffre-a-une-action">Associer chaque chiffre à une action</a></li><li><a href="#verifier-ce-qui-a-vraiment-ete-livre">Vérifier ce qui a vraiment été livré</a></li><li><a href="#finir-par-une-demande-precise">Finir par une demande précise</a></li><li><a href="#recorded-edit">Distinguer les inscriptions des ventes</a></li></ol>
       </details>
 
       <h2 id="associer-chaque-chiffre-a-une-action">Associer chaque chiffre à une action</h2>
@@ -68,6 +68,10 @@
       <p>Relie le changement à une <a href="/fr/guides/notes-version-mac/">version accessible aux lecteurs</a>. Une correction en cours de test ne doit pas apparaître comme disponible pour tous.</p>
       <h2 id="finir-par-une-demande-precise">Finir par une demande précise</h2>
       <p>« Peux-tu me présenter à une équipe qui rédige en français et en anglais ? » donne au lecteur une action claire. Si le bilan circule largement, réserve les détails individuels à un <a href="/fr/guides/corriger-mail-mac-ollama/">mail séparé</a>.</p>
+      <h2 id="recorded-edit">Distinguer les inscriptions des ventes</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.</span></dd><dt>Ollama</dt><dd><span class="test-line" lang="fr">Parmi les 50 équipes invitées au pilote, 12 se sont inscrites. Le nombre de celles qui deviendront clientes reste inconnu.</span></dd></dl>
+      <p>Le texte conserve les 50 équipes invitées, les 12 inscriptions et l’incertitude sur les futures clientes. Une relecture qui remplace « inscrites » par « clientes » fausserait le bilan même si les deux nombres restent exacts.</p>
+      <p class="byline">Premier essai · Ollama · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#french-prompt">Voir la consigne française testée</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

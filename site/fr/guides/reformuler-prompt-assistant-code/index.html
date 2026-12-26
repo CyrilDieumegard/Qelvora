@@ -57,7 +57,7 @@
       <p class="article-lead">Décris le problème, les limites du changement et le test attendu. Conserve les chemins, les commandes et les messages d’erreur à l’identique.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#donner-un-exemple-que-lon-peut-verifier">Donner un exemple que l’on peut vérifier</a></li><li><a href="#faire-relire-la-demande">Faire relire la demande</a></li><li><a href="#essayer-le-scenario-dans-une-vraie-interface">Essayer le scénario dans une vraie interface</a></li></ol>
+      <ol><li><a href="#donner-un-exemple-que-lon-peut-verifier">Donner un exemple que l’on peut vérifier</a></li><li><a href="#faire-relire-la-demande">Faire relire la demande</a></li><li><a href="#essayer-le-scenario-dans-une-vraie-interface">Essayer le scénario dans une vraie interface</a></li><li><a href="#recorded-edit">Garder le fichier à exclure dans la consigne</a></li></ol>
       </details>
 
       <h2 id="donner-un-exemple-que-lon-peut-verifier">Donner un exemple que l’on peut vérifier</h2>
@@ -67,6 +67,10 @@
       <p>Choisis <strong>Correct</strong> dans <strong lang="en">Write or translate</strong>. Compare les termes « seulement », « sauf » et « ne pas » au brouillon. Le modèle local qui relit la demande n’inspecte pas le dépôt et n’exécute pas tes tests.</p>
       <h2 id="essayer-le-scenario-dans-une-vraie-interface">Essayer le scénario dans une vraie interface</h2>
       <p>Ouvre les <a href="/fr/guides/">guides Qelvora</a>. Cherche <code>qwen3:4b-instruct</code>, puis ajoute un mot inventé. Efface les filtres et vérifie que tous les guides reviennent. Recommence sur ordinateur. Si un résultat diffère de ce que tu attendais, décris-le dans un <a href="/fr/guides/rediger-issue-github/">signalement reproductible</a>.</p>
+      <h2 id="recorded-edit">Garder le fichier à exclure dans la consigne</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.</span></dd><dt>Ollama</dt><dd><span class="test-line" lang="fr">Peux-tu ajouter un test du cas vide dans ListView.swift ? Laissé App.swift tel quel.</span></dd></dl>
+      <p>Les deux noms de fichiers sont intacts, mais « Laissé » est fautif. Une version relue peut dire « Ajoute un test du cas vide dans ListView.swift. Ne modifie pas App.swift. » La seconde phrase rend la limite explicite.</p>
+      <p class="byline">Premier essai · Ollama · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#french-prompt">Voir la consigne française testée</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

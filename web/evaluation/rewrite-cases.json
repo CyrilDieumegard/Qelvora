@@ -1,0 +1,194 @@
+[
+  {
+    "id": "email-en",
+    "input": "I just wanted to check whether Ana can review the two attachements before 4 pm.",
+    "keep": [
+      "Ana",
+      "4 pm"
+    ]
+  },
+  {
+    "id": "email-fr",
+    "input": "Je voulais simplement savoir si Ana pouvais relire les deux pièces jointes avant 16 h.",
+    "keep": [
+      "Ana",
+      "16 h"
+    ]
+  },
+  {
+    "id": "supportTone-en",
+    "input": "Hi Jo, I know this is frustrating. I can check ticket #381 again, but I can’t promise a refund.",
+    "keep": [
+      "Jo",
+      "#381"
+    ]
+  },
+  {
+    "id": "supportTone-fr",
+    "input": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas promettre de remboursement.",
+    "keep": [
+      "Jo",
+      "#381"
+    ]
+  },
+  {
+    "id": "supportCheck-en",
+    "input": "We haven’t approved the exchange for order A-14. We need the photo by 12 June to review it.",
+    "keep": [
+      "A-14",
+      "12 June"
+    ]
+  },
+  {
+    "id": "supportCheck-fr",
+    "input": "Nous n’avons pas validé l’échange de la commande A-14. Il nous faut la photo avant le 12 juin pour étudier la demande.",
+    "keep": [
+      "A-14",
+      "12 juin"
+    ]
+  },
+  {
+    "id": "notes-en",
+    "input": "- Mia to send the draft by 3 May.\n- The client hasn’t agreed to the launch yet.",
+    "keep": [
+      "Mia",
+      "3 May"
+    ]
+  },
+  {
+    "id": "notes-fr",
+    "input": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+    "keep": [
+      "Mia",
+      "3 mai"
+    ]
+  },
+  {
+    "id": "teams-en",
+    "input": "We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+    "keep": [
+      "[PART]",
+      "[DATE]"
+    ]
+  },
+  {
+    "id": "teams-fr",
+    "input": "Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d’attendre la confirmation.",
+    "keep": [
+      "[PIÈCE]",
+      "[DATE]"
+    ]
+  },
+  {
+    "id": "founders-en",
+    "input": "Of the 50 teams invited to the pilot, 12 signed up. We don’t know how many will pay.",
+    "keep": [
+      "50",
+      "12"
+    ]
+  },
+  {
+    "id": "founders-fr",
+    "input": "Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.",
+    "keep": [
+      "50",
+      "12"
+    ]
+  },
+  {
+    "id": "developers-en",
+    "input": "The --dry-run flag list the files in docs/en/ without writing anything to disk.",
+    "keep": [
+      "--dry-run",
+      "docs/en/"
+    ]
+  },
+  {
+    "id": "developers-fr",
+    "input": "L’option --dry-run affichent les fichiers de docs/fr/ sans rien écrire sur le disque.",
+    "keep": [
+      "--dry-run",
+      "docs/fr/"
+    ]
+  },
+  {
+    "id": "issue-en",
+    "input": "In v2.8 the button says “Conect” instead of “Connect”. This only happens after a restart.",
+    "keep": [
+      "v2.8",
+      "Conect"
+    ]
+  },
+  {
+    "id": "issue-fr",
+    "input": "Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.",
+    "keep": [
+      "v2.8",
+      "Conect"
+    ]
+  },
+  {
+    "id": "release-en",
+    "input": "In 2.8.1 we fixed a bug that sometimes made Export forget the last folder on macOS 14.",
+    "keep": [
+      "2.8.1",
+      "macOS 14"
+    ]
+  },
+  {
+    "id": "release-fr",
+    "input": "Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.",
+    "keep": [
+      "2.8.1",
+      "macOS 14"
+    ]
+  },
+  {
+    "id": "codingPrompts-en",
+    "input": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+    "keep": [
+      "ListView.swift",
+      "App.swift"
+    ]
+  },
+  {
+    "id": "codingPrompts-fr",
+    "input": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+    "keep": [
+      "ListView.swift",
+      "App.swift"
+    ]
+  },
+  {
+    "id": "discord-en",
+    "input": "Hey @Mia, the two screenshots is in #design-review. Could you take a look when you can?",
+    "keep": [
+      "@Mia",
+      "#design-review"
+    ]
+  },
+  {
+    "id": "discord-fr",
+    "input": "Salut @Mia, les deux captures est dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+    "keep": [
+      "@Mia",
+      "#design-review"
+    ]
+  },
+  {
+    "id": "alternative-en",
+    "input": "Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.",
+    "keep": [
+      "Noah",
+      "B-12"
+    ]
+  },
+  {
+    "id": "alternative-fr",
+    "input": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+    "keep": [
+      "Noah",
+      "B-12"
+    ]
+  }
+]

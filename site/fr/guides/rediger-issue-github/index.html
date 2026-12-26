@@ -57,7 +57,7 @@
       <p class="article-lead">Note la version, les étapes, le résultat observé et le résultat attendu. Relis l’explication avec Qelvora et conserve tes preuves intactes.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#reproduire-le-probleme-sur-un-exemple-fictif">Reproduire le problème sur un exemple fictif</a></li><li><a href="#corriger-seulement-lexplication">Corriger seulement l’explication</a></li><li><a href="#apres-la-correction">Après la correction</a></li></ol>
+      <ol><li><a href="#reproduire-le-probleme-sur-un-exemple-fictif">Reproduire le problème sur un exemple fictif</a></li><li><a href="#corriger-seulement-lexplication">Corriger seulement l’explication</a></li><li><a href="#apres-la-correction">Après la correction</a></li><li><a href="#recorded-edit">Quand la correction masque le défaut</a></li></ol>
       </details>
 
       <h2 id="reproduire-le-probleme-sur-un-exemple-fictif">Reproduire le problème sur un exemple fictif</h2>
@@ -67,6 +67,10 @@
       <p>Dans <strong lang="en">Write or translate</strong>, choisis <strong>Correct</strong>. Garde les extraits de journaux et les libellés exacts en dehors de la correction. Relis l’ordre des étapes. Si la panne n’arrive qu’une fois sur trois, conserve cette fréquence.</p>
       <h2 id="apres-la-correction">Après la correction</h2>
       <p>Refais la manipulation sur la version corrigée. Pour un problème réel de Qelvora, consulte les <a href="https://github.com/CyrilDieumegard/Qelvora/issues">signalements ouverts</a> et utilise une phrase que tu peux partager. Lors de la publication, résume le comportement visible dans les <a href="/fr/guides/notes-version-mac/">notes de version</a>.</p>
+      <h2 id="recorded-edit">Quand la correction masque le défaut</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="fr">Dans la v2.8, le bouton affiche « Connexion » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.</span></dd></dl>
+      <p>Le bouton erroné « Conect » devient « Connexion ». L’anomalie réelle disparaît. Dans un rapport de bug, place le libellé constaté et le libellé attendu sur deux lignes séparées, puis corrige uniquement les étapes de reproduction.</p>
+      <p class="byline">Premier essai · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#editing-modes">Comparer les modes sur 24 textes</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

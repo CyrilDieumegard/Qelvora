@@ -57,7 +57,7 @@
       <p class="article-lead">Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#record-the-smallest-reproduction">Record the smallest reproduction</a></li><li><a href="#edit-just-the-explanation">Edit just the explanation</a></li><li><a href="#after-a-fix-is-verified">After a fix is verified</a></li><li><a href="#paste-a-structure-into-your-issue-draft">Paste a structure into your issue draft</a></li></ol>
+      <ol><li><a href="#record-the-smallest-reproduction">Record the smallest reproduction</a></li><li><a href="#edit-just-the-explanation">Edit just the explanation</a></li><li><a href="#after-a-fix-is-verified">After a fix is verified</a></li><li><a href="#paste-a-structure-into-your-issue-draft">Paste a structure into your issue draft</a></li><li><a href="#recorded-edit">When fixing spelling hides the bug</a></li></ol>
       </details>
 
       <h2 id="record-the-smallest-reproduction">Record the smallest reproduction</h2>
@@ -74,6 +74,10 @@
       <li><strong>Observed.</strong> The visible result, with exact labels where needed.</li>
       <li><strong>Expected.</strong> What a working build would show.</li></ul>
       <p>In the fictional clipboard example, paste into a blank document to verify which language was copied. For an actual Qelvora problem, check <a href="https://github.com/CyrilDieumegard/Qelvora/issues">existing issues</a> and use a synthetic input that is safe to share.</p>
+      <h2 id="recorded-edit">When fixing spelling hides the bug</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">In v2.8 the button says “Conect” instead of “Connect”. This only happens after a restart.</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="en">In v2.8 the button says “Connect” instead of “Connect”. This only happens after a restart.</span></dd></dl>
+      <p>Both labels now say “Connect”. The proposed edit removes the information needed to reproduce the defect. Keep the observed and expected strings on separate lines outside the paragraph you send for proofreading.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

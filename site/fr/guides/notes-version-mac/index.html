@@ -57,7 +57,7 @@
       <p class="article-lead">Pars de la version disponible et indique ce que l’utilisateur peut faire. Contrôle le numéro, les prérequis et les exceptions après chaque reformulation.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#verifier-la-version-disponible">Vérifier la version disponible</a></li><li><a href="#preciser-la-commande-concernee">Préciser la commande concernée</a></li><li><a href="#conserver-les-limites-utiles">Conserver les limites utiles</a></li></ol>
+      <ol><li><a href="#verifier-la-version-disponible">Vérifier la version disponible</a></li><li><a href="#preciser-la-commande-concernee">Préciser la commande concernée</a></li><li><a href="#conserver-les-limites-utiles">Conserver les limites utiles</a></li><li><a href="#recorded-edit">Conserver le fait qu’un problème est corrigé</a></li></ol>
       </details>
 
       <h2 id="verifier-la-version-disponible">Vérifier la version disponible</h2>
@@ -67,6 +67,10 @@
       <p>Dans <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">Qelvora 0.1.28</a>, la commande <strong>Correct selection</strong> permet de relire la correction avant le remplacement. Dire « Qelvora demande toujours confirmation » serait trop large. Le service macOS <strong>Replace with Qelvora</strong> demande explicitement un remplacement direct.</p>
       <h2 id="conserver-les-limites-utiles">Conserver les limites utiles</h2>
       <p>Si une fonction nécessite une autorisation, indique-la ou renvoie vers un <a href="/fr/guides/corriger-texte-selectionne-mac/#choices">tableau des accès</a>. Vérifie le lien et le numéro de version après la dernière modification. N’annonce pas une disponibilité générale pour une version réservée à un essai.</p>
+      <h2 id="recorded-edit">Conserver le fait qu’un problème est corrigé</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.</span></dd><dt><span lang="en">Shorter</span></dt><dd><span class="test-line" lang="fr">Dans la 2.8.1, un bug oubliait parfois le dernier dossier dans la fenêtre d’export sur macOS 14.</span></dd></dl>
+      <p>La version et macOS 14 sont toujours là, mais le résultat décrit la panne sans dire qu’elle a été réparée. Pour une note de version, garde un verbe qui signale le changement, par exemple « Correction de la perte intermittente du dernier dossier d’export sur macOS 14. »</p>
+      <p class="byline">Premier essai · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#editing-modes">Comparer les modes sur 24 textes</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

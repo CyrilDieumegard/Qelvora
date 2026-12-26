@@ -57,7 +57,7 @@
       <p class="article-lead">Choisissez un exemple fictif, un modèle précis et les critères de relecture. Comparez les versions avant de décider quels textes l’équipe pourra traiter.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#commencer-par-un-seul-usage">Commencer par un seul usage</a></li><li><a href="#comparer-ce-que-chacun-garderait">Comparer ce que chacun garderait</a></li><li><a href="#prevoir-les-exceptions">Prévoir les exceptions</a></li></ol>
+      <ol><li><a href="#commencer-par-un-seul-usage">Commencer par un seul usage</a></li><li><a href="#comparer-ce-que-chacun-garderait">Comparer ce que chacun garderait</a></li><li><a href="#prevoir-les-exceptions">Prévoir les exceptions</a></li><li><a href="#recorded-edit">Repérer une promesse dans un verbe</a></li></ol>
       </details>
 
       <h2 id="commencer-par-un-seul-usage">Commencer par un seul usage</h2>
@@ -67,6 +67,10 @@
       <p>Relevez le nom complet du modèle, le mode, les modifications acceptables et la raison des refus. « Remplace pourra par partira » permet de refaire l’essai. « Le ton est mauvais » laisse trop de place à l’interprétation.</p>
       <h2 id="prevoir-les-exceptions">Prévoir les exceptions</h2>
       <p>Décidez qui vérifie les cas ambigus et quels documents restent exclus selon vos règles. Pour un nouveau modèle, reprenez les <a href="/fr/guides/test-correction-qwen3-4b/#results">exemples bilingues</a>. Pour le service client, prévoyez aussi un <a href="/fr/guides/relire-ticket-support/">ticket en attente de décision</a>.</p>
+      <h2 id="recorded-edit">Repérer une promesse dans un verbe</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d’attendre la confirmation.</span></dd><dt>Ollama</dt><dd><span class="test-line" lang="fr">Nous expédions [PIÈCE] après [DATE] à condition que le test soit réussi. Merci d'attendre la confirmation.</span></dd></dl>
+      <p>Les deux champs et la condition sont présents. Pourtant, « nous expédions » est plus affirmatif que « nous pourrions expédier ». Si l’équipe attend encore une décision, rétablis le conditionnel avant de remplacer les champs.</p>
+      <p class="byline">Premier essai · Ollama · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#french-prompt">Voir la consigne française testée</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

@@ -57,7 +57,7 @@
       <p class="article-lead">Isole les explications des commandes et des chemins. Corrige les phrases dans Qelvora, puis compare les identifiants caractère par caractère dans ton éditeur.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#separer-la-prose-et-les-fragments-litteraux">Séparer la prose et les fragments littéraux</a></li><li><a href="#conserver-les-erreurs-qui-font-partie-de-lexemple">Conserver les erreurs qui font partie de l’exemple</a></li><li><a href="#quand-le-texte-vient-dune-image">Quand le texte vient d’une image</a></li></ol>
+      <ol><li><a href="#separer-la-prose-et-les-fragments-litteraux">Séparer la prose et les fragments littéraux</a></li><li><a href="#conserver-les-erreurs-qui-font-partie-de-lexemple">Conserver les erreurs qui font partie de l’exemple</a></li><li><a href="#quand-le-texte-vient-dune-image">Quand le texte vient d’une image</a></li><li><a href="#recorded-edit">Vérifier une option et un chemin</a></li></ol>
       </details>
 
       <h2 id="separer-la-prose-et-les-fragments-litteraux">Séparer la prose et les fragments littéraux</h2>
@@ -68,6 +68,10 @@
       <p>Un bouton affiche « Conect » alors qu’il devrait afficher « Connect ». Dans le <a href="/fr/guides/rediger-issue-github/">signalement</a>, garde le premier libellé tel qu’il apparaît. Si le modèle corrige les deux mots, il efface la preuve.</p>
       <h2 id="quand-le-texte-vient-dune-image">Quand le texte vient d’une image</h2>
       <p>Utilise la capture pour comprendre un message, puis recopie les éléments techniques depuis la source. Une confusion entre « O » et « 0 » suffit à casser une référence. Avant publication, relis les différences dans l’éditeur de code.</p>
+      <h2 id="recorded-edit">Vérifier une option et un chemin</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">L’option --dry-run affichent les fichiers de docs/fr/ sans rien écrire sur le disque.</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="fr">L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.</span></dd></dl>
+      <p>Le verbe passe au singulier. Les deux tirets de --dry-run et la barre finale de docs/fr/ restent à leur place. Pour contrôler ce point sur ton exemple, cherche les deux chaînes exactes dans la sortie avant de réintégrer la phrase.</p>
+      <p class="byline">Premier essai · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#editing-modes">Comparer les modes sur 24 textes</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

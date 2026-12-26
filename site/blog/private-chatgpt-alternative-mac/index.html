@@ -57,7 +57,7 @@
       <p class="article-lead">For a finished draft, Qelvora can correct grammar, shorten text or adjust tone using a local model. Research and open-ended conversation need different tools.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#start-with-a-finished-thought">Start with a finished thought</a></li><li><a href="#know-when-the-task-is-bigger">Know when the task is bigger</a></li><li><a href="#check-the-local-part">Check the local part</a></li><li><a href="#can-you-keep-the-same-instructions">Can you keep the same instructions?</a></li></ol>
+      <ol><li><a href="#start-with-a-finished-thought">Start with a finished thought</a></li><li><a href="#know-when-the-task-is-bigger">Know when the task is bigger</a></li><li><a href="#check-the-local-part">Check the local part</a></li><li><a href="#can-you-keep-the-same-instructions">Can you keep the same instructions?</a></li><li><a href="#recorded-edit">Watch who is expected to confirm</a></li></ol>
       </details>
 
       <h2 id="start-with-a-finished-thought">Start with a finished thought</h2>
@@ -71,6 +71,10 @@
       <h2 id="can-you-keep-the-same-instructions">Can you keep the same instructions?</h2>
       <p>Qelvora’s editor has built-in modes. Paste only the paragraph, choose the closest mode, then compare the proposed edit with the original. For a custom instruction, try the <a href="/blog/best-prompts-local-llm-text-correction/">direct Ollama prompts</a> with a downloaded model.</p>
       <p>If your draft combines a question and an answer, check that the model corrected the question instead of answering it. For a real example of an unintended transformation, inspect the <a href="/blog/qwen3-4b-proofreading-test/#bilingual">language switch in our test</a>.</p>
+      <h2 id="recorded-edit">Watch who is expected to confirm</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.</span></dd><dt><span lang="en">More professional</span></dt><dd><span class="test-line" lang="en">Have you confirmed with Noah whether room B-12 is still available? I haven’t received any update from him yet.</span></dd></dl>
+      <p>The draft asks whether Noah has confirmed the room. The rewrite asks the recipient to confirm its availability with Noah. Those are different tasks even though the name and room are unchanged. Use the original question when the distinction matters.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

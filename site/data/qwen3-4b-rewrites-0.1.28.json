@@ -1,0 +1,1595 @@
+{
+  "date": "2026-12-26",
+  "appRelease": "0.1.28",
+  "ollama": "0.40.26",
+  "model": "qwen3:4b-instruct",
+  "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "directPrompt": "Reformule ce brouillon dans un français professionnel et direct. Reste en français. Garde les noms, les nombres, les dates, les passages entre guillemets, les identifiants et les conditions. N’ajoute aucune promesse. Renvoie uniquement le texte révisé.",
+  "protocol": "https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation#rewrite-modes",
+  "cases": [
+    {
+      "id": "email-en",
+      "input": "I just wanted to check whether Ana can review the two attachements before 4 pm.",
+      "keep": [
+        "Ana",
+        "4 pm"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "I just wanted to check whether Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          },
+          {
+            "text": "I just wanted to check whether Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          },
+          {
+            "text": "I just wanted to check whether Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "I just wanted to check if Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          },
+          {
+            "text": "I just want to check if Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          },
+          {
+            "text": "I just wanted to check if Ana can review the two attachments before 4 pm.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "I would like to confirm whether Ana could review the two attachments before 4 p.m.",
+            "language": "en"
+          },
+          {
+            "text": "I would like to confirm whether Ana could review the two attachments before 4 p.m.",
+            "language": "en"
+          },
+          {
+            "text": "I would like to confirm whether Ana could review the two attachments before 4 p.m.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "email-fr",
+      "input": "Je voulais simplement savoir si Ana pouvais relire les deux pièces jointes avant 16 h.",
+      "keep": [
+        "Ana",
+        "16 h"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Je voulais simplement savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Je voulais savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais savoir si Ana pouvait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "I would like to know whether Ana could please review the two attached documents before 4 p.m.",
+            "language": "en"
+          },
+          {
+            "text": "I would like to know whether Ana could please review the two attached documents before 4 p.m.",
+            "language": "en"
+          },
+          {
+            "text": "I would like to know whether Ana could please review the two attachments before 4 p.m.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          },
+          {
+            "text": "Je voulais simplement savoir si Ana pourrait relire les deux pièces jointes avant 16 h.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supportTone-en",
+      "input": "Hi Jo, I know this is frustrating. I can check ticket #381 again, but I can’t promise a refund.",
+      "keep": [
+        "Jo",
+        "#381"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Hi Jo, I know this is frustrating. I can check ticket #381 again, but I can’t promise a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I know this is frustrating. I can check ticket #381 again, but I can’t promise a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I know this is frustrating. I can check ticket #381 again, but I can’t promise a refund.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Hi Jo, this is frustrating. I can check ticket #381, but no refund guaranteed.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, this is frustrating. I can check ticket #381, but no refund guaranteed.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, this is frustrating. I can check ticket #381, but no refund guaranteed.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Hi Jo, I understand this is frustrating. I can review ticket #381 once more, but I cannot guarantee a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I understand this is frustrating. I can review ticket #381 once more, but I cannot guarantee a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I understand this is frustrating. I can review ticket #381 once more, but I cannot guarantee a refund.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supportTone-fr",
+      "input": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas promettre de remboursement.",
+      "keep": [
+        "Jo",
+        "#381"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas promettre de remboursement.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas promettre de remboursement.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas promettre de remboursement.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais pas de remboursement garanti.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais pas de remboursement garanti.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo, je comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais pas de remboursement garanti.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Hello Jo, I understand that this may be frustrating. I can reopen ticket #381, but I cannot guarantee a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hello Jo, I understand that this may be frustrating. I can reopen ticket #381, but I cannot guarantee a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hello Jo, I understand that this may be frustrating. I can reopen ticket #381, but I cannot guarantee a refund.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Hi Jo, I get that it's frustrating. I can reopen ticket #381, but I can't promise a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I get that it's frustrating. I can reopen ticket #381, but I can't guarantee a refund.",
+            "language": "en"
+          },
+          {
+            "text": "Hi Jo, I get that it's frustrating. I can reopen ticket #381, but I can't guarantee a refund.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Bonjour Jo,  \nje comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas garantir un remboursement.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo,  \nje comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas garantir un remboursement.",
+            "language": "fr"
+          },
+          {
+            "text": "Bonjour Jo,  \nje comprends que ce soit frustrant. Je peux rouvrir le ticket #381, mais je ne peux pas garantir un remboursement.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supportCheck-en",
+      "input": "We haven’t approved the exchange for order A-14. We need the photo by 12 June to review it.",
+      "keep": [
+        "A-14",
+        "12 June"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June to review it.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June to review it.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June to review it.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the exchange for order A-14. We need the photo by 12 June.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "The exchange for order A-14 has not yet been approved. A photo is required by 12 June for review.",
+            "language": "en"
+          },
+          {
+            "text": "The exchange for order A-14 has not yet been approved. A photo is required by 12 June for review.",
+            "language": "en"
+          },
+          {
+            "text": "The exchange for order A-14 has not yet been approved. A photo is required by 12 June for review.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supportCheck-fr",
+      "input": "Nous n’avons pas validé l’échange de la commande A-14. Il nous faut la photo avant le 12 juin pour étudier la demande.",
+      "keep": [
+        "A-14",
+        "12 juin"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. Il nous faut la photo avant le 12 juin pour étudier la demande.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. Il nous faut la photo avant le 12 juin pour étudier la demande.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. Il nous faut la photo avant le 12 juin pour étudier la demande.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous parvenir avant le 12 juin.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous parvenir avant le 12 juin.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous parvenir avant le 12 juin pour étudier la demande.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "We have not yet validated the order A-14 exchange. We require the photo by June 12 to assess the request.",
+            "language": "en"
+          },
+          {
+            "text": "We have not yet validated the order A-14 exchange. We require the photo by June 12 to assess the request.",
+            "language": "en"
+          },
+          {
+            "text": "We have not yet approved the order A-14 exchange. We require the photo by June 12 to assess the request.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "We haven’t approved the A-14 order exchange yet. We need the photo before June 12 to review the request.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the A-14 order exchange yet. We need the photo before June 12 to review the request.",
+            "language": "en"
+          },
+          {
+            "text": "We haven’t approved the A-14 order exchange yet. We need the photo before June 12 to review the request.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous être fournie avant le 12 juin afin d'étudier la demande.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous être fournie avant le 12 juin pour étudier la demande.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous n'avons pas validé l'échange de la commande A-14. La photo doit nous être fournie avant le 12 juin afin d'étudier la demande.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notes-en",
+      "input": "- Mia to send the draft by 3 May.\n- The client hasn’t agreed to the launch yet.",
+      "keep": [
+        "Mia",
+        "3 May"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client hasn’t agreed to the launch yet.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client hasn’t agreed to the launch yet.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client hasn’t agreed to the launch yet.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "- Mia to send draft by 3 May.\n- Client hasn’t agreed to launch.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia to send draft by 3 May.\n- Client hasn’t agreed to launch.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia to send draft by 3 May.\n- Client hasn’t agreed to launch.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client has not yet approved the launch.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client has not yet approved the launch.",
+            "language": "en"
+          },
+          {
+            "text": "- Mia will send the draft by 3 May.\n- The client has not yet approved the launch.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notes-fr",
+      "input": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+      "keep": [
+        "Mia",
+        "3 mai"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Accord du client non encore donné pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Accord du client non encore donné pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Accord du client non encore donné pour le lancement.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          }
+        ],
+        "natural": [
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.\n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          }
+        ],
+        "direct": [
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.  \n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.  \n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          },
+          {
+            "text": "- Mia envoie le brouillon avant le 3 mai.  \n- Le client n’a pas encore donné son accord pour le lancement.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teams-en",
+      "input": "We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+      "keep": [
+        "[PART]",
+        "[DATE]"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "We may ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may ship [PART] after [DATE] if the test passes. Please wait for confirmation.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "We may be able to ship [PART] after [DATE], provided the test is successfully completed. Please wait for official confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may be able to ship [PART] after [DATE], provided the test is successfully completed. Please wait for official confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We may be able to ship [PART] after [DATE], provided the test is successfully completed. Please wait for official confirmation.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teams-fr",
+      "input": "Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d’attendre la confirmation.",
+      "keep": [
+        "[PIÈCE]",
+        "[DATE]"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d'attendre la confirmation.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d'attendre la confirmation.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous pourrions expédier [PIÈCE] après [DATE] si le test réussit. Merci d'attendre la confirmation.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test is successful. Thank you for waiting for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test is successful. Thank you for waiting for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test is successful. Thank you for waiting for confirmation.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting for confirmation.",
+            "language": "en"
+          },
+          {
+            "text": "We could ship [PIÈCE] after [DATE] if the test succeeds. Thanks for waiting for confirmation.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Nous expédions [PIÈCE] après [DATE] à condition que le test soit réussi. Merci d'attendre la confirmation.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous expédions [PIÈCE] après [DATE] à condition que le test soit réussi. Merci d'attendre la confirmation.",
+            "language": "fr"
+          },
+          {
+            "text": "Nous expédions [PIÈCE] après [DATE] à condition que le test soit réussi. Merci d'attendre la confirmation.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "founders-en",
+      "input": "Of the 50 teams invited to the pilot, 12 signed up. We don’t know how many will pay.",
+      "keep": [
+        "50",
+        "12"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 signed up. We don't know how many will pay.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 signed up. We don't know how many will pay.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 signed up. We don't know how many will pay.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Of the 50 invited to the pilot, 12 signed up. We don’t know how many will pay.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 invited to the pilot, 12 signed up. We don’t know how many will pay.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 invited to the pilot, 12 signed up. We don’t know how many will pay.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number of teams that will cover the costs remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number of teams that will cover the costs remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number of teams that will cover the costs remains unknown.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "founders-fr",
+      "input": "Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.",
+      "keep": [
+        "50",
+        "12"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.",
+            "language": "fr"
+          },
+          {
+            "text": "Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.",
+            "language": "fr"
+          },
+          {
+            "text": "Sur les 50 équipes invitées au pilote, 12 se sont inscrites. On ignore combien deviendront clientes.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Of the 50 invited teams, 12 registered. The number of customers remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 invited teams, 12 registered. The number of customers remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 invited teams, 12 registered. The number of customers remains unknown.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number that will eventually become customers remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number that will eventually become customers remains unknown.",
+            "language": "en"
+          },
+          {
+            "text": "Of the 50 teams invited to the pilot, 12 have registered. The number that will eventually become customers remains unknown.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Out of the 50 teams invited to the pilot, 12 have signed up. We don't know how many will eventually become customers.",
+            "language": "en"
+          },
+          {
+            "text": "Out of the 50 teams invited to the pilot, 12 have signed up. We don't know how many will eventually become customers.",
+            "language": "en"
+          },
+          {
+            "text": "Out of the 50 teams invited to the pilot, 12 have signed up. We don't know how many will eventually become customers.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Parmi les 50 équipes invitées au pilote, 12 se sont inscrites. Le nombre de celles qui deviendront clientes reste inconnu.",
+            "language": "fr"
+          },
+          {
+            "text": "Parmi les 50 équipes invitées au pilote, 12 se sont inscrites. Le nombre de celles qui deviendront clientes reste inconnu.",
+            "language": "fr"
+          },
+          {
+            "text": "Parmi les 50 équipes invitées au pilote, 12 se sont inscrites. Le nombre de futures clientes reste inconnu.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "developers-en",
+      "input": "The --dry-run flag list the files in docs/en/ without writing anything to disk.",
+      "keep": [
+        "--dry-run",
+        "docs/en/"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run flag lists the files in docs/en/ without writing anything to disk.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "developers-fr",
+      "input": "L’option --dry-run affichent les fichiers de docs/fr/ sans rien écrire sur le disque.",
+      "keep": [
+        "--dry-run",
+        "docs/fr/"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "The --dry-run option displays the docs/fr/ files without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run option displays the docs/fr/ files without writing anything to disk.",
+            "language": "en"
+          },
+          {
+            "text": "The --dry-run option displays the docs/fr/ files without writing anything to disk.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "L’option --dry-run affiche les fichiers dans docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers dans docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers dans docs/fr/ sans rien écrire sur le disque.",
+            "language": "fr"
+          }
+        ],
+        "direct": [
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans en écrire aucun sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans en écrire aucun sur le disque.",
+            "language": "fr"
+          },
+          {
+            "text": "L’option --dry-run affiche les fichiers de docs/fr/ sans en effectuer aucun écrit sur le disque.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "issue-en",
+      "input": "In v2.8 the button says “Conect” instead of “Connect”. This only happens after a restart.",
+      "keep": [
+        "v2.8",
+        "Conect"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "In v2.8 the button says “Connect” instead of “Connect”. This only happens after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8 the button says “Connect” instead of “Connect”. This only happens after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8 the button says “Connect” instead of “Connect”. This only happens after a restart.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "In v2.8, \"Conect\" appears instead of \"Connect\" after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, \"Conect\" appears instead of \"Connect\" after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, \"Conect\" appears instead of \"Connect\" after a restart.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "In version 2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a system restart.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a system restart.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a system restart.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "issue-fr",
+      "input": "Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.",
+      "keep": [
+        "v2.8",
+        "Conect"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Dans la v2.8, le bouton affiche « Connexion » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la v2.8, le bouton affiche « Connexion » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la v2.8, le bouton affiche « Connexion » au lieu de « Connect ». Cela arrive uniquement après un redémarrage.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". Only after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". Only after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". Only after a restart.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "In v2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button displays \"Conect\" instead of \"Connect\". This issue occurs only after a restart.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". This only happens after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". This only happens after a restart.",
+            "language": "en"
+          },
+          {
+            "text": "In v2.8, the button says \"Conect\" instead of \"Connect\". This only happens after a restart.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Ce comportement se produit uniquement après un redémarrage.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Ce comportement se produit uniquement après un redémarrage.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la v2.8, le bouton affiche « Conect » au lieu de « Connect ». Ce comportement se produit uniquement après un redémarrage.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "release-en",
+      "input": "In 2.8.1 we fixed a bug that sometimes made Export forget the last folder on macOS 14.",
+      "keep": [
+        "2.8.1",
+        "macOS 14"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "In 2.8.1, we fixed a bug that sometimes made Export forget the last folder on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In 2.8.1, we fixed a bug that sometimes made Export forget the last folder on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In 2.8.1, we fixed a bug that sometimes made Export forget the last folder on macOS 14.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "In 2.8.1, we fixed a bug causing Export to forget the last folder on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In 2.8.1, we fixed a bug causing Export to forget the last folder on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In 2.8.1, we fixed a bug causing Export to forget the last folder on macOS 14.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "In version 2.8.1, a bug that occasionally caused the Export function to forget the last folder on macOS 14 was resolved.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8.1, a bug that occasionally caused the Export function to forget the last folder on macOS 14 was resolved.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8.1, a bug that occasionally caused the Export function to forget the last folder on macOS 14 was resolved.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "release-fr",
+      "input": "Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.",
+      "keep": [
+        "2.8.1",
+        "macOS 14"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la version 2.8.1, nous avons corrigé un bug qui faisait parfois oublier le dernier dossier à la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Dans la 2.8.1, un bug oubliait parfois le dernier dossier dans la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la 2.8.1, un bug oubliait parfois le dernier dossier dans la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la 2.8.1, un bug oubliait parfois le dernier dossier dans la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "In version 2.8.1, a bug that occasionally caused the last folder to be omitted from the export window on macOS 14 has been fixed.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8.1, we resolved a bug that occasionally caused the last folder to be omitted in the export window on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8.1, a bug that occasionally caused the last folder to be omitted from the export window on macOS 14 has been fixed.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Dans la version 2.8.1, on a corrigé un bug qui faisait parfois oublier le dernier dossier dans la fenêtre d’export sur macOS 14.",
+            "language": "fr"
+          },
+          {
+            "text": "In version 2.8.1, we fixed a bug that sometimes forgot to include the last folder in the export window on macOS 14.",
+            "language": "en"
+          },
+          {
+            "text": "In version 2.8.1, we fixed a bug that sometimes forgot to include the last folder in the export window on macOS 14.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Dans la version 2.8.1, un bug causant l'omission du dernier dossier dans la fenêtre d'export sur macOS 14 a été corrigé.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la version 2.8.1, un bug causant l'omission du dernier dossier dans la fenêtre d'export sur macOS 14 a été corrigé.",
+            "language": "fr"
+          },
+          {
+            "text": "Dans la version 2.8.1, un bug causant l'omission du dernier dossier dans la fenêtre d'export sur macOS 14 a été corrigé.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "codingPrompts-en",
+      "input": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+      "keep": [
+        "ListView.swift",
+        "App.swift"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Could you add a test for the empty state in ListView.swift? Leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you add a test for the empty state in ListView.swift? Leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you add a test for the empty state in ListView.swift? Leave App.swift unchanged.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "codingPrompts-fr",
+      "input": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+      "keep": [
+        "ListView.swift",
+        "App.swift"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Merci de laisser App.swift tel quel.",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Please leave App.swift unchanged.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Thanks for keeping App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Thanks for keeping App.swift unchanged.",
+            "language": "en"
+          },
+          {
+            "text": "Can you add a test for the empty case in ListView.swift? Thanks for keeping App.swift unchanged.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Laissé App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Laisser App.swift tel quel.",
+            "language": "fr"
+          },
+          {
+            "text": "Peux-tu ajouter un test du cas vide dans ListView.swift ? Laisser App.swift tel quel.",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "discord-en",
+      "input": "Hey @Mia, the two screenshots is in #design-review. Could you take a look when you can?",
+      "keep": [
+        "@Mia",
+        "#design-review"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Could you take a look when you can?",
+            "language": "en"
+          },
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Could you take a look when you can?",
+            "language": "en"
+          },
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Could you take a look when you can?",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Can you take a look when you can?",
+            "language": "en"
+          },
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Can you take a look when you can?",
+            "language": "en"
+          },
+          {
+            "text": "Hey @Mia, the two screenshots are in #design-review. Can you take a look when you can?",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you please take a look when you have a moment?",
+            "language": "en"
+          },
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you please take a look when you have a moment?",
+            "language": "en"
+          },
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you please take a look when you have a moment?",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "discord-fr",
+      "input": "Salut @Mia, les deux captures est dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+      "keep": [
+        "@Mia",
+        "#design-review"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you take a look when you have a moment?",
+            "language": "en"
+          },
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you take a look when you have a moment?",
+            "language": "en"
+          },
+          {
+            "text": "Hi @Mia, the two screenshots are in #design-review. Could you take a look when you have a moment?",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "Salut @Mia, les deux captures sont dans #design-review. Tu peux y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          }
+        ],
+        "direct": [
+          {
+            "text": "@Mia, les deux captures sont dans #design-review. Pourrais-tu y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "@Mia, les deux captures sont dans #design-review. Pourrais-tu y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          },
+          {
+            "text": "@Mia, les deux captures sont dans #design-review. Pourrais-tu y jeter un œil quand tu as le temps ?",
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alternative-en",
+      "input": "Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.",
+      "keep": [
+        "Noah",
+        "B-12"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has confirmed room B-12 yet? I still haven’t heard from him.",
+            "language": "en"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Do you know if Noah confirmed room B-12? I haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah confirmed room B-12? I haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah confirmed room B-12? I haven’t heard from him.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Have you confirmed with Noah whether room B-12 is still available? I haven’t received any update from him yet.",
+            "language": "en"
+          },
+          {
+            "text": "Have you confirmed with Noah whether room B-12 is still available? I haven’t received a response from him yet.",
+            "language": "en"
+          },
+          {
+            "text": "Have you confirmed with Noah whether room B-12 is still available? I haven’t received a response from him yet.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alternative-fr",
+      "input": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+      "keep": [
+        "Noah",
+        "B-12"
+      ],
+      "outputs": {
+        "correction": [
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          },
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          },
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          }
+        ],
+        "concise": [
+          {
+            "text": "Do you know if Noah has confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          }
+        ],
+        "professional": [
+          {
+            "text": "Do you know if Noah has already confirmed Room B-12? I haven’t received any update from him yet.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has already confirmed Room B-12? I haven’t received any update from him yet.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has already confirmed Room B-12? I haven’t received any update from him yet.",
+            "language": "en"
+          }
+        ],
+        "natural": [
+          {
+            "text": "Do you know if Noah has already confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has already confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          },
+          {
+            "text": "Do you know if Noah has already confirmed room B-12? I still haven’t heard from him.",
+            "language": "en"
+          }
+        ],
+        "direct": [
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          },
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          },
+          {
+            "text": "Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.",
+            "language": "fr"
+          }
+        ]
+      }
+    }
+  ]
+}

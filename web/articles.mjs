@@ -3,6 +3,7 @@ import { page, icon, escapeHTML, download, origin, updated, libraryFor, homeFor,
 import { guides } from './guides.mjs';
 import { frenchGuides } from './fr-guides.mjs';
 import { fieldGuides } from './field-guides.mjs';
+import { withWritingEvidence } from './rewrites.mjs';
 
 const categories = {
   Setup:'Installation', Models:'Modèles', Proofreading:'Correction', Translation:'Traduction',
@@ -16,7 +17,7 @@ const localized = { ...frenchGuides, grammar:{ ...french,group:'Proofreading',le
 const catalog = fr => fr ? localized : english;
 const registered = [english,localized].flatMap((group,lang)=>Object.entries(group).map(([key,g])=>{
   if (!categories[g.group] || !catalog(!lang)[key]) throw new Error('Missing category or translation for '+key);
-  return {...g,key,fr:!!lang,modified:g.modified || updated};
+  return withWritingEvidence({...g,key,fr:!!lang,modified:g.modified || updated});
 }));
 export const articles = registered;
 export const linkFor = g => (g.fr && !g.legacyRoute && g.slug !== french.slug ? libraryFor(true) : libraryFor(false)) + g.slug + '/';

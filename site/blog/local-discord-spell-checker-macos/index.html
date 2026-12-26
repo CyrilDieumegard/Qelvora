@@ -57,7 +57,7 @@
       <p class="article-lead">Proofread your own Discord draft in Qelvora or read a message with Mac screen recognition. Check mentions, channel names and formatting before sending.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#read-a-message-without-copying-the-channel">Read a message without copying the channel</a></li><li><a href="#look-closely-at-discord-specific-text">Look closely at Discord-specific text</a></li><li><a href="#check-a-reply-youre-still-writing">Check a reply you’re still writing</a></li><li><a href="#translate-a-message-without-correcting-it-first">Translate a message without correcting it first</a></li></ol>
+      <ol><li><a href="#read-a-message-without-copying-the-channel">Read a message without copying the channel</a></li><li><a href="#look-closely-at-discord-specific-text">Look closely at Discord-specific text</a></li><li><a href="#check-a-reply-youre-still-writing">Check a reply you’re still writing</a></li><li><a href="#translate-a-message-without-correcting-it-first">Translate a message without correcting it first</a></li><li><a href="#recorded-edit">Verify the mention and the channel together</a></li></ol>
       </details>
 
       <h2 id="read-a-message-without-copying-the-channel">Read a message without copying the channel</h2>
@@ -76,6 +76,10 @@
       <h2 id="translate-a-message-without-correcting-it-first">Translate a message without correcting it first</h2>
       <p>Open <strong>Translate original → Screen area</strong> in the feather menu. Choose the target language and draw a box around the message. This is helpful when an informal expression would lose meaning if the model first rewrote it as a formal sentence.</p>
       <p>Check the time and channel against Discord before replying. The <a href="/blog/translate-screenshot-mac-offline/">screenshot translation guide</a> shows how to spot a letter mistaken for a number.</p>
+      <h2 id="recorded-edit">Verify the mention and the channel together</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">Hey @Mia, the two screenshots is in #design-review. Could you take a look when you can?</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="en">Hey @Mia, the two screenshots are in #design-review. Could you take a look when you can?</span></dd></dl>
+      <p>The model changed “is” to “are”. It also kept the @ before Mia and the # before the channel. In Discord, check who the client actually resolves the mention to before posting. A text preview cannot show that.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

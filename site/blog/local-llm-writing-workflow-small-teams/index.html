@@ -57,7 +57,7 @@
       <p class="article-lead">Give each writer the same sample, model tag and review criteria. Compare corrections offline before agreeing on a shared workflow for real drafts.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#use-one-task-for-the-first-trial">Use one task for the first trial</a></li><li><a href="#make-the-trial-repeatable">Make the trial repeatable</a></li><li><a href="#agree-on-exceptions">Agree on exceptions</a></li><li><a href="#keep-a-small-record-of-exceptions">Keep a small record of exceptions</a></li></ol>
+      <ol><li><a href="#use-one-task-for-the-first-trial">Use one task for the first trial</a></li><li><a href="#make-the-trial-repeatable">Make the trial repeatable</a></li><li><a href="#agree-on-exceptions">Agree on exceptions</a></li><li><a href="#keep-a-small-record-of-exceptions">Keep a small record of exceptions</a></li><li><a href="#recorded-edit">Try two placeholders before your first shared review</a></li></ol>
       </details>
 
       <h2 id="use-one-task-for-the-first-trial">Use one task for the first trial</h2>
@@ -76,6 +76,10 @@
       <h2 id="keep-a-small-record-of-exceptions">Keep a small record of exceptions</h2>
       <p>For each rejected edit, write down the model tag, writing mode, fictional input and reason for rejecting the result. “Changed may to will” is easier to reproduce than “bad tone”. Keep private client material out of the examples.</p>
       <p>When someone installs a new model, repeat the <a href="/blog/qwen3-4b-proofreading-test/#results">English, French and mixed-language checks</a>. For customer messages, include a case where the <a href="/blog/local-ai-proofreading-for-customer-support/">ticket is still under review</a>.</p>
+      <h2 id="recorded-edit">Try two placeholders before your first shared review</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">We may be able to ship [PART] after [DATE] if the test passes. Please wait for confirmation.</span></dd><dt><span lang="en">Shorter</span></dt><dd><span class="test-line" lang="en">We may ship [PART] after [DATE] if the test passes. Please wait for confirmation.</span></dd></dl>
+      <p>This revision kept the brackets, the condition and the request to wait. Compare it with a version that drops “may”. Even if both placeholders match, a definite shipping date needs a separate decision by the person responsible.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

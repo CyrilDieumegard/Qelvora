@@ -72,7 +72,8 @@ export function evaluation(fr = false) {
       <h2 id="translations">Quatre exemples de traduction</h2>
       <p>Ces demandes ont été lancées séparément en mode traduction. Elles sont exclues du décompte. Dans le premier exemple, le modèle ajoute « m’ » et suppose ainsi que la personne qui écrit recevra les copies. Dans le deuxième, « Ne fermez pas le ticket #481 avant confirmation de Maya » serait plus naturel.</p>
       ${translationTable}
-      <p>Pour ton propre essai, compare la consigne, le destinataire et l’échéance avec le texte de départ dans <a href="/fr/guides/traduire-hors-ligne-mac/">le panneau de traduction</a>.</p>` : `
+      <p>Pour ton propre essai, compare la consigne, le destinataire et l’échéance avec le texte de départ dans <a href="/fr/guides/traduire-hors-ligne-mac/">le panneau de traduction</a>.</p>
+      <p>Pour les reformulations, un autre <a href="/fr/guides/prompts-correction-reformulation-ollama/#editing-modes">essai avec trois modes d’écriture</a> vérifie si la langue, les noms et les dates sont préservés.</p>` : `
       <h2 id="bilingual">The sentence that switched languages</h2>
       <p>The model fixed the French agreement and translated a correct English sentence into French. The request was <strong>Correct</strong>. Here is the full input and output.</p>
       ${original}
@@ -91,6 +92,7 @@ export function evaluation(fr = false) {
       <h2 id="translations">Four translation examples</h2>
       <p>These ran separately in translation mode and are excluded from the count. In the first answer, “m’envoyer” assumes the sender wants the copies sent to them. In the second, a reader might prefer <span lang="fr">“Ne fermez pas le ticket #481 avant confirmation de Maya.”</span></p>
       ${translationTable}
-      <p>When you <a href="/blog/local-ai-translation-macos/">translate your own messages</a>, compare the request, recipient and deadline with the source.</p>`
+      <p>When you <a href="/blog/local-ai-translation-macos/">translate your own messages</a>, compare the request, recipient and deadline with the source.</p>
+      <p>For rewrites, see the separate <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">comparison of three writing modes</a> for changes to language, names and dates.</p>`
   };
 }

@@ -57,7 +57,7 @@
       <p class="article-lead">Start from a published build and turn each verified change into one useful sentence. Keep version numbers, limitations and upgrade steps attached to the claim.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#sort-changes-by-what-has-shipped">Sort changes by what has shipped</a></li><li><a href="#choose-the-right-level-of-detail">Choose the right level of detail</a></li><li><a href="#protect-migration-details">Protect migration details</a></li><li><a href="#an-example-from-qelvora">An example from Qelvora</a></li></ol>
+      <ol><li><a href="#sort-changes-by-what-has-shipped">Sort changes by what has shipped</a></li><li><a href="#choose-the-right-level-of-detail">Choose the right level of detail</a></li><li><a href="#protect-migration-details">Protect migration details</a></li><li><a href="#an-example-from-qelvora">An example from Qelvora</a></li><li><a href="#recorded-edit">Keep the frequency of an intermittent bug</a></li></ol>
       </details>
 
       <h2 id="sort-changes-by-what-has-shipped">Sort changes by what has shipped</h2>
@@ -71,6 +71,10 @@
       <h2 id="an-example-from-qelvora">An example from Qelvora</h2>
       <p>“Review a correction before replacing the highlighted text.” That sentence describes the <strong>Correct selection</strong> path in <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">Qelvora 0.1.28</a>. “Qelvora always asks before replacing text” would be too broad. The explicit macOS Service <strong>Replace with Qelvora</strong> requests a direct edit.</p>
       <p>A useful release note names the affected action. Add a link to the <a href="/blog/macos-text-correction-workflow-any-app/#choices">workflow and its exceptions</a> when a short sentence would hide a meaningful limitation.</p>
+      <h2 id="recorded-edit">Keep the frequency of an intermittent bug</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">In 2.8.1 we fixed a bug that sometimes made Export forget the last folder on macOS 14.</span></dd><dt><span lang="en">Shorter</span></dt><dd><span class="test-line" lang="en">In 2.8.1, we fixed a bug causing Export to forget the last folder on macOS 14.</span></dd></dl>
+      <p>The version number and operating system both survived. The word “sometimes” disappeared. Restore it when the distinction between an intermittent failure and a failure on every export matters to the reader.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

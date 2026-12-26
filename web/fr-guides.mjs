@@ -308,7 +308,7 @@ const local = {
     slug:'prompts-correction-reformulation-ollama',group:'Proofreading',
     title:'Demander une correction ou une reformulation à Ollama',
     search:'Prompts Ollama pour corriger et reformuler un texte',
-    lead:'Précise ce qui doit changer et ce qui doit rester intact. Pour une correction, protège les noms et les dates. Pour une reformulation, ajoute le ton souhaité.',
+    lead:'Corrige ou raccourcis un texte sur Mac. Copie la consigne testée avec Qwen3 4B pour garder le français et compare les résultats sur 24 brouillons.',
     topics:'prompt instruction LLM local Shorter More natural More professional More playful',
     related:['grammar','models','codingPrompts'],
     body:`
@@ -321,7 +321,7 @@ const local = {
       <p>Dans l’application, essaie <strong>Shorter</strong>. Relis les mots « si », « sauf » et « peut-être ». Une formule plus courte peut effacer une condition.</p>
       <h2>Ajuster le ton sans changer de langue</h2>
       <blockquote>Rends le message plus naturel. Garde le tutoiement et la langue de chaque phrase. N’ajoute aucune promesse.</blockquote>
-      <p>Essaie <strong>More natural</strong> ou <strong>More professional</strong> selon le contexte. Si une phrase change de langue, traite les deux passages séparément, comme dans <a href="${results}#bilingual">l’exemple bilingue</a>.</p>`
+      <p>Pour une simple faute, choisis <strong>Correct</strong>. Pour changer le ton, consulte <a href="#french-prompt">le test de reformulation en français</a>. Si le brouillon contient déjà deux langues, traite les deux passages séparément, comme dans <a href="${results}#bilingual">l’exemple bilingue</a>.</p>`
   },
   discord:{
     slug:'correcteur-discord-mac',group:'Proofreading',

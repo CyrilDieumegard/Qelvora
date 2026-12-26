@@ -281,10 +281,10 @@ export const guides = {
   },
   prompts: {
     slug: 'best-prompts-local-llm-text-correction', date: '2026-07-03', group: 'Proofreading',
-    title: 'Ask for a small correction or a deliberate rewrite',
+    title: 'Ollama prompts for proofreading and rewriting on Mac',
     search: "Ollama prompts for proofreading and rewriting",
     topics: 'Shorter More professional More natural More playful writing mode',
-    lead: "Ask the model to preserve names, dates and line breaks. Use separate instructions for correction, shortening and tone so each change is easy to review.",
+    lead: "Try prompts for grammar, tone and shorter replies. See how Qwen3 4B Instruct handled names, dates and language on 24 English and French drafts.",
     related: ['grammar', 'models', 'codingPrompts'],
     body: `
       <h2>For a minimal edit</h2>

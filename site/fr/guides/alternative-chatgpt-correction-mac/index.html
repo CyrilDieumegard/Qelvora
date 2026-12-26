@@ -57,7 +57,7 @@
       <p class="article-lead">Pour corriger ou raccourcir un brouillon déjà écrit, un modèle local peut suffire. Qelvora travaille sur le texte fourni et ne recherche pas de sources.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#partir-dun-message-dont-tu-connais-le-sens">Partir d’un message dont tu connais le sens</a></li><li><a href="#reconnaitre-les-autres-besoins">Reconnaître les autres besoins</a></li><li><a href="#passer-dune-consigne-a-un-mode">Passer d’une consigne à un mode</a></li></ol>
+      <ol><li><a href="#partir-dun-message-dont-tu-connais-le-sens">Partir d’un message dont tu connais le sens</a></li><li><a href="#reconnaitre-les-autres-besoins">Reconnaître les autres besoins</a></li><li><a href="#passer-dune-consigne-a-un-mode">Passer d’une consigne à un mode</a></li><li><a href="#recorded-edit">Vérifier que la question reste ouverte</a></li></ol>
       </details>
 
       <h2 id="partir-dun-message-dont-tu-connais-le-sens">Partir d’un message dont tu connais le sens</h2>
@@ -68,6 +68,10 @@
       <p>Vérifier une actualité, rechercher une source ou discuter de plusieurs hypothèses demande un autre outil. Le mode de correction de Qelvora traite même une question comme du texte à éditer. Vérifie les faits avant de les lui confier.</p>
       <h2 id="passer-dune-consigne-a-un-mode">Passer d’une consigne à un mode</h2>
       <p>Pour rendre une phrase plus naturelle, essaie <strong>More natural</strong>. Pour saisir tes propres instructions, consulte <a href="/fr/guides/prompts-correction-reformulation-ollama/">les exemples de requêtes directes à Ollama</a>. Si tu travailles sans réseau, <a href="/fr/guides/verifier-correction-hors-ligne/">vérifie d’abord une correction hors ligne</a>.</p>
+      <h2 id="recorded-edit">Vérifier que la question reste ouverte</h2>
+      <dl class="sample"><dt>Brouillon</dt><dd><span class="test-line" lang="fr">Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.</span></dd><dt>Ollama</dt><dd><span class="test-line" lang="fr">Tu sais si Noah a déjà confirmé la salle B-12 ? Je n’ai toujours pas de nouvelles de sa part.</span></dd></dl>
+      <p>La réponse porte toujours sur la confirmation de la salle B-12 par Noah. Le modèle n’a pas répondu à la question à la place de Noah. Pour savoir si la salle est disponible, consulte le calendrier ou la personne responsable.</p>
+      <p class="byline">Premier essai · Ollama · Qwen3 4B Instruct · <a href="/fr/guides/prompts-correction-reformulation-ollama/#french-prompt">Voir la consigne française testée</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">

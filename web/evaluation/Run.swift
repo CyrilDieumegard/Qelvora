@@ -9,6 +9,7 @@ struct Example: Codable {
     let id: String
     let input: String
     let reference: String?
+    let mode: CorrectionMode?
     let translateTo: TranslationLanguage?
     var output: String?
     var issue: String?
@@ -29,7 +30,7 @@ struct Run {
                 if let target = item.translateTo {
                     items[i].output = try await engine.translate(text: item.input, model: model, targetLanguage: target)
                 } else {
-                    items[i].output = try await engine.correct(text: item.input, model: model, mode: .correction)
+                    items[i].output = try await engine.correct(text: item.input, model: model, mode: item.mode ?? .correction)
                 }
             } catch {
                 items[i].issue = error.localizedDescription

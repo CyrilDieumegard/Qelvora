@@ -57,7 +57,7 @@
       <p class="article-lead">Keep commands, paths and code outside the edit when possible. Correct the prose in Qelvora and compare identifiers literally before merging a change.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#separate-prose-from-literal-text">Separate prose from literal text</a></li><li><a href="#review-changes-in-your-editor">Review changes in your editor</a></li><li><a href="#when-text-comes-from-a-screenshot">When text comes from a screenshot</a></li><li><a href="#protect-negative-examples">Protect negative examples</a></li></ol>
+      <ol><li><a href="#separate-prose-from-literal-text">Separate prose from literal text</a></li><li><a href="#review-changes-in-your-editor">Review changes in your editor</a></li><li><a href="#when-text-comes-from-a-screenshot">When text comes from a screenshot</a></li><li><a href="#protect-negative-examples">Protect negative examples</a></li><li><a href="#recorded-edit">Check a command-line flag character by character</a></li></ol>
       </details>
 
       <h2 id="separate-prose-from-literal-text">Separate prose from literal text</h2>
@@ -71,6 +71,10 @@
       <h2 id="protect-negative-examples">Protect negative examples</h2>
       <p>In a bug report, a typo may be the entire point. If the interface displays “Conect”, quote that exact label and explain the intended “Connect” in a separate sentence. A spelling pass that fixes both makes the bug hard to reproduce.</p>
       <p>Keep a <a href="/blog/github-issues-release-notes-ai-writing/">reproduction and expected result</a> side by side. For a user-facing note, <a href="/blog/local-ai-for-release-notes-changelogs/">describe the fixed behavior</a> once it ships.</p>
+      <h2 id="recorded-edit">Check a command-line flag character by character</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">The --dry-run flag list the files in docs/en/ without writing anything to disk.</span></dd><dt><span lang="en">Correct</span></dt><dd><span class="test-line" lang="en">The --dry-run flag lists the files in docs/en/ without writing anything to disk.</span></dd></dl>
+      <p>All three editing modes gave the same first result here. The verb now agrees with “flag”, the option still begins with two hyphens and the path still ends in a slash. Keep the actual command outside the selection.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">

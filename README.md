@@ -47,6 +47,10 @@ For a worked example, see [24 English and French corrections with Qwen3 4B](http
 - Saving corrections is off by default. Enable **Settings → History** to keep up to 20 corrections on this Mac. Turning it off leaves earlier entries in place. You can remove them individually or clear the history.
 - Model downloads and Sparkle update checks use the network. The app has no DataFast telemetry. The public website measures visits and actions such as download clicks. Its interactive examples are recorded results.
 
+## Check the recorded examples
+
+[Compare 24 proofreading results](https://qelvora.app/blog/qwen3-4b-proofreading-test/) or [see what a rewrite can change](https://qelvora.app/blog/best-prompts-local-llm-text-correction/#editing-modes). The second experiment tracks names, dates and language changes in three editing modes. The [French guide](https://qelvora.app/fr/guides/prompts-correction-reformulation-ollama/#french-prompt) includes the direct Ollama prompt used for the follow-up. The [test inputs, scoring and reproduction instructions](web/evaluation/README.md) use fictional examples.
+
 ## Develop the Mac app
 
 Use a current Xcode with the macOS SDK. The app uses SwiftUI, AppKit, Vision and Sparkle. Open `Qelvora.xcodeproj` and select the `Qelvora` scheme, or run the scripts from the repository root.

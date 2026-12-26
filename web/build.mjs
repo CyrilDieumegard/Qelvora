@@ -66,6 +66,8 @@ Qelvora checks Ollama model details before sending text and rejects remote or un
 - [Qwen3 4B proofreading test](${origin+resultsPath(false)}): 24 corrections, four translations and a separate follow-up on four mixed-language messages, with original inputs and outputs.
 - [Résultats et méthode en français](${origin+resultsPath(true)}): Une phrase a changé de langue pendant la correction.
 - [Reproduction instructions](${repo}/tree/main/web/evaluation): Swift runner and scoring script.
+- [Ollama rewriting tests](${origin}/blog/best-prompts-local-llm-text-correction/#editing-modes): 24 drafts in two languages. Compare three writing modes for literal details and language changes. Two separate French follow-ups are included.
+- [Garder le français avec Ollama](${origin}/fr/guides/prompts-correction-reformulation-ollama/#french-prompt): Consigne testée, exemples relus et sorties en JSON.
 
 ## [Mac writing guides](${origin}/blog/)
 

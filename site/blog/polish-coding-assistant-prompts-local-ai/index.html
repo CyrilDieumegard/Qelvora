@@ -57,7 +57,7 @@
       <p class="article-lead">Turn a vague coding request into a reproducible case, a limit on what may change and a visible acceptance test. Keep paths and commands intact.</p>
       <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
       <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <ol><li><a href="#replace-a-broad-request-with-an-example">Replace a broad request with an example</a></li><li><a href="#edit-the-request-as-prose">Edit the request as prose</a></li><li><a href="#check-what-changed">Check what changed</a></li><li><a href="#try-the-request-against-an-actual-interface">Try the request against an actual interface</a></li></ol>
+      <ol><li><a href="#replace-a-broad-request-with-an-example">Replace a broad request with an example</a></li><li><a href="#edit-the-request-as-prose">Edit the request as prose</a></li><li><a href="#check-what-changed">Check what changed</a></li><li><a href="#try-the-request-against-an-actual-interface">Try the request against an actual interface</a></li><li><a href="#recorded-edit">Compare what is allowed to change</a></li></ol>
       </details>
 
       <h2 id="replace-a-broad-request-with-an-example">Replace a broad request with an example</h2>
@@ -75,6 +75,10 @@
       <h2 id="try-the-request-against-an-actual-interface">Try the request against an actual interface</h2>
       <p>Open the <a href="/blog/">Qelvora guides</a> and type <code>qwen3:4b-instruct</code>. The model guides should appear. Now add a made-up word, clear the filters and check that the full list returns. This gives the person implementing search a concrete sequence to verify.</p>
       <p>For a failed check, use the <a href="/blog/github-issues-release-notes-ai-writing/">issue format</a> to separate what happened from what should have happened.</p>
+      <h2 id="recorded-edit">Compare what is allowed to change</h2>
+      <dl class="sample"><dt>Draft</dt><dd><span class="test-line" lang="en">Could you please add a test for the empty state in ListView.swift? Please leave App.swift unchanged.</span></dd><dt><span lang="en">Shorter</span></dt><dd><span class="test-line" lang="en">Could you add a test for the empty state in ListView.swift? Leave App.swift unchanged.</span></dd></dl>
+      <p>The edit drops the repeated “please” and keeps the test target and the file that must stay untouched. Check the verb next to each file name as well. A request to edit both files would pass a name-only check.</p>
+      <p class="byline">First run · Qelvora 0.1.28 · Qwen3 4B Instruct · <a href="/blog/best-prompts-local-llm-text-correction/#editing-modes">Compare the modes on 24 drafts</a></p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">
@@ -90,7 +94,7 @@
         <h3>Related guides</h3>
         <a href="/blog/private-ai-writing-for-developers/">Proofread technical writing without changing identifiers</a>
         <a href="/blog/github-issues-release-notes-ai-writing/">Write a GitHub issue someone can reproduce</a>
-        <a href="/blog/best-prompts-local-llm-text-correction/">Ask for a small correction or a deliberate rewrite</a>
+        <a href="/blog/best-prompts-local-llm-text-correction/">Ollama prompts for proofreading and rewriting on Mac</a>
       </nav>
     </div>
   </aside>
