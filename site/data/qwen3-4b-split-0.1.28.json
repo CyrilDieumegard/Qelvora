@@ -1,0 +1,50 @@
+[
+  {
+    "id" : "mix1a",
+    "input" : "Les clés sont arrivé.",
+    "output" : "Les clés sont arrivées.",
+    "reference" : "Les clés sont arrivées."
+  },
+  {
+    "id" : "mix1b",
+    "input" : "Please check the door.",
+    "output" : "Please check the door.",
+    "reference" : "Please check the door."
+  },
+  {
+    "id" : "mix2a",
+    "input" : "Merci pour ton aide.",
+    "output" : "Merci pour ton aide.",
+    "reference" : "Merci pour ton aide."
+  },
+  {
+    "id" : "mix2b",
+    "input" : "The train leave at 6 pm.",
+    "output" : "The train leaves at 6 pm.",
+    "reference" : "The train leaves at 6 pm."
+  },
+  {
+    "id" : "mix3a",
+    "input" : "Les fichiers sont prêt.",
+    "output" : "Les fichiers sont prêts.",
+    "reference" : "Les fichiers sont prêts."
+  },
+  {
+    "id" : "mix3b",
+    "input" : "The link work now.",
+    "output" : "The link works now.",
+    "reference" : "The link works now."
+  },
+  {
+    "id" : "mix4a",
+    "input" : "Hello, Léa!",
+    "output" : "Hello, Léa!",
+    "reference" : "Hello, Léa!"
+  },
+  {
+    "id" : "mix4b",
+    "input" : "Je garde le ticket #204 ouvert.",
+    "output" : "Je garde le ticket #204 ouvert.",
+    "reference" : "Je garde le ticket #204 ouvert."
+  }
+]

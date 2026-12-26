@@ -31,14 +31,16 @@
       const start = translating ? corrected : draft;
       const end = translating ? translated : corrected;
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-      byId('source-title').textContent = translating ? 'Corrected' : 'Original';
-      byId('result-title').textContent = translating ? (source === 'fr' ? 'English' : 'French') : 'Corrected';
+      const correction = french ? 'Correction' : 'Corrected';
+      const targetName = source === 'fr' ? (french ? 'Anglais' : 'English') : (french ? 'Français' : 'French');
+      byId('source-title').textContent = translating ? correction : 'Original';
+      byId('result-title').textContent = translating ? targetName : correction;
       for (const [name, content] of [['source', start], ['result', end]]) {
         const target = byId(name + '-line');
         target.lang = content.lang || source;
         target.replaceChildren(...content.cloneNode(true).childNodes);
       }
-      document.querySelector('[data-copy="result"] span').textContent = 'Copy';
+      document.querySelector('[data-copy="result"] span').textContent = french ? 'Copier' : 'Copy';
       signal('example', { mode, source });
     }
     buttons.forEach(button => button.addEventListener('click', () => {
@@ -55,7 +57,7 @@
     let timer;
     button.addEventListener('click', async () => {
       const type = button.dataset.copy;
-      const value = type === 'mac' ? 'https://qelvora.app/#download' : byId(type + '-line').textContent;
+      const value = type === 'mac' ? (french ? 'https://qelvora.app/fr/#download' : 'https://qelvora.app/#download') : byId(type + '-line').textContent;
       try {
         await navigator.clipboard.writeText(value);
       } catch {
@@ -77,6 +79,17 @@
     });
   }
 
+  const memory = byId('memory');
+  if (memory) {
+    const choices = document.querySelectorAll('[data-memory]');
+    function pickModel() {
+      for (const choice of choices) choice.hidden = !!memory.value && choice.dataset.memory !== memory.value;
+    }
+    memory.addEventListener('change', pickModel);
+    window.addEventListener('pageshow', pickModel);
+    pickModel();
+  }
+
   const search = byId('guide-search');
   if (search) {
     // Filter in memory. Never include the text in a URL or an analytics goal.
@@ -85,11 +98,20 @@
       row, topics: normalize(row.textContent + ' ' + row.dataset.topics)
     }));
     const empty = byId('no-results');
+    const groups = Array.from(document.querySelectorAll('[data-group-filter]'));
+    let group = '';
+    for (const button of groups) {
+      button.addEventListener('click', () => {
+        group = button.dataset.groupFilter;
+        for (const other of groups) other.setAttribute('aria-pressed', String(other === button));
+        filterGuides();
+      });
+    }
     function filterGuides() {
       const terms = normalize(search.value).trim().split(/\s+/);
       let count = 0;
       for (const { row, topics } of rows) {
-        row.hidden = !terms.every(term => topics.includes(term));
+        row.hidden = (group && row.dataset.group !== group) || !terms.every(term => topics.includes(term));
         if (!row.hidden) count++;
       }
       empty.hidden = count !== 0;
@@ -99,6 +121,8 @@
     window.addEventListener('pageshow', filterGuides);
     empty.querySelector('button').addEventListener('click', () => {
       search.value = '';
+      group = '';
+      for (const button of groups) button.setAttribute('aria-pressed', String(button.dataset.groupFilter === ''));
       filterGuides();
       search.focus();
     });

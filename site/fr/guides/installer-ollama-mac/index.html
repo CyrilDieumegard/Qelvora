@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installer Ollama sur Mac pour corriger ses textes | Qelvora</title>
+  <meta name="description" content="Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#e6f4ff">
+  <link rel="canonical" href="https://qelvora.app/fr/guides/installer-ollama-mac/">
+  <link rel="alternate" hreflang="en" href="https://qelvora.app/blog/ollama-setup-writing-assistant-macos/">
+  <link rel="alternate" hreflang="fr" href="https://qelvora.app/fr/guides/installer-ollama-mac/">
+  <link rel="alternate" hreflang="x-default" href="https://qelvora.app/blog/ollama-setup-writing-assistant-macos/">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-26">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Qelvora">
+  <meta property="og:title" content="Installer Ollama sur Mac pour corriger ses textes | Qelvora">
+  <meta property="og:description" content="Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://qelvora.app/fr/guides/installer-ollama-mac/">
+  <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qelvora corrige une phrase en anglais sur Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Installer Ollama sur Mac pour corriger ses textes | Qelvora">
+  <meta name="twitter:description" content="Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.">
+  <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta name="twitter:image:alt" content="Qelvora corrige une phrase en anglais sur Mac">
+  <link rel="icon" href="/assets/feather.webp">
+  <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
+  <link rel="stylesheet" href="/styles.css?v=81a0f4729f">
+  <script src="/site.js?v=7f1510428d" defer></script>
+  <script src="/analytics.js?v=79477ba606" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/fr/guides/installer-ollama-mac/#article","headline":"Installer Ollama et Qelvora sur Mac","description":"Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.","url":"https://qelvora.app/fr/guides/installer-ollama-mac/","image":["https://qelvora.app/assets/qelvora-setup-download-0.1.28.png"],"datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Installation","mainEntityOfPage":"https://qelvora.app/fr/guides/installer-ollama-mac/","inLanguage":"fr","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/fr/guides/#guides","name":"Guides Qelvora","url":"https://qelvora.app/fr/guides/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://ollama.com/download/mac","https://ollama.com/library/qwen2.5:3b","https://ollama.com/library/qwen3:4b-instruct"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/fr/guides/installer-ollama-mac/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/fr/guides/"},{"@type":"ListItem","position":3,"name":"Installer Ollama et Qelvora sur Mac","item":"https://qelvora.app/fr/guides/installer-ollama-mac/"}]}]}</script>
+</head>
+<body class="article">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header" data-placement="nav">
+    <div class="container header-row">
+      <a class="brand" href="/fr/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Navigation principale">
+        <a href="/fr/#workflow">Utilisation</a>
+        <a href="/fr/#privacy">Confidentialité</a>
+        <a href="/fr/guides/" aria-current="location">Guides</a>
+        <a class="switch" href="/blog/ollama-setup-writing-assistant-macos/" lang="en" aria-label="EN · English">EN</a>
+      </nav>
+      <a class="setup-link" href="/fr/#download">Installer sur Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="container article-layout" tabindex="-1">
+    <article class="article-body" data-placement="article">
+      <a class="text-link back" href="/fr/guides/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Tous les guides</a>
+      <h1>Installer Ollama et Qelvora sur Mac</h1>
+      <p class="article-lead">Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.</p>
+      <p class="byline"><a href="https://github.com/CyrilDieumegard/Qelvora">Qelvora</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
+      <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ol><li><a href="#installation">Ouvrir les deux applications</a></li><li><a href="#choisir-le-modele-de-correction">Choisir le modèle de correction</a></li><li><a href="#faire-un-premier-essai">Faire un premier essai</a></li><li><a href="#si-la-liste-reste-vide">Si la liste reste vide</a></li></ol>
+      </details>
+
+      <h2 id="installation">Ouvrir les deux applications</h2>
+      <p>Vérifie dans le menu Pomme → À propos de ce Mac que tu utilises au moins macOS 14. Installe <a href="https://ollama.com/download/mac">Ollama pour Mac</a> et ouvre-le. Il exécute le modèle qui va relire ton texte.</p>
+      <p><a href="/fr/#download">Télécharge Qelvora</a>, ouvre le fichier DMG et glisse l’application dans Applications. Lance-la depuis ce dossier. Dans la barre des menus, clique sur la plume puis sur <strong>Start here</strong>. Utilise <strong>Refresh</strong> si Ollama vient de démarrer.</p>
+      <h2 id="choisir-le-modele-de-correction">Choisir le modèle de correction</h2>
+      <p>Si tu vois déjà un modèle de génération de texte installé, sélectionne-le. Sinon, clique sur <strong>Download model</strong>. Qelvora propose <a href="https://ollama.com/library/qwen2.5:3b">Qwen 2.5 3B</a> (environ 1,9 Go) en dessous de 16 Go de mémoire et <a href="https://ollama.com/library/qwen3:4b-instruct">Qwen3 4B Instruct</a> (environ 2,5 Go) à partir de 16 Go.</p>
+      <figure class="app-screen">
+        <a href="/assets/qelvora-setup-download-0.1.28.png"><img src="/assets/qelvora-setup-download-0.1.28.png" loading="lazy" decoding="async" alt="Start here propose le téléchargement de Qwen3 4B Instruct, environ 2,5 Go." width="920" height="690"><span class="sr-only"> · Agrandir la capture</span></a>
+        <figcaption>Qelvora 0.1.28 · All models and downloads donne accès aux autres modèles.</figcaption>
+      </figure>
+      <h2 id="faire-un-premier-essai">Faire un premier essai</h2>
+      <p>Quand <strong>Ready for writing</strong> apparaît, choisis Français puis <strong>Correct sample</strong>. Cet exemple reste hors de l’historique. Pour tester une autre phrase, ouvre <strong lang="en">Write or translate</strong>, saisis le brouillon et clique sur <strong>Correct</strong>.</p>
+      <dl class="sample"><dt>Brouillon</dt><dd>Les documents sont prêt pour lundi.</dd><dt>Référence</dt><dd>Les documents sont prêts pour lundi.</dd></dl>
+      <p>La proposition doit conserver le jour et accorder « prêts » avec « documents ». Tu peux laisser les autorisations Accessibilité et Enregistrement de l’écran désactivées tant que tu restes dans l’éditeur.</p>
+      <h2 id="si-la-liste-reste-vide">Si la liste reste vide</h2>
+      <p>Ouvre le Terminal et saisis <code>curl http://127.0.0.1:11434/api/tags</code>. Une liste vide indique qu’Ollama répond mais n’a rien à proposer. Si la connexion échoue, regarde les <a href="/fr/guides/ollama-ne-repond-pas-mac/">vérifications de connexion</a>.</p>
+    </article>
+    <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
+    <div class="rail-contents">
+      <svg class="icon icon-feather" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 12-12M5 19C3 12 12 2 21 2c1 3-2 8-5 10l-4 1 2 1c-2 3-6 5-9 5Z"/></svg>
+      <h2>Essayer Qelvora</h2>
+      <p>Gratuit dès macOS 14. Ollama et un modèle local sont nécessaires.</p>
+      <span class="download-action adaptive">
+    <a class="button download" href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer"><img src="/assets/logo-apple.svg" width="24" height="24" alt="">Télécharger pour Mac</a>
+    <button type="button" class="button transfer" data-copy="mac"><svg class="icon icon-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M14 5l1-1a4.24 4.24 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6 0M10 19l-1 1a4.24 4.24 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg><span>Copier le lien Mac</span></button>
+  </span>
+      <a class="text-link" href="#installation">Installation <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <nav class="related" data-placement="related" aria-label="À lire aussi">
+        <h3>À lire aussi</h3>
+        <a href="/fr/guides/modele-ollama-memoire-mac/">Quel modèle Ollama choisir pour ton Mac ?</a>
+        <a href="/fr/guides/ollama-ne-repond-pas-mac/">Ollama ne répond pas sur Mac, que vérifier ?</a>
+        <a href="/blog/correcteur-orthographique-local-llm/">Corriger un texte en français sur Mac</a>
+      </nav>
+    </div>
+  </aside>
+  </main>
+  <footer class="site-footer" data-placement="footer">
+    <div class="container footer-row">
+      <a class="brand" href="/fr/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <nav aria-label="Pied de page">
+        <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Signaler un problème <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/fr/guides/">Guides</a>
+        <a href="/blog/ollama-setup-writing-assistant-macos/" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="sr-only" role="status" id="announcement"></div>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copie manuelle</h2>
+      <p>Le navigateur bloque la copie automatique. Sélectionne le texte et copie-le.</p>
+      <textarea readonly aria-labelledby="copy-title" rows="3"></textarea>
+      <button class="button">Fermer</button>
+    </form>
+  </dialog>
+</body>
+</html>

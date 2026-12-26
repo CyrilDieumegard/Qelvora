@@ -1,17 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Correcteur orthographique local sur Mac avec Ollama | Qelvora</title>
-  <meta name="description" content="Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires.">
+  <title>Correcteur orthographique français sur Mac avec Ollama | Qelvora</title>
+  <meta name="description" content="Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e6f4ff">
   <link rel="canonical" href="https://qelvora.app/blog/correcteur-orthographique-local-llm/">
+  <link rel="alternate" hreflang="en" href="https://qelvora.app/blog/local-grammar-checker-macos/">
+  <link rel="alternate" hreflang="fr" href="https://qelvora.app/blog/correcteur-orthographique-local-llm/">
+  <link rel="alternate" hreflang="x-default" href="https://qelvora.app/blog/local-grammar-checker-macos/">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:published_time" content="2026-07-03">
+  <meta property="article:modified_time" content="2026-12-26">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Qelvora">
-  <meta property="og:title" content="Correcteur orthographique local sur Mac avec Ollama | Qelvora">
-  <meta property="og:description" content="Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires.">
+  <meta property="og:title" content="Correcteur orthographique français sur Mac avec Ollama | Qelvora">
+  <meta property="og:description" content="Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://qelvora.app/blog/correcteur-orthographique-local-llm/">
   <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
@@ -19,83 +25,93 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Qelvora corrige une phrase en anglais sur Mac">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Correcteur orthographique local sur Mac avec Ollama | Qelvora">
-  <meta name="twitter:description" content="Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires.">
+  <meta name="twitter:title" content="Correcteur orthographique français sur Mac avec Ollama | Qelvora">
+  <meta name="twitter:description" content="Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.">
   <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta name="twitter:image:alt" content="Qelvora corrige une phrase en anglais sur Mac">
   <link rel="icon" href="/assets/feather.webp">
   <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
-  <link rel="stylesheet" href="/styles.css?v=0.1.28">
-  <script src="/site.js?v=0.1.28" defer></script>
-  <script src="/analytics.js?v=0.1.28" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Corriger un texte en français sur Mac","description":"Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires.","image":"https://qelvora.app/assets/qelvora-preview.png","datePublished":"2026-07-03","dateModified":"2026-12-25","author":{"@type":"Person","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","name":"Qelvora","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"}},"mainEntityOfPage":"https://qelvora.app/blog/correcteur-orthographique-local-llm/","inLanguage":"fr","isPartOf":{"@type":"Blog","name":"Qelvora guides","url":"https://qelvora.app/blog/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Corriger un texte en français sur Mac","item":"https://qelvora.app/blog/correcteur-orthographique-local-llm/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css?v=81a0f4729f">
+  <script src="/site.js?v=7f1510428d" defer></script>
+  <script src="/analytics.js?v=79477ba606" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/blog/correcteur-orthographique-local-llm/#article","headline":"Corriger un texte en français sur Mac","description":"Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.","url":"https://qelvora.app/blog/correcteur-orthographique-local-llm/","image":["https://qelvora.app/assets/qelvora-translate-0.1.28.png"],"datePublished":"2026-07-03","dateModified":"2026-12-26","author":{"@type":"Person","@id":"https://qelvora.app/#developer","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Correction","mainEntityOfPage":"https://qelvora.app/blog/correcteur-orthographique-local-llm/","inLanguage":"fr","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/fr/guides/#guides","name":"Guides Qelvora","url":"https://qelvora.app/fr/guides/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://ollama.com/download/mac","https://ollama.com/library/qwen2.5:3b"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/blog/correcteur-orthographique-local-llm/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/fr/guides/"},{"@type":"ListItem","position":3,"name":"Corriger un texte en français sur Mac","item":"https://qelvora.app/blog/correcteur-orthographique-local-llm/"}]}]}</script>
 </head>
 <body class="article">
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="site-header" data-placement="nav">
     <div class="container header-row">
-      <a class="brand" href="/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <a class="brand" href="/fr/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
       <nav aria-label="Navigation principale">
-        <a href="/#workflow">Utilisation</a>
-        <a href="/#privacy">Confidentialité</a>
-        <a href="/blog/" aria-current="location">Guides</a>
+        <a href="/fr/#workflow">Utilisation</a>
+        <a href="/fr/#privacy">Confidentialité</a>
+        <a href="/fr/guides/" aria-current="location">Guides</a>
+        <a class="switch" href="/blog/local-grammar-checker-macos/" lang="en" aria-label="EN · English">EN</a>
       </nav>
-      <a class="setup-link" href="/#download">Installer sur Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a class="setup-link" href="/fr/#download">Installer sur Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
   </header>
   <main id="main" class="container article-layout" tabindex="-1">
     <article class="article-body" data-placement="article">
-      <a class="text-link back" href="/blog/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Tous les guides</a>
+      <a class="text-link back" href="/fr/guides/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Tous les guides</a>
       <h1>Corriger un texte en français sur Mac</h1>
-      <p class="article-lead">Essaie une correction en français avec un modèle installé sur ton Mac, puis vérifie les accords, le ton et les horaires.</p>
+      <p class="article-lead">Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.</p>
+      <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
+      <details class="contents"><summary>Dans ce guide <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ol><li><a href="#installation">Installer Qelvora et Ollama</a></li><li><a href="#verifier-ce-qui-change">Vérifier ce qui change</a></li><li><a href="#passer-du-francais-a-langlais">Passer du français à l’anglais</a></li><li><a href="#garder-la-main-sur-tes-messages">Garder la main sur tes messages</a></li><li><a href="#quand-separer-les-langues">Quand séparer les langues</a></li></ol>
+      </details>
 
       <h2 id="installation">Installer Qelvora et Ollama</h2>
-      <p>Sur macOS 14 ou une version plus récente, installe <a href="https://ollama.com/download/mac">Ollama pour Mac</a>, ouvre-le et laisse-le tourner. Puis <a href="/#download">télécharge Qelvora</a>, ouvre le DMG, glisse Qelvora dans Applications et lance-le depuis ce dossier.</p>
+      <p>Sur macOS 14 ou une version plus récente, installe <a href="https://ollama.com/download/mac">Ollama pour Mac</a>, ouvre-le et laisse-le tourner. Puis <a href="/fr/#download">télécharge Qelvora</a>, ouvre le DMG, glisse Qelvora dans Applications et lance-le depuis ce dossier.</p>
       <p>Clique sur la plume dans la barre des menus et ouvre <strong>Start here</strong>. Si Ollama reste introuvable, clique sur <strong>Refresh</strong>. Choisis un modèle local installé ou clique sur <strong>Download model</strong>. Une fois le modèle prêt, sélectionne Français et clique sur <strong>Correct sample</strong>. Cet essai reste hors de l’historique.</p>
       <p>Pour un téléchargement plus léger, <a href="https://ollama.com/library/qwen2.5:3b">Qwen 2.5 3B</a> (environ 1,9 Go) est disponible dans <strong>Settings → Model</strong>.</p>
-      <h2>Vérifier ce qui change</h2>
+      <h2 id="verifier-ce-qui-change">Vérifier ce qui change</h2>
       <p>Ouvre <strong>Write or translate</strong>, saisis la phrase et choisis <strong>Correct</strong>. Tu peux faire cet essai sans donner accès aux autres applications.</p>
       <dl class="sample"><dt>Brouillon</dt><dd>Je vous envoi les documents avant 14 h.</dd><dt>Correction</dt><dd>Je vous envoie les documents avant 14 h.</dd></dl>
       <p>Avec Qwen3 4B Instruct, Qelvora a ajouté le « e » du verbe envoyer. Le nom « envoi » existe aussi, par exemple dans « merci pour votre envoi ». Vérifie que le modèle conserve le vouvoiement et l’heure.</p>
-      <h2>Passer du français à l’anglais</h2>
+      <h2 id="passer-du-francais-a-langlais">Passer du français à l’anglais</h2>
       <p>Dans le résultat, choisis <strong>Translate → Translate corrected text → English</strong>. Pour cette phrase, le modèle a proposé <span lang="en">“I'm sending you the documents before 2 p.m.”</span> Le mot <span lang="en">“before”</span> conserve la nuance d’« avant ». Relis les dates, la négation et les engagements avant d’envoyer.</p>
       <p>Pour traduire directement le brouillon, choisis <strong>Translate original → English</strong> avant la correction.</p>
       <figure class="app-screen">
         <a href="/assets/qelvora-translate-0.1.28.png"><img src="/assets/qelvora-translate-0.1.28.png" loading="lazy" decoding="async" alt="Dans le panneau de traduction, la réunion de 2 pm devient une réunion à 14 heures." width="568" height="385"><span class="sr-only"> · Agrandir la capture</span></a>
         <figcaption>Qelvora 0.1.28 · Exemple en sens inverse, de l’anglais au français. Le bouton Correction permet de revenir au texte corrigé.</figcaption>
       </figure>
-      <h2>Garder la main sur tes messages</h2>
+      <h2 id="garder-la-main-sur-tes-messages">Garder la main sur tes messages</h2>
       <p>Par défaut, <strong>Correct selection</strong> lit le texte sélectionné via Accessibilité sans passer par le presse-papiers. Relis la correction avant de choisir <strong>Replace selection</strong> si le bouton est disponible.</p>
       <p>Si l’application masque la sélection, colle le texte dans <strong>Write or translate</strong> ou utilise <strong>Services → Correct with Qelvora</strong> si ce service est disponible. Tu peux aussi activer <strong>Settings → Capture → Allow temporary Copy</strong> pour essayer la commande Copier de l’application. Si cette copie réussit, colle toi-même le résultat après relecture. Un gestionnaire de presse-papiers peut conserver la copie temporaire.</p>
       <p>La capture d’écran se fait uniquement à ta demande. Copie le résultat après relecture. La sélection et la capture lancent une correction par défaut. Pour reformuler, saisis ou colle ton texte dans <strong>Write or translate</strong> et choisis le style.</p>
       <p>L’historique est désactivé par défaut. Dans <strong>Settings → History</strong>, tu peux conserver jusqu’à 20 corrections sur ce Mac. Les traductions et les exemples de démarrage sont exclus. Désactiver l’historique conserve les anciennes entrées. Tu peux les supprimer une par une ou choisir <strong>Clear history</strong>.</p>
       <p>Utilise un modèle téléchargé sur le Mac. Pour vérifier que la correction fonctionne hors ligne, coupe la connexion après l’installation et essaie une phrase sans données personnelles.</p>
+      <h2 id="quand-separer-les-langues">Quand séparer les langues</h2>
+      <p>Dans notre <a href="/fr/guides/test-correction-qwen3-4b/#bilingual">essai sur 24 textes</a>, Qwen3 a corrigé « Les clés sont arrivé » mais a aussi traduit la consigne anglaise qui suivait. Si ton destinataire doit lire les deux langues, sélectionne les passages séparément et compare-les à l’original.</p>
+      <p>Pour choisir ton premier téléchargement, <a href="/fr/guides/modele-ollama-memoire-mac/">indique la mémoire de ton Mac</a>. Pour corriger un message déjà rédigé dans une autre app, consulte <a href="/fr/guides/corriger-texte-selectionne-mac/">les options de sélection et de remplacement</a>.</p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Découvrir Qelvora">
     <div class="rail-contents">
       <svg class="icon icon-feather" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 12-12M5 19C3 12 12 2 21 2c1 3-2 8-5 10l-4 1 2 1c-2 3-6 5-9 5Z"/></svg>
       <h2>Essayer Qelvora</h2>
-      <p>Gratuit sur macOS 14 ou une version plus récente. Ollama et un modèle local sont nécessaires.</p>
+      <p>Gratuit dès macOS 14. Ollama et un modèle local sont nécessaires.</p>
       <span class="download-action adaptive">
     <a class="button download" href="https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg" rel="noopener noreferrer"><img src="/assets/logo-apple.svg" width="24" height="24" alt="">Télécharger pour Mac</a>
     <button type="button" class="button transfer" data-copy="mac"><svg class="icon icon-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M14 5l1-1a4.24 4.24 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6 0M10 19l-1 1a4.24 4.24 0 1 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></svg><span>Copier le lien Mac</span></button>
   </span>
       <a class="text-link" href="#installation">Installation <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       <nav class="related" data-placement="related" aria-label="À lire aussi">
-        <h3>À lire en anglais</h3>
-        <a href="/blog/local-spell-checker-french-english-macos/" lang="en">Proofread a bilingual message</a>
-        <a href="/blog/ollama-setup-writing-assistant-macos/" lang="en">Set up Ollama on macOS</a>
-        <a href="/blog/private-ai-writing-assistant-macos/" lang="en">What stays on your Mac with Qelvora?</a>
+        <h3>À lire aussi</h3>
+        <a href="/fr/guides/test-correction-qwen3-4b/">Qwen3 4B corrige-t-il sans traduire ?</a>
+        <a href="/fr/guides/correction-francais-anglais-mac/">Relire un message en français et en anglais</a>
+        <a href="/fr/guides/alternative-antidote-mac/">Antidote ou Qelvora pour corriger le français ?</a>
       </nav>
     </div>
   </aside>
   </main>
   <footer class="site-footer" data-placement="footer">
     <div class="container footer-row">
-      <a class="brand" href="/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
+      <a class="brand" href="/fr/" aria-label="Accueil Qelvora"><img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">Qelvora</a>
       <nav aria-label="Pied de page">
         <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Signaler un problème <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a href="/blog/" lang="en">English guides</a>
+        <a href="/fr/guides/">Guides</a>
+        <a href="/blog/local-grammar-checker-macos/" lang="en">English</a>
       </nav>
     </div>
   </footer>

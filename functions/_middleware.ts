@@ -6,7 +6,7 @@ export async function onRequest(context) {
   const redirect = pageRedirect(url, context.request.method);
   if (redirect) return redirect;
 
-  if (url.hostname === "qelvora.app" && context.request.method === "GET" && url.pathname !== "/appcast.xml") {
+  if (url.hostname === "qelvora.app" && context.request.method === "GET" && !["/appcast.xml", "/sitemap.xml", "/llms.txt"].includes(url.pathname)) {
     trackAICrawlerRequest(context.request, context, {
       websiteId: "dfid_W7eRzb8fvbMBhDLkI1X2d",
     });

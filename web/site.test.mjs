@@ -3,21 +3,24 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { articles, linkFor, searchTopics } from './articles.mjs';
+import { scoreFollowUp } from './evaluation/split.mjs';
 import { guides } from './guides.mjs';
 import { pageRedirect } from './page-redirect.mjs';
-import { release, dmg, origin } from './shell.mjs';
+import { release, dmg, origin, libraryFor, homeFor } from './shell.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const file = path => new URL(path.replace(/^\//,''),root);
 const read = path => readFileSync(file(path),'utf8');
-const paths = ['/', '/blog/', ...articles.map(linkFor)];
+const catalogs = [libraryFor(false),libraryFor(true)];
+const paths = ['/', '/fr/', ...catalogs, ...articles.map(linkFor)];
+const byPath = new Map(articles.map(g => [linkFor(g),g]));
 const pages = new Map(paths.map(path=>[path, read(path+'index.html')]));
 const home = pages.get('/');
 const ids = html => Array.from(html.matchAll(/\sid="([^"]+)"/g), m=>m[1]);
 
 test('Every article has a stable route, an entry in the index and a canonical URL', () => {
-  const directory = readdirSync(file('blog/'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
-  assert.deepEqual(directory.sort(),articles.map(g=>g.slug).sort());
+  const onDisk = readdirSync(root,{recursive:true}).filter(path=>path.endsWith('index.html')).map(path=>'/'+path.slice(0,-10));
+  assert.deepEqual(onDisk.sort(),[...paths].sort());
   const titles = new Set();
   const sitemap = read('sitemap.xml');
   assert.equal((sitemap.match(/<loc>/g)||[]).length,paths.length);
@@ -31,12 +34,13 @@ test('Every article has a stable route, an entry in the index and a canonical UR
     assert.doesNotMatch(html, /Keyword guide|Useful related searches|undefined|\[object Object\]/);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
     assert(graph.length>0,path);
-    if (path.startsWith('/blog/') && path !== '/blog/') {
-      assert(pages.get('/blog/').includes(`href="${path}"`),path);
+    if (byPath.has(path)) {
+      const guide = byPath.get(path);
+      assert(pages.get(libraryFor(guide.fr)).includes(`href="${path}"`),path);
       assert(read('llms.txt').includes(origin+path),path);
       assert.equal(graph[0].mainEntityOfPage,origin+path);
       assert(graph[0].datePublished <= graph[0].dateModified);
-      assert.equal(graph[0].inLanguage,path.includes('/correcteur-')?'fr':'en');
+      assert.equal(graph[0].inLanguage,guide.fr?'fr':'en');
     }
   }
   assert(read('404.html').includes('noindex,follow'));
@@ -54,7 +58,7 @@ test('Internal links, historical fragments, labels and local assets all exist', 
       const url = new URL(href, origin+path);
       assert.equal(url.protocol,'https:',href);
       if (url.origin !== origin) continue;
-      if (url.pathname.startsWith('/assets/') || /\.(css|js)$/.test(url.pathname)) {
+      if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/data/') || /\.(css|js)$/.test(url.pathname)) {
         assert(existsSync(file(url.pathname)),href);
         continue;
       }
@@ -99,7 +103,7 @@ test('Download links and structured data match the current public Sparkle releas
   assert(home.includes(`"softwareVersion":"${release.version}"`));
   for (const [path,html] of pages) {
     const targets = Array.from(html.matchAll(/href="([^"]+\.dmg)"/g),m=>m[1]);
-    if (path !== '/blog/') assert(targets.length > 0,path);
+    if (!catalogs.includes(path)) assert(targets.length > 0,path);
     assert(targets.every(target=>target===dmg),path);
     assert(!html.includes('datafa.st/js/script.js'), 'Tracking must be gated to production');
   }
@@ -122,10 +126,10 @@ function tracker(hostname = 'qelvora.app', referrer = '', webdriver = false, pat
   return { listeners, scripts, goals, click };
 }
 
-test('The www alias passes the original path and campaign to the canonical host', () => {
-  for (const method of ['GET', 'HEAD']) {
+test('The www and default Pages addresses preserve the original path and campaign', () => {
+  for (const alias of ['www.qelvora.app','qelvora.pages.dev']) for (const method of ['GET', 'HEAD']) {
     for (const path of ['/', '/blog/', '/blog/local-grammar-checker-macos/?utm_source=qa%20test&x=1&x=2', '//path/']) {
-      const response = pageRedirect(new URL('https://www.qelvora.app'+path),method);
+      const response = pageRedirect(new URL('https://'+alias+path),method);
       assert.equal(response.status,301);
       assert.equal(response.headers.get('Location'),origin+path);
     }
@@ -205,9 +209,9 @@ test('Guide search matches model tags and Mac controls without sending the query
     ['shortcut', guides.capture], ['Select screen area', guides.capture], ['⌥ Space', guides.capture],
     ['Correct selection', guides.capture], ['refresh', guides.connection], ['Intel', guides.hardware],
     ['francais', guides.french]
-  ]) assert(matches(query).includes(guide), query);
-  assert.equal(matches('Allow temporary Copy').includes(guides.capture), release.reviewBeforeReplace);
-  assert.equal(matches('Translate corrected text').includes(guides.translation), release.reviewBeforeReplace);
+  ]) assert(matches(query).some(g => g.slug === guide.slug), query);
+  assert.equal(matches('Allow temporary Copy').some(g=>g.key==='capture'&&!g.fr), release.reviewBeforeReplace);
+  assert.equal(matches('Translate corrected text').some(g=>g.key==='translation'&&!g.fr), release.reviewBeforeReplace);
   assert.equal(matches('no-such-guide').length,0);
   assert.equal(empty.hidden,false);
   reset.click();
@@ -219,7 +223,7 @@ test('Guides describe only controls available in this release', () => {
   const copy = articles.map(g => g.body).join(' ');
   for (const guide of [guides.setup, guides.french]) {
     const ollama = guide.body.indexOf('ollama.com/download/mac');
-    assert(ollama >= 0 && ollama < guide.body.indexOf('/#download'));
+    assert(ollama >= 0 && ollama < guide.body.indexOf(homeFor(guide.fr)+'#download'));
     assert.match(guide.body, /Refresh/);
   }
   if (release.reviewBeforeReplace) {
@@ -241,4 +245,136 @@ test('Guides describe only controls available in this release', () => {
     assert.match(guides.capture.body, /whole active field/);
     assert.match(guides.privacy.body, /automatically stores up to 20/);
   }
+});
+
+const metadata = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+const langOf = path => byPath.get(path)?.fr || path === '/fr/' || path === '/fr/guides/' ? 'fr' : 'en';
+const languageUrls = html => Object.fromEntries(Array.from(
+  html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g), ([,lang,href])=>[lang,href]
+));
+
+test('Each language pair is reciprocal, including the original French slug', () => {
+  assert.equal(articles.length, new Set(articles.map(g=>g.key)).size * 2);
+  const descriptions = new Set();
+  for (const [path,html] of pages) {
+    const lang = langOf(path);
+    const alternatives = languageUrls(html);
+    const partner = alternatives[lang==='fr'?'en':'fr'];
+    assert.deepEqual(Object.keys(alternatives).sort(),['en','fr','x-default']);
+    assert.equal(alternatives[lang],origin+path,path);
+    assert.equal(alternatives['x-default'],alternatives.en);
+    assert.equal(new URL(partner).origin,origin);
+    assert.notEqual(alternatives.fr,alternatives.en);
+    const other = new URL(partner).pathname;
+    assert.deepEqual(languageUrls(pages.get(other)),alternatives,path);
+    assert.equal(byPath.get(path)?.key,byPath.get(other)?.key,path);
+    assert(html.includes(`<html lang="${lang}">`),path);
+    assert(html.includes(`<a class="switch" href="${other}"`),path);
+    assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+    assert(html.includes(`<meta property="og:url" content="${origin+path}">`));
+    assert(html.includes('content="index,follow,max-image-preview:large"'));
+    assert.equal((html.match(/name="description"/g)||[]).length,1,path);
+    const description = html.match(/name="description" content="([^"]+)"/)[1];
+    assert(!descriptions.has(description),path);
+    descriptions.add(description);
+    assert(html.includes(`<meta property="og:description" content="${description}">`));
+    assert(html.includes(`<meta name="twitter:description" content="${description}">`));
+  }
+  assert.equal(languageUrls(pages.get('/blog/local-grammar-checker-macos/')).fr,
+    origin+'/blog/correcteur-orthographique-local-llm/');
+  assert.doesNotMatch(read('404.html'),/hreflang|rel="canonical"|analytics\.js/);
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/qelvora\.app\/sitemap\.xml/);
+  assert.doesNotMatch(read('robots.txt'),/^Disallow:\s*\//mi);
+});
+
+test('All pages are at most two ordinary links from either home page without JavaScript', () => {
+  const links = new Map();
+  for(const [path,html] of pages) {
+    const targets = new Set();
+    for(const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)){
+      const url = new URL(href,origin+path);
+      if (url.origin===origin && pages.has(url.pathname)) targets.add(url.pathname);
+    }
+    links.set(path,targets);
+    if(byPath.has(path)){
+      const related = byPath.get(path).related;
+      assert.equal(new Set(related).size, related.length,path);
+      assert(!related.includes(byPath.get(path).key),path);
+      assert(related.length>=2,path);
+    }
+  }
+  for(const start of ['/','/fr/']){
+    const reached=new Set([start]);
+    for(let depth=0;depth<2;depth++){
+      for(const path of [...reached]) for(const child of links.get(path)) reached.add(child);
+    }
+    assert.deepEqual([...reached].sort(),[...paths].sort(),start);
+  }
+});
+
+test('Sitemap dates, bylines, schema and guide lists match the delivered pages', () => {
+  const entries=Array.from(read('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g));
+  const dates=new Map(entries.map(([,url,date])=>[new URL(url).pathname,date]));
+  assert.deepEqual([...dates.keys()].sort(),[...paths].sort());
+  for (const [path,html] of pages) {
+    const graph=metadata(html);
+    assert.doesNotMatch(JSON.stringify(graph),/aggregateRating|"review"|"FAQPage"/);
+    assert.match(dates.get(path),/^\d{4}-\d{2}-\d{2}$/);
+    const article=byPath.get(path);
+    if(article) {
+      const [post,crumbs]=graph;
+      assert.equal(post.headline,article.title);
+      assert.equal(post.description,article.lead);
+      assert.equal(post.dateModified,dates.get(path));
+      assert(html.includes(`<time datetime="${post.dateModified}">`));
+      assert(html.includes(`>${post.author.name}</a> · `),path);
+      assert.equal(crumbs.itemListElement.at(-1).item,origin+path);
+      assert.equal(crumbs.itemListElement[1].item,origin+libraryFor(article.fr));
+      for(const source of post.citation||[]) assert(html.includes(`href="${source}"`),source);
+      for(const resource of post.hasPart?.distribution||[]) {
+        const local = new URL(resource.contentUrl).pathname;
+        assert(existsSync(file(local)),local);
+        assert(html.includes(`href="${local}" download`),local);
+      }
+    } else if(catalogs.includes(path)){
+      const list=graph[0].mainEntity;
+      const expected=articles.filter(g=>g.fr===(langOf(path)==='fr')).map(g=>origin+linkFor(g));
+      assert.equal(list.numberOfItems,expected.length);
+      assert.deepEqual(list.itemListElement.map(e=>e.url).sort(),expected.sort());
+      assert.equal((html.match(/<li data-group=/g)||[]).length,expected.length);
+    } else {
+      const app=graph.find(g=>g['@type']==='SoftwareApplication');
+      assert.equal(app.offers.price,'0');
+      assert.equal(app.downloadUrl,dmg);
+      assert.equal(app.softwareVersion,release.version);
+      assert(html.includes(release.sha256));
+      for(const shot of app.screenshot) assert(existsSync(file(new URL(shot).pathname)),shot);
+    }
+  }
+});
+
+test('The recorded edits and the post-hoc language split match the published method', () => {
+  const rows = JSON.parse(read('data/qwen3-4b-qelvora-0.1.28.json'));
+  const cases = JSON.parse(readFileSync(new URL('evaluation/cases.json',import.meta.url)));
+  assert.deepEqual(rows.map(({output,...item})=>item),cases);
+  assert.equal(new Set(rows.map(row=>row.id)).size,28);
+  const edits=rows.filter(r=>!r.translateTo);
+  assert.equal(edits.length,24);
+  assert.equal(edits.filter(r=>r.reference===r.input).length,5);
+  assert.equal(edits.filter(r=>r.reference===r.output).length,20);
+  assert.equal(edits.filter(r=>r.id.startsWith('mix') && r.reference===r.output).length,3);
+  assert.deepEqual(scoreFollowUp(JSON.parse(read('data/qwen3-4b-split-0.1.28.json'))), {exact:8,rejoined:4});
+});
+
+test('French guide referrals survive setup without including searches or fragments', () => {
+  const path='/fr/guides/installer-ollama-mac/';
+  const guide=tracker('qelvora.app','',false,path);
+  guide.click('/fr/#download');
+  guide.click('/fr/guides/modele-ollama-memoire-mac/?s=secret');
+  assert.deepEqual(guide.goals.map(g=>g.name),['setup_opened','blog_article_clicked']);
+  const setup=tracker('qelvora.app',origin+path+'?search=secret#private',false,'/fr/');
+  setup.click(dmg);
+  assert.equal(setup.goals[0].previous_guide,path);
+  assert.equal(setup.goals[0].page_path,'/fr/');
+  assert(!JSON.stringify([guide.goals,setup.goals]).match(/secret|private/));
 });

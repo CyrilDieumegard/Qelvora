@@ -1,17 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local AI translation and privacy on Mac | Qelvora</title>
-  <meta name="description" content="The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted.">
+  <title>What stays on your Mac during local translation? | Qelvora</title>
+  <meta name="description" content="Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e6f4ff">
   <link rel="canonical" href="https://qelvora.app/blog/local-ai-translation-privacy-guide/">
+  <link rel="alternate" hreflang="en" href="https://qelvora.app/blog/local-ai-translation-privacy-guide/">
+  <link rel="alternate" hreflang="fr" href="https://qelvora.app/fr/guides/traduction-locale-confidentialite/">
+  <link rel="alternate" hreflang="x-default" href="https://qelvora.app/blog/local-ai-translation-privacy-guide/">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="article:published_time" content="2026-07-03">
+  <meta property="article:modified_time" content="2026-12-26">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Qelvora">
-  <meta property="og:title" content="Local AI translation and privacy on Mac | Qelvora">
-  <meta property="og:description" content="The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted.">
+  <meta property="og:title" content="What stays on your Mac during local translation? | Qelvora">
+  <meta property="og:description" content="Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://qelvora.app/blog/local-ai-translation-privacy-guide/">
   <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
@@ -19,15 +25,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Local AI translation and privacy on Mac | Qelvora">
-  <meta name="twitter:description" content="The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted.">
+  <meta name="twitter:title" content="What stays on your Mac during local translation? | Qelvora">
+  <meta name="twitter:description" content="Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.">
   <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta name="twitter:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <link rel="icon" href="/assets/feather.webp">
   <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
-  <link rel="stylesheet" href="/styles.css?v=0.1.28">
-  <script src="/site.js?v=0.1.28" defer></script>
-  <script src="/analytics.js?v=0.1.28" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Keep a translation local from draft to paste","description":"The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted.","image":"https://qelvora.app/assets/qelvora-preview.png","datePublished":"2026-07-03","dateModified":"2026-12-25","author":{"@type":"Person","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","name":"Qelvora","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"}},"mainEntityOfPage":"https://qelvora.app/blog/local-ai-translation-privacy-guide/","inLanguage":"en","isPartOf":{"@type":"Blog","name":"Qelvora guides","url":"https://qelvora.app/blog/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Keep a translation local from draft to paste","item":"https://qelvora.app/blog/local-ai-translation-privacy-guide/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css?v=81a0f4729f">
+  <script src="/site.js?v=7f1510428d" defer></script>
+  <script src="/analytics.js?v=79477ba606" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/blog/local-ai-translation-privacy-guide/#article","headline":"Keep a translation local from draft to paste","description":"Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.","url":"https://qelvora.app/blog/local-ai-translation-privacy-guide/","image":["https://qelvora.app/assets/qelvora-preview.png"],"datePublished":"2026-07-03","dateModified":"2026-12-26","author":{"@type":"Person","@id":"https://qelvora.app/#developer","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Privacy","mainEntityOfPage":"https://qelvora.app/blog/local-ai-translation-privacy-guide/","inLanguage":"en","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/blog/#guides","name":"Qelvora guides","url":"https://qelvora.app/blog/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://docs.ollama.com/cloud"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/blog/local-ai-translation-privacy-guide/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Keep a translation local from draft to paste","item":"https://qelvora.app/blog/local-ai-translation-privacy-guide/"}]}]}</script>
 </head>
 <body class="article">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +45,7 @@
         <a href="/#workflow">How it works</a>
         <a href="/#privacy">Privacy</a>
         <a href="/blog/" aria-current="location">Guides</a>
+        <a class="switch" href="/fr/guides/traduction-locale-confidentialite/" lang="fr" aria-label="FR · Français">FR</a>
       </nav>
       <a class="setup-link" href="/#download">Set up on Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
@@ -46,18 +54,25 @@
     <article class="article-body" data-placement="article">
       <a class="text-link back" href="/blog/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>All guides</a>
       <h1>Keep a translation local from draft to paste</h1>
-      <p class="article-lead">The model is one part of a translation workflow. Check what you select, what gets saved and where the answer is pasted.</p>
+      <p class="article-lead">Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.</p>
+      <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
+      <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ol><li><a href="#limit-the-input-to-the-question">Limit the input to the question</a></li><li><a href="#choose-the-model-deliberately">Choose the model deliberately</a></li><li><a href="#check-the-copies-left-behind">Check the copies left behind</a></li><li><a href="#what-if-the-source-is-an-image">What if the source is an image?</a></li></ol>
+      </details>
 
-      <h2>Limit the input to the question</h2>
+      <h2 id="limit-the-input-to-the-question">Limit the input to the question</h2>
       <p>If a customer asks for an updated delivery time, you may only need the question and the product name. Leave the address, tracking number and earlier replies out of your translation draft.</p>
       <dl class="sample"><dt>Draft</dt><dd>Could you confirm delivery to [CITY] before [DATE]?</dd><dt>Possible wording</dt><dd><span lang="fr">Pourriez-vous confirmer la livraison à [CITY] avant le [DATE] ?</span></dd></dl>
       <p>Replace identifying details with clear markers before you begin. Check that none were lost or translated. Restore their values only in the final message.</p>
-      <h2>Choose the model deliberately</h2>
+      <h2 id="choose-the-model-deliberately">Choose the model deliberately</h2>
       <p>Use a downloaded text model with Ollama. A <a href="https://docs.ollama.com/cloud">cloud model</a> can be accessible through a local Ollama app. Qelvora blocks models it identifies as remote or cannot verify. In Write or translate, choose <strong>Translate original</strong> to translate the draft directly.</p>
-      <h2>Check the copies left behind</h2>
+      <h2 id="check-the-copies-left-behind">Check the copies left behind</h2>
       <p>Translations are excluded from Qelvora history. If you correct first, that correction can be saved when history is on. History is off by default. In Settings → History, you can save the last 20 corrections on this Mac. Turning it off leaves earlier entries in place. Remove them individually or choose Clear history.</p>
       <p>Correct selection reads via Accessibility without the clipboard by default. Leave <a href="/blog/macos-text-correction-workflow-any-app/">Allow temporary Copy</a> off for sensitive text. If a clipboard manager records copied translations, it may hold a second copy. Check whether the destination editor syncs drafts automatically before pasting anything private.</p>
       <p>For an important message, ask someone fluent in both languages to review a version with the personal details removed.</p>
+      <h2 id="what-if-the-source-is-an-image">What if the source is an image?</h2>
+      <p>Choose <a href="/blog/translate-screenshot-mac-offline/">Translate original → Screen area</a> and draw around just the question. A name in a sidebar or the start of the next message can be included if it falls inside the rectangle. Compare the recognized text with the source before copying the translation.</p>
+      <p>To avoid temporary copies when a source app hides the selection, type the anonymized sentence directly in the editor. Review <a href="/blog/private-ai-writing-assistant-macos/">what the Mac app stores</a> before working on a shared computer.</p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">
@@ -71,9 +86,9 @@
       <a class="text-link" href="/#download">Setup guide <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       <nav class="related" data-placement="related" aria-label="Related guides">
         <h3>Related guides</h3>
-        <a href="/blog/local-ai-translation-macos/" lang="en">Translate a message without losing the tone</a>
-        <a href="/blog/private-ai-writing-assistant-macos/" lang="en">What stays on your Mac with Qelvora?</a>
-        <a href="/blog/macos-ai-text-correction-without-cloud/" lang="en">Check that proofreading works offline</a>
+        <a href="/blog/local-ai-translation-macos/">Translate a message offline on Mac with Ollama</a>
+        <a href="/blog/private-ai-writing-assistant-macos/">What stays on your Mac with Qelvora?</a>
+        <a href="/blog/translate-screenshot-mac-offline/">Translate text in a screenshot on Mac</a>
       </nav>
     </div>
   </aside>
@@ -84,7 +99,8 @@
       <nav aria-label="Footer">
         <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Report an issue <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a href="/blog/correcteur-orthographique-local-llm/" lang="fr">Français</a>
+        <a href="/blog/">Guides</a>
+        <a href="/fr/guides/traduction-locale-confidentialite/" lang="fr">Français</a>
       </nav>
     </div>
   </footer>

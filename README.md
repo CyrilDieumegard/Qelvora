@@ -8,7 +8,7 @@
   <a href="https://qelvora.app/#download">Install on Mac</a> ·
   <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">Release notes</a> ·
   <a href="https://qelvora.app/blog/">Writing guides</a> ·
-  <a href="https://qelvora.app/blog/correcteur-orthographique-local-llm/" lang="fr">Guide en français</a>
+  <a href="https://qelvora.app/fr/" lang="fr">Qelvora en français</a>
 </p>
 
 Qelvora is a free, open-source macOS menu bar app. Write in the editor, highlight a sentence in another app or draw a rectangle around words on the screen. Qelvora uses a downloaded [Ollama](https://ollama.com/) model and shows the changes before you copy the result or replace a selection.
@@ -38,6 +38,8 @@ If the model list is empty, check that Ollama is running on this Mac and choose 
 
 Models can miss errors or change meaning. Qelvora flags some changes to numbers and links. Always read the result, especially names, dates, negations and commitments.
 
+For a worked example, see [24 English and French corrections with Qwen3 4B](https://qelvora.app/blog/qwen3-4b-proofreading-test/) or [les résultats en français](https://qelvora.app/fr/guides/test-correction-qwen3-4b/). The [reproduction instructions](web/evaluation/) include the case where a correction changed languages and the follow-up that separated the sentences.
+
 ## Privacy and permissions
 
 - The editor and translations work without access to other apps. Qelvora checks model metadata and sends writing requests to Ollama at `127.0.0.1:11434`. Use a local installation and a model you trust. Remote and embedding-only models are rejected.
@@ -60,7 +62,7 @@ The preview has its own bundle identifier. It skips update checks and Services r
 
 ## Edit the website
 
-Use Node.js 22 or newer, npm and Python 3. Edit `web/home.mjs`, `web/guides.mjs` and the shared templates in `web/`. The styles and browser scripts live in `site/`. Commit the generated pages with their source.
+Use Node.js 22 or newer, npm and Python 3. Edit `web/home.mjs`, `web/guides.mjs`, `web/fr-guides.mjs` and `web/field-guides.mjs`. Each guide key needs both language versions. Preserve existing paths and update editorial dates only for substantial changes. The styles and browser scripts live in `site/`. Commit the generated pages with their source.
 
 ```sh
 npm ci
@@ -69,7 +71,7 @@ npm run check:site
 npm run preview
 ```
 
-Open [localhost](http://127.0.0.1:8787/). Tracking is disabled on local and branch previews. The website checks cover routes, links, metadata, screenshots, download URLs and analytics behavior.
+Open [localhost](http://127.0.0.1:8787/). Tracking is disabled on local and branch previews. The website checks cover routes, language pairs, links, metadata, screenshots, recorded examples, download URLs and analytics behavior. Once the corresponding build is deployed, `npm run check:public` verifies production pages, linked assets, redirects, the sitemap and the update feed.
 
 ## Publish a release
 

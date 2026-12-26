@@ -5,6 +5,7 @@
     "preview": "python3 -m http.server 8787 --bind 127.0.0.1 --directory site",
     "build:site": "node web/build.mjs",
     "check:site": "node web/build.mjs --check && node --test web/site.test.mjs",
+    "check:public": "node web/check-public.mjs",
     "deploy": "npm run check:site && wrangler pages deploy site --project-name qelvora",
     "check:release": "node web/check-release.mjs"
   },

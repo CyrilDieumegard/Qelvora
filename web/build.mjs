@@ -2,17 +2,22 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { origin, release, dmg, repo, updated, escapeHTML } from './shell.mjs';
+import { origin, release, repo, updated, escapeHTML, homeFor, libraryFor } from './shell.mjs';
+import { resultsPath } from './content.mjs';
 import { home } from './home.mjs';
 import { article, articles, linkFor, library, notFound } from './articles.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const check = process.argv.includes('--check');
-const pages = new Map([['/',home()], ['/blog/',library()]]);
-for (const guide of articles) {
-  const path = linkFor(guide);
-  if (pages.has(path)) throw new Error('Duplicate guide: ' + path);
-  pages.set(path,article(guide));
+const pages = new Map();
+function register(path,html,modified) {
+  if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path) || pages.has(path)) throw new Error('Invalid or duplicate path '+path);
+  pages.set(path,{html,modified});
+}
+for (const fr of [false,true]) {
+  register(homeFor(fr),home(fr),updated);
+  register(libraryFor(fr),library(fr),updated);
+  for (const g of articles.filter(a=>a.fr===fr)) register(linkFor(g),article(g),g.modified);
 }
 
 function save(path,text) {
@@ -26,28 +31,47 @@ function save(path,text) {
   }
 }
 
-for (const [path,html] of pages) save(path+'index.html', html);
+for (const [path,{html}] of pages) save(path+'index.html', html);
 save('/404.html',notFound());
 save('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...pages.keys()].map(path=>`  <url><loc>${escapeHTML(origin+path)}</loc><lastmod>${updated}</lastmod></url>`).join('\n')}
+${[...pages].map(([path,{modified}])=>`  <url><loc>${escapeHTML(origin+path)}</loc><lastmod>${modified}</lastmod></url>`).join('\n')}
 </urlset>`);
-save('/llms.txt',`# Qelvora
 
-> Qelvora is a free, open-source macOS menu bar app for correcting, rewriting and translating text. It uses Ollama and a downloaded text generation model. It can recognize words inside a rectangular screen area with macOS OCR.
+const readingList = fr => articles.filter(g=>g.fr===fr)
+  .map(g=>`- [${g.title}](${origin+linkFor(g)}): ${g.lead}`).join('\n');
+save('/llms.txt',`# Qelvora for Mac
 
-## Installation and requirements
+> Qelvora is a free, open-source macOS menu bar app by Cyril Dieumegard. It checks spelling and grammar, rewrites drafts and translates text on demand with a downloaded Ollama model. Its official site is qelvora.app.
 
-- [Qelvora for macOS 14 and later](${origin}/#download)
-- [Release ${release.version} for Apple silicon and Intel](${dmg})
-- [Swift source, MIT license](${repo})
-- [Ollama for Mac](https://ollama.com/download/mac)
+## Product and installation
 
-The editor works without Accessibility or Screen Recording permission. Select screen area uses Screen Recording and produces a result to copy. ${release.reviewBeforeReplace ? 'Correct selection reads via Accessibility without the clipboard by default. For hidden selections, paste manually, use Services → Correct with Qelvora or enable Settings → Capture → Allow temporary Copy to try the app’s Copy command. Screen capture runs only on request. Selections and screen areas default to correction. Review before replacing an editable selection. Use Write or translate for other writing modes. History is off by default. Enabling it saves up to 20 corrections locally, excluding translations and setup samples. Disabling it preserves earlier entries. Qelvora checks model metadata and rejects remote or unverifiable models.' : 'In version 0.1.27, Correct selection can use the clipboard, replace editable text automatically and fall back to the focused field. Use Write to review a draft first. Up to 20 corrections are stored locally. Choose a downloaded model to avoid remote inference.'}
+- [Qelvora for Mac](${origin}/): Current version ${release.version} for macOS 14 or later on Apple silicon and Intel.
+- [Qelvora en français](${origin}/fr/): Correction, reformulation et traduction locales sur Mac.
+- [Install and verify](${origin}/#download): Signed DMG, checksum and setup steps.
+- [Release notes](${repo}/releases/tag/v${release.version}): Official files for this version.
+- [Swift source code and MIT license](${repo}): The Mac application and website.
+- [Ollama requirements](https://docs.ollama.com/macos): A separate local service and model are required.
 
-Translation targets are English, French, Spanish, German, Italian, Chinese and Japanese. Results depend on the selected model. The website shows recorded examples, with no browser-based text submission.
+## How the current version works
 
-## Writing guides
+The editor does not require capture permissions. Correct selection uses Accessibility and shows a proposed correction. Replace selection is offered when Qelvora can verify the original selection. The separate macOS Service Replace with Qelvora explicitly requests a direct edit. Temporary Copy is off by default. Screen Recording permits a user-requested rectangle with macOS text recognition. Screen results are for review and copying.
 
-${articles.map(guide=>`- [${guide.title}](${origin+linkFor(guide)})`).join('\n')}`);
+Translation targets are English, French, Spanish, German, Italian, Chinese and Japanese. Quality depends on the model. Correction history is optional and off by default. Up to 20 corrections can be saved locally. Disabling history leaves previous entries in place. Translations and setup samples are excluded.
+
+Qelvora checks Ollama model details before sending text and rejects remote or unverifiable models. Local edits can run offline after setup. Downloads and update checks use the network. The site measures visits and actions such as download clicks. The examples are recorded. The website does not submit user drafts.
+
+## Recorded examples
+
+- [Qwen3 4B proofreading test](${origin+resultsPath(false)}): 24 corrections, four translations and a separate follow-up on four mixed-language messages, with original inputs and outputs.
+- [Résultats et méthode en français](${origin+resultsPath(true)}): Une phrase a changé de langue pendant la correction.
+- [Reproduction instructions](${repo}/tree/main/web/evaluation): Swift runner and scoring script.
+
+## [Mac writing guides](${origin}/blog/)
+
+${readingList(false)}
+
+## [Guides en français](${origin}/fr/guides/)
+
+${readingList(true)}`);
 console.log((check ? 'Verified ' : 'Generated ') + pages.size + ' indexable pages, 404, sitemap and llms.txt.');

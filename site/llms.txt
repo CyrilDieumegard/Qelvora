@@ -1,48 +1,104 @@
-# Qelvora
+# Qelvora for Mac
 
-> Qelvora is a free, open-source macOS menu bar app for correcting, rewriting and translating text. It uses Ollama and a downloaded text generation model. It can recognize words inside a rectangular screen area with macOS OCR.
+> Qelvora is a free, open-source macOS menu bar app by Cyril Dieumegard. It checks spelling and grammar, rewrites drafts and translates text on demand with a downloaded Ollama model. Its official site is qelvora.app.
 
-## Installation and requirements
+## Product and installation
 
-- [Qelvora for macOS 14 and later](https://qelvora.app/#download)
-- [Release 0.1.28 for Apple silicon and Intel](https://github.com/CyrilDieumegard/Qelvora/releases/download/v0.1.28/Qelvora-0.1.28.dmg)
-- [Swift source, MIT license](https://github.com/CyrilDieumegard/Qelvora)
-- [Ollama for Mac](https://ollama.com/download/mac)
+- [Qelvora for Mac](https://qelvora.app/): Current version 0.1.28 for macOS 14 or later on Apple silicon and Intel.
+- [Qelvora en français](https://qelvora.app/fr/): Correction, reformulation et traduction locales sur Mac.
+- [Install and verify](https://qelvora.app/#download): Signed DMG, checksum and setup steps.
+- [Release notes](https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28): Official files for this version.
+- [Swift source code and MIT license](https://github.com/CyrilDieumegard/Qelvora): The Mac application and website.
+- [Ollama requirements](https://docs.ollama.com/macos): A separate local service and model are required.
 
-The editor works without Accessibility or Screen Recording permission. Select screen area uses Screen Recording and produces a result to copy. Correct selection reads via Accessibility without the clipboard by default. For hidden selections, paste manually, use Services → Correct with Qelvora or enable Settings → Capture → Allow temporary Copy to try the app’s Copy command. Screen capture runs only on request. Selections and screen areas default to correction. Review before replacing an editable selection. Use Write or translate for other writing modes. History is off by default. Enabling it saves up to 20 corrections locally, excluding translations and setup samples. Disabling it preserves earlier entries. Qelvora checks model metadata and rejects remote or unverifiable models.
+## How the current version works
 
-Translation targets are English, French, Spanish, German, Italian, Chinese and Japanese. Results depend on the selected model. The website shows recorded examples, with no browser-based text submission.
+The editor does not require capture permissions. Correct selection uses Accessibility and shows a proposed correction. Replace selection is offered when Qelvora can verify the original selection. The separate macOS Service Replace with Qelvora explicitly requests a direct edit. Temporary Copy is off by default. Screen Recording permits a user-requested rectangle with macOS text recognition. Screen results are for review and copying.
 
-## Writing guides
+Translation targets are English, French, Spanish, German, Italian, Chinese and Japanese. Quality depends on the model. Correction history is optional and off by default. Up to 20 corrections can be saved locally. Disabling history leaves previous entries in place. Translations and setup samples are excluded.
 
-- [Choosing a local model for writing](https://qelvora.app/blog/best-local-llms-for-writing/)
-- [A grammar checker that runs on your Mac](https://qelvora.app/blog/local-grammar-checker-macos/)
-- [Check spelling in context on a Mac](https://qelvora.app/blog/local-spell-checker-llm-mac/)
-- [Set up Ollama on macOS](https://qelvora.app/blog/ollama-setup-writing-assistant-macos/)
-- [Corriger un texte en français sur Mac](https://qelvora.app/blog/correcteur-orthographique-local-llm/)
-- [Translate a message without losing the tone](https://qelvora.app/blog/local-ai-translation-macos/)
-- [What stays on your Mac with Qelvora?](https://qelvora.app/blog/private-ai-writing-assistant-macos/)
-- [Compare Qwen, Gemma and DeepSeek on your drafts](https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/)
-- [Pick an Ollama model that fits your Mac](https://qelvora.app/blog/best-ollama-models-for-mac-writing/)
-- [Find out why Ollama isn’t correcting text](https://qelvora.app/blog/local-ollama-text-correction/)
-- [Ask for a small correction or a deliberate rewrite](https://qelvora.app/blog/best-prompts-local-llm-text-correction/)
-- [Proofread a bilingual message](https://qelvora.app/blog/local-spell-checker-french-english-macos/)
-- [Keep a translation local from draft to paste](https://qelvora.app/blog/local-ai-translation-privacy-guide/)
-- [Choose how to capture text from a Mac app](https://qelvora.app/blog/macos-text-correction-workflow-any-app/)
-- [Proofread Discord text on your Mac](https://qelvora.app/blog/local-discord-spell-checker-macos/)
-- [Find Qelvora in the Mac menu bar](https://qelvora.app/blog/macos-ai-writing-menu-bar-app/)
-- [Check that proofreading works offline](https://qelvora.app/blog/macos-ai-text-correction-without-cloud/)
-- [Before you proofread a confidential draft](https://qelvora.app/blog/local-ai-writing-security-checklist/)
-- [Edit a paragraph without opening a cloud chat](https://qelvora.app/blog/ai-writing-without-copy-paste-cloud/)
-- [Qelvora or Grammarly for my Mac?](https://qelvora.app/blog/local-grammar-checker-vs-grammarly/)
-- [When a local editor is enough](https://qelvora.app/blog/private-chatgpt-alternative-mac/)
-- [Edit an email without changing the request](https://qelvora.app/blog/local-llm-email-assistant-mac/)
-- [Write a clearer reply to a frustrated customer](https://qelvora.app/blog/improve-customer-support-replies-ai-mac/)
-- [Proofread support replies before they leave the queue](https://qelvora.app/blog/local-ai-proofreading-for-customer-support/)
-- [Turn meeting notes into a short follow-up](https://qelvora.app/blog/local-ai-notes-meeting-summaries-mac/)
-- [Agree on a writing workflow for a small team](https://qelvora.app/blog/local-llm-writing-workflow-small-teams/)
-- [Edit a founder update without inflating progress](https://qelvora.app/blog/private-ai-writing-for-founders-macos/)
-- [Proofread technical writing without changing identifiers](https://qelvora.app/blog/private-ai-writing-for-developers/)
-- [Write a GitHub issue someone can reproduce](https://qelvora.app/blog/github-issues-release-notes-ai-writing/)
-- [Turn verified changes into release notes](https://qelvora.app/blog/local-ai-for-release-notes-changelogs/)
-- [Make a coding request easier to verify](https://qelvora.app/blog/polish-coding-assistant-prompts-local-ai/)
+Qelvora checks Ollama model details before sending text and rejects remote or unverifiable models. Local edits can run offline after setup. Downloads and update checks use the network. The site measures visits and actions such as download clicks. The examples are recorded. The website does not submit user drafts.
+
+## Recorded examples
+
+- [Qwen3 4B proofreading test](https://qelvora.app/blog/qwen3-4b-proofreading-test/): 24 corrections, four translations and a separate follow-up on four mixed-language messages, with original inputs and outputs.
+- [Résultats et méthode en français](https://qelvora.app/fr/guides/test-correction-qwen3-4b/): Une phrase a changé de langue pendant la correction.
+- [Reproduction instructions](https://github.com/CyrilDieumegard/Qelvora/tree/main/web/evaluation): Swift runner and scoring script.
+
+## [Mac writing guides](https://qelvora.app/blog/)
+
+- [Which local LLM should you use for writing?](https://qelvora.app/blog/best-local-llms-for-writing/): Start with Qwen 2.5 3B for a small download or Qwen3 4B Instruct for a bilingual trial. Test accuracy on your drafts before choosing a larger model.
+- [Check grammar offline on your Mac](https://qelvora.app/blog/local-grammar-checker-macos/): Qelvora checks grammar on demand with a local Ollama model. Paste a draft or select a sentence, review the changes and decide what to keep.
+- [Check spelling in context on a Mac](https://qelvora.app/blog/local-spell-checker-llm-mac/): Use a whole sentence to catch real words in the wrong place. Compare the Mac spell checker with an offline Qelvora edit of “your” and “you’re”.
+- [Set up Ollama and Qelvora for writing on Mac](https://qelvora.app/blog/ollama-setup-writing-assistant-macos/): Install Ollama and Qelvora on macOS 14 or later, select a downloaded writing model and check a sentence without granting access to other apps.
+- [Translate a message offline on Mac with Ollama](https://qelvora.app/blog/local-ai-translation-macos/): Translate the original, a correction or a rewrite into seven target languages on Mac. Compare the result with the source before copying it back.
+- [What stays on your Mac with Qelvora?](https://qelvora.app/blog/private-ai-writing-assistant-macos/): Qelvora sends drafts to a local Ollama model. History is off by default. Check how clipboard tools, updates and website analytics affect your privacy.
+- [Compare Qwen, Gemma and DeepSeek on your drafts](https://qelvora.app/blog/qwen-deepseek-gemma-writing-mac/): Compare exact Ollama tags with a short correction, a rewrite and a sentence that needs no edit. Only Qwen3 4B has recorded results in this guide series.
+- [Pick an Ollama model that fits your Mac](https://qelvora.app/blog/best-ollama-models-for-mac-writing/): Qelvora suggests Qwen 2.5 3B below 16 GB of RAM and Qwen3 4B Instruct from 16 GB. Compare the download sizes and copy the matching Ollama command.
+- [Correct text with Ollama and fix connection problems](https://qelvora.app/blog/local-ollama-text-correction/): To correct text with Ollama, choose a downloaded model in Qelvora and run Correct sample. If that fails, check the local server, model and editor in order.
+- [Ask for a small correction or a deliberate rewrite](https://qelvora.app/blog/best-prompts-local-llm-text-correction/): Ask the model to preserve names, dates and line breaks. Use separate instructions for correction, shortening and tone so each change is easy to review.
+- [Check French and English in the same draft](https://qelvora.app/blog/local-spell-checker-french-english-macos/): Qelvora can proofread a bilingual message with a local Ollama model. Check both languages separately if a sentence changes language or tone.
+- [Keep a translation local from draft to paste](https://qelvora.app/blog/local-ai-translation-privacy-guide/): Qelvora translates through a downloaded Ollama model. Translations stay out of its history, but copied text and an earlier correction can leave other records.
+- [Correct selected text or a screenshot on Mac](https://qelvora.app/blog/macos-text-correction-workflow-any-app/): Use Correct selection for highlighted text or Select screen area for images. You can replace text after review if Qelvora verifies the editable selection.
+- [Proofread Discord text on your Mac](https://qelvora.app/blog/local-discord-spell-checker-macos/): Proofread your own Discord draft in Qelvora or read a message with Mac screen recognition. Check mentions, channel names and formatting before sending.
+- [Find Qelvora in the Mac menu bar](https://qelvora.app/blog/macos-ai-writing-menu-bar-app/): After launching Qelvora, look for the feather in the Mac menu bar. Use it to start a draft, pick a model, translate a selection or change capture settings.
+- [Check that proofreading works offline](https://qelvora.app/blog/macos-ai-text-correction-without-cloud/): Once Qelvora, Ollama and a writing model are installed, run a fresh correction without Internet access. This checks whether that model can answer offline.
+- [Before you proofread a confidential draft](https://qelvora.app/blog/local-ai-writing-security-checklist/): Before editing confidential text, verify the model, limit the input and check the clipboard, history and destination. Test with a fictional draft first.
+- [Edit a paragraph without opening a cloud chat](https://qelvora.app/blog/ai-writing-without-copy-paste-cloud/): To avoid copying a whole thread, highlight a paragraph and choose Correct selection. Qelvora uses Accessibility first and leaves temporary Copy off by default.
+- [Qelvora vs. Grammarly for Mac](https://qelvora.app/blog/local-grammar-checker-vs-grammarly/): Qelvora is a free, open-source alternative for proofreading on demand with a downloaded Ollama model. Grammarly needs Internet access to suggest edits.
+- [When a local editor is enough](https://qelvora.app/blog/private-chatgpt-alternative-mac/): For a finished draft, Qelvora can correct grammar, shorten text or adjust tone using a local model. Research and open-ended conversation need different tools.
+- [Edit an email without changing the request](https://qelvora.app/blog/local-llm-email-assistant-mac/): Edit only your reply in Qelvora. Check the request, the person responsible and the deadline before pasting the result back into your email app.
+- [Write a clearer reply to a frustrated customer](https://qelvora.app/blog/improve-customer-support-replies-ai-mac/): Use a local rewrite to acknowledge the problem, summarize what you checked and offer one next step. Keep unconfirmed deadlines out of the reply.
+- [Proofread support replies before they leave the queue](https://qelvora.app/blog/local-ai-proofreading-for-customer-support/): Compare the corrected reply with the actual ticket. Keep refund status, conditions and next steps intact, especially when translating for a customer.
+- [Turn meeting notes into a short follow-up](https://qelvora.app/blog/local-ai-notes-meeting-summaries-mac/): Turn rough notes into a follow-up by preserving the difference between an idea, a decision and an assigned task. Shorten one topic at a time.
+- [Agree on a writing workflow for a small team](https://qelvora.app/blog/local-llm-writing-workflow-small-teams/): Give each writer the same sample, model tag and review criteria. Compare corrections offline before agreeing on a shared workflow for real drafts.
+- [Edit a founder update without inflating progress](https://qelvora.app/blog/private-ai-writing-for-founders-macos/): Separate invitations, completed trials and paying customers before shortening an update. Use Qelvora for wording and verify every number against the source.
+- [Proofread technical writing without changing identifiers](https://qelvora.app/blog/private-ai-writing-for-developers/): Keep commands, paths and code outside the edit when possible. Correct the prose in Qelvora and compare identifiers literally before merging a change.
+- [Write a GitHub issue someone can reproduce](https://qelvora.app/blog/github-issues-release-notes-ai-writing/): Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.
+- [Turn verified changes into release notes](https://qelvora.app/blog/local-ai-for-release-notes-changelogs/): Start from a published build and turn each verified change into one useful sentence. Keep version numbers, limitations and upgrade steps attached to the claim.
+- [Make a coding request easier to verify](https://qelvora.app/blog/polish-coding-assistant-prompts-local-ai/): Turn a vague coding request into a reproducible case, a limit on what may change and a visible acceptance test. Keep paths and commands intact.
+- [Can Qwen3 4B proofread without translating?](https://qelvora.app/blog/qwen3-4b-proofreading-test/): Qwen3 4B Instruct matched 20 of 24 references exactly in Qelvora. Three differed only by an apostrophe. One sentence changed languages.
+- [How do I turn on spell check on my Mac?](https://qelvora.app/blog/turn-on-spell-check-mac/): Open System Settings → Keyboard → Text Input → Edit. Pick the spelling languages. If only one Mac app misses typos, check its Edit menu.
+- [Which offline grammar checker fits your Mac?](https://qelvora.app/blog/offline-grammar-checkers-mac/): Try macOS for spelling as you type. For an on-demand check with a model you choose, or to read text from a screenshot, try Qelvora with Ollama.
+- [Translate text in a screenshot on Mac](https://qelvora.app/blog/translate-screenshot-mac-offline/): Choose Translate original → Screen area in Qelvora, pick a language and draw around the text. macOS reads the words and a local Ollama model translates them.
+- [Writing tools for an Intel Mac](https://qelvora.app/blog/writing-tools-intel-mac/): On an Intel Mac running macOS 14 or later, Qelvora can use an Ollama model on the CPU. Start small and test one paragraph before committing to a large download.
+- [Antidote or Qelvora for French proofreading?](https://qelvora.app/blog/antidote-alternative-mac-french/): Qelvora offers free local edits with Ollama. Choose Antidote if you need dictionaries, typography checks or explanations of French grammar rules.
+
+## [Guides en français](https://qelvora.app/fr/guides/)
+
+- [Installer Ollama et Qelvora sur Mac](https://qelvora.app/fr/guides/installer-ollama-mac/): Installe Ollama puis Qelvora, choisis un modèle local et lance une correction en français. Le premier essai fonctionne sans autoriser la capture de l’écran.
+- [Quel modèle Ollama choisir pour ton Mac ?](https://qelvora.app/fr/guides/modele-ollama-memoire-mac/): Qelvora propose Qwen 2.5 3B sous 16 Go de mémoire et Qwen3 4B Instruct à partir de 16 Go. Compare les tailles et copie la commande de téléchargement.
+- [Quel modèle local pour corriger le français ?](https://qelvora.app/fr/guides/modele-ia-local-correction-francais/): Pour un premier essai léger, utilise Qwen 2.5 3B. Pour vérifier les accords et les messages bilingues, compare Qwen3 4B Instruct à tes propres exemples.
+- [Comparer Qwen, Gemma et DeepSeek pour écrire](https://qelvora.app/fr/guides/qwen-gemma-deepseek-redaction-mac/): Compare une version précise de chaque modèle sur la même phrase. Contrôle les négations, le ton, les références et le temps d’attente après chargement.
+- [Ollama ne répond pas sur Mac, que vérifier ?](https://qelvora.app/fr/guides/ollama-ne-repond-pas-mac/): Vérifie que le serveur local répond et qu’un modèle de texte est installé. Si l’exemple fonctionne, teste la sélection dans ton application.
+- [Retrouver Qelvora dans la barre des menus](https://qelvora.app/fr/guides/qelvora-barre-des-menus-mac/): Après le lancement, cherche la plume près de l’horloge. Elle ouvre l’éditeur, les commandes de capture, les traductions, les réglages et le choix du modèle.
+- [Corriger le texte sélectionné dans une app Mac](https://qelvora.app/fr/guides/corriger-texte-selectionne-mac/): Surligne la phrase, ouvre la plume et choisis Correct selection. Relis les changements. Le remplacement est possible si Qelvora peut vérifier la sélection.
+- [Corriger les mots qui passent le contrôle d’orthographe](https://qelvora.app/fr/guides/orthographe-mots-contexte-mac/): « Envoi » et « envoie » existent tous les deux. Donne au modèle la phrase entière et vérifie le rôle du mot avant de retenir la correction.
+- [Relire un message en français et en anglais](https://qelvora.app/fr/guides/correction-francais-anglais-mac/): Pour garder les deux langues dans un mail, utilise Correct. Relis chaque passage séparément si le modèle traduit une phrase ou modifie sa ponctuation.
+- [Traduire un texte hors ligne sur Mac](https://qelvora.app/fr/guides/traduire-hors-ligne-mac/): Dans Qelvora, traduis le brouillon ou la correction vers l’une des sept langues proposées. Après téléchargement du modèle, la traduction fonctionne localement.
+- [Que reste-t-il après une traduction locale ?](https://qelvora.app/fr/guides/traduction-locale-confidentialite/): Qelvora exclut les traductions de son historique. Vérifie aussi la correction qui a précédé la traduction, la copie du résultat et l’app de destination.
+- [Que fait Qelvora de tes textes ?](https://qelvora.app/fr/guides/confidentialite-qelvora/): Qelvora transmet le texte à Ollama sur ton Mac. L’historique est désactivé par défaut. Les téléchargements et la recherche de mises à jour utilisent Internet.
+- [Vérifier qu’une correction fonctionne hors ligne](https://qelvora.app/fr/guides/verifier-correction-hors-ligne/): Télécharge le modèle et laisse Ollama ouvert. Sans connexion, saisis une phrase inédite avec un nombre facile à vérifier puis lance Correct.
+- [Relire un document confidentiel sur Mac](https://qelvora.app/fr/guides/checklist-texte-confidentiel-mac/): Avant un vrai document, essaie une phrase fictive. Vérifie le modèle, limite le passage à relire puis contrôle l’historique et l’endroit où tu colles le texte.
+- [Corriger un paragraphe sans copier tout le mail](https://qelvora.app/fr/guides/corriger-sans-copier-coller-mac/): Surligne le passage et choisis Correct selection. Qelvora essaie de lire le texte par Accessibilité. La copie temporaire reste désactivée par défaut.
+- [Demander une correction ou une reformulation à Ollama](https://qelvora.app/fr/guides/prompts-correction-reformulation-ollama/): Précise ce qui doit changer et ce qui doit rester intact. Pour une correction, protège les noms et les dates. Pour une reformulation, ajoute le ton souhaité.
+- [Corriger un message Discord sur Mac](https://qelvora.app/fr/guides/correcteur-discord-mac/): Relis un brouillon Discord dans l’éditeur de Qelvora. Si tu ne peux pas sélectionner un message, encadre-le à l’écran. Vérifie les mentions avant l’envoi.
+- [Qelvora ou Grammarly pour relire un texte sur Mac ?](https://qelvora.app/fr/guides/alternative-grammarly-mac/): Qelvora propose une correction à la demande avec un modèle Ollama installé sur le Mac. Grammarly a besoin d’une connexion pour proposer des modifications.
+- [Quand un éditeur local suffit pour remplacer un chat](https://qelvora.app/fr/guides/alternative-chatgpt-correction-mac/): Pour corriger ou raccourcir un brouillon déjà écrit, un modèle local peut suffire. Qelvora travaille sur le texte fourni et ne recherche pas de sources.
+- [Relire un mail sans changer la demande](https://qelvora.app/fr/guides/corriger-mail-mac-ollama/): Isole ta réponse et vérifie le destinataire, l’action attendue et l’échéance. Pour corriger l’accord, conserve la formulation de départ autant que possible.
+- [Répondre à un client sans promettre un délai](https://qelvora.app/fr/guides/reformuler-reponse-client-mac/): Pars du problème observé, de ce que tu as vérifié et de la prochaine action utile. Ajuste le ton sans transformer une estimation en engagement.
+- [Vérifier une réponse de support avant envoi](https://qelvora.app/fr/guides/relire-ticket-support/): Confronte les verbes au statut du ticket. Une demande reçue, acceptée ou exécutée appelle trois formulations différentes, même après une correction de style.
+- [Transformer des notes de réunion en suivi clair](https://qelvora.app/fr/guides/reformuler-notes-reunion-mac/): Classe les décisions, les propositions et les tâches avant de raccourcir tes notes. Qelvora traite un texte fourni et ne rejoint pas les réunions.
+- [Partager une méthode de relecture dans une équipe](https://qelvora.app/fr/guides/redaction-ia-locale-equipe-mac/): Choisissez un exemple fictif, un modèle précis et les critères de relecture. Comparez les versions avant de décider quels textes l’équipe pourra traiter.
+- [Raccourcir un bilan sans exagérer les résultats](https://qelvora.app/fr/guides/reviser-bilan-startup-mac/): Distingue les invitations, les essais et les demandes de prix. Raccourcis le bilan dans Qelvora puis vérifie que chaque nombre désigne toujours la même chose.
+- [Corriger une documentation sans modifier le code](https://qelvora.app/fr/guides/relire-documentation-technique-mac/): Isole les explications des commandes et des chemins. Corrige les phrases dans Qelvora, puis compare les identifiants caractère par caractère dans ton éditeur.
+- [Rédiger un signalement GitHub reproductible](https://qelvora.app/fr/guides/rediger-issue-github/): Note la version, les étapes, le résultat observé et le résultat attendu. Relis l’explication avec Qelvora et conserve tes preuves intactes.
+- [Écrire des notes de version à partir de changements vérifiés](https://qelvora.app/fr/guides/notes-version-mac/): Pars de la version disponible et indique ce que l’utilisateur peut faire. Contrôle le numéro, les prérequis et les exceptions après chaque reformulation.
+- [Préciser une demande à un assistant de programmation](https://qelvora.app/fr/guides/reformuler-prompt-assistant-code/): Décris le problème, les limites du changement et le test attendu. Conserve les chemins, les commandes et les messages d’erreur à l’identique.
+- [Corriger un texte en français sur Mac](https://qelvora.app/blog/correcteur-orthographique-local-llm/): Qelvora corrige les fautes de français sur Mac avec un modèle Ollama local. Essaie un accord, vérifie le ton puis copie le texte relu.
+- [Qwen3 4B corrige-t-il sans traduire ?](https://qelvora.app/fr/guides/test-correction-qwen3-4b/): Sur 24 corrections avec Qelvora, 20 correspondent exactement à la référence. Trois diffèrent par une apostrophe. Une phrase a changé de langue.
+- [Comment activer le correcteur d’orthographe sur Mac ?](https://qelvora.app/fr/guides/activer-correcteur-orthographique-mac/): Ouvre Réglages Système → Clavier → Entrée de texte → Modifier. Choisis les langues à vérifier. Si une seule app pose problème, regarde son menu Édition.
+- [Quel correcteur hors ligne choisir sur Mac ?](https://qelvora.app/fr/guides/correcteurs-hors-ligne-mac/): Pour souligner les fautes en cours de frappe, commence par macOS. Pour choisir ton modèle ou traduire un extrait à l’écran, essaie Qelvora avec Ollama.
+- [Traduire une zone de l’écran sur Mac](https://qelvora.app/fr/guides/traduire-capture-ecran-mac/): Dans Qelvora, choisis Translate original → Screen area, puis la langue. Encadre les mots à traduire. macOS lit l’image et le modèle local traduit le texte.
+- [Corriger et reformuler sur Mac Intel](https://qelvora.app/fr/guides/outils-ecriture-mac-intel/): Sur un Mac Intel avec macOS 14 ou plus récent, Qelvora peut utiliser un modèle Ollama sur le processeur. Commence par un message court et un petit modèle.
+- [Antidote ou Qelvora pour corriger le français ?](https://qelvora.app/fr/guides/alternative-antidote-mac/): Qelvora corrige gratuitement avec Ollama. Antidote va plus loin pour expliquer les règles, consulter un dictionnaire ou vérifier la typographie.

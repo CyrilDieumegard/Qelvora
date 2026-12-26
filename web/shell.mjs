@@ -1,10 +1,24 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 export const origin = 'https://qelvora.app';
 export const repo = 'https://github.com/CyrilDieumegard/Qelvora';
 export const release = JSON.parse(readFileSync(new URL('release.json', import.meta.url)));
 export const dmg = `${repo}/releases/download/v${release.version}/Qelvora-${release.version}.dmg`;
-export const updated = '2026-12-25';
+// Date of the editorial revision, never the build date.
+export const updated = '2026-12-26';
+export const homeFor = fr => fr ? '/fr/' : '/';
+export const libraryFor = fr => fr ? '/fr/guides/' : '/blog/';
+export const developer = { '@type': 'Person', '@id': origin + '/#developer', name: 'Cyril Dieumegard', url: 'https://github.com/CyrilDieumegard' };
+export const publisher = { '@type': 'Organization', '@id': origin + '/#organization', name: 'Qelvora', url: origin+'/',
+  logo: { '@type':'ImageObject', url: origin+'/assets/qelvora-logo.png' }, sameAs: [repo] };
+export const website = { '@type': 'WebSite', '@id': origin+'/#website', name: 'Qelvora', alternateName: 'Qelvora for Mac',
+  url: origin+'/', inLanguage: ['en','fr'], publisher: { '@id': publisher['@id'] } };
+export const softwareId = origin+'/#software';
+const assets = new Map(['styles.css','site.js','analytics.js'].map(name => {
+  const revision = createHash('sha256').update(readFileSync(new URL('../site/'+name,import.meta.url))).digest('hex').slice(0,10);
+  return [name, '/'+name+'?v='+revision];
+}));
 export const frenchGuide = '/blog/correcteur-orthographique-local-llm/';
 const artwork = origin + '/assets/qelvora-preview.png';
 
@@ -38,17 +52,19 @@ export function icon(name) {
 }
 
 export const mark = '<img class="mark" src="/assets/feather.webp" width="56" height="56" alt="">';
-const brand = fr => `<a class="brand" href="/" aria-label="${fr ? 'Accueil Qelvora' : 'Qelvora home'}">${mark}Qelvora</a>`;
+const brand = fr => `<a class="brand" href="${homeFor(fr)}" aria-label="${fr ? 'Accueil Qelvora' : 'Qelvora home'}">${mark}Qelvora</a>`;
 
-export function header({ home = false, fr = false, guides = false } = {}) {
-  const prefix = home ? '' : '/';
+export function header({ home = false, fr = false, guides = false, alternate } = {}) {
+  const prefix = home ? '' : homeFor(fr);
+  const languageLink = alternate || homeFor(!fr);
   return `<header class="site-header" data-placement="nav">
     <div class="container header-row">
       ${brand(fr)}
       <nav aria-label="${fr ? 'Navigation principale' : 'Primary'}">
         <a href="${prefix}#workflow">${fr ? 'Utilisation' : 'How it works'}</a>
         <a href="${prefix}#privacy">${fr ? 'Confidentialité' : 'Privacy'}</a>
-        <a href="/blog/"${guides ? ' aria-current="location"' : ''}>Guides</a>
+        <a href="${libraryFor(fr)}"${guides ? ' aria-current="location"' : ''}>Guides</a>
+        <a class="switch" href="${languageLink}" lang="${fr ? 'en' : 'fr'}" aria-label="${fr ? 'EN · English' : 'FR · Français'}">${fr ? 'EN' : 'FR'}</a>
       </nav>
       <a class="setup-link" href="${prefix}#download">${fr ? 'Installer sur Mac' : 'Set up on Mac'} ${icon('down')}</a>
     </div>
@@ -62,26 +78,39 @@ export function download({ adaptive = false, fr = false } = {}) {
   </span>`;
 }
 
-export function footer(fr = false) {
+export function footer(fr = false, alternate) {
   return `<footer class="site-footer" data-placement="footer">
     <div class="container footer-row">
       ${brand(fr)}
       <nav aria-label="${fr ? 'Pied de page' : 'Footer'}">
         <a href="${repo}">GitHub ${icon('external')}</a>
         <a href="${repo}/issues">${fr ? 'Signaler un problème' : 'Report an issue'} ${icon('external')}</a>
-        ${fr ? '<a href="/blog/" lang="en">English guides</a>' : `<a href="${frenchGuide}" lang="fr">Français</a>`}
+        <a href="${libraryFor(fr)}">Guides</a>
+        ${alternate === homeFor(!fr)
+          ? `<a href="${libraryFor(!fr)}" lang="${fr ? 'en' : 'fr'}">${fr ? 'English guides' : 'Guides en français'}</a>`
+          : `<a href="${alternate || homeFor(!fr)}" lang="${fr ? 'en' : 'fr'}">${fr ? 'English' : 'Français'}</a>`}
       </nav>
     </div>
   </footer>`;
 }
 
-export function page({ title, description, path, content, graph, fr = false, kind = 'page' }) {
+function alternateLinks(path, fr, alternate) {
+  if (!alternate) return '';
+  const english = origin + (fr ? alternate : path);
+  const french = origin + (fr ? path : alternate);
+  return `<link rel="alternate" hreflang="en" href="${english}">
+  <link rel="alternate" hreflang="fr" href="${french}">
+  <link rel="alternate" hreflang="x-default" href="${english}">
+  <meta property="og:locale:alternate" content="${fr ? 'en_US' : 'fr_FR'}">`;
+}
+
+export function page({ title, description, path, content, graph, fr = false, alternate, kind = 'page', date, modified }) {
   const url = origin + path;
   const indexable = kind !== 'not-found';
   const home = kind === 'home';
   const htmlTitle = escapeHTML(title);
   const htmlDescription = escapeHTML(description);
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="${fr ? 'fr' : 'en'}">
 <head>
   <meta charset="utf-8">
@@ -91,6 +120,9 @@ export function page({ title, description, path, content, graph, fr = false, kin
   <meta name="robots" content="${indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'}">
   <meta name="theme-color" content="#e6f4ff">
   ${indexable ? `<link rel="canonical" href="${url}">
+  ${alternateLinks(path,fr,alternate)}
+  ${date ? `<meta property="article:published_time" content="${date}">
+  <meta property="article:modified_time" content="${modified}">` : ''}
   <meta property="og:type" content="${kind === 'article' ? 'article' : 'website'}">
   <meta property="og:site_name" content="Qelvora">
   <meta property="og:title" content="${htmlTitle}">
@@ -104,19 +136,20 @@ export function page({ title, description, path, content, graph, fr = false, kin
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${htmlTitle}">
   <meta name="twitter:description" content="${htmlDescription}">
-  <meta name="twitter:image" content="${artwork}">` : ''}
+  <meta name="twitter:image" content="${artwork}">
+  <meta name="twitter:image:alt" content="${fr ? 'Qelvora corrige une phrase en anglais sur Mac' : 'Qelvora correcting the verb in a meeting reminder on Mac'}">` : ''}
   <link rel="icon" href="/assets/feather.webp">
   <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
-  <link rel="stylesheet" href="/styles.css?v=${release.version}">
-  <script src="/site.js?v=${release.version}" defer></script>
-  ${indexable ? `<script src="/analytics.js?v=${release.version}" defer></script>` : ''}
+  <link rel="stylesheet" href="${assets.get('styles.css')}">
+  <script src="${assets.get('site.js')}" defer></script>
+  ${indexable ? `<script src="${assets.get('analytics.js')}" defer></script>` : ''}
   ${graph ? structured({ '@context': 'https://schema.org', '@graph': graph }) : ''}
 </head>
 <body class="${kind}">
   <a class="skip" href="#main">${fr ? 'Aller au contenu' : 'Skip to content'}</a>
-  ${home ? '' : header({ fr, guides: kind === 'article' || kind === 'library' })}
+  ${header({ home, fr, alternate, guides: kind === 'article' || kind === 'library' })}
   ${content}
-  ${footer(fr)}
+  ${footer(fr,alternate)}
   <div class="sr-only" role="status" id="announcement"></div>
   <dialog id="copy-dialog" aria-labelledby="copy-title">
     <form method="dialog">

@@ -1,0 +1,170 @@
+[
+  {
+    "id" : "en1",
+    "input" : "The two files is attached.",
+    "output" : "The two files are attached.",
+    "reference" : "The two files are attached."
+  },
+  {
+    "id" : "en2",
+    "input" : "Your going to need ticket #381.",
+    "output" : "You're going to need ticket #381.",
+    "reference" : "You’re going to need ticket #381."
+  },
+  {
+    "id" : "en3",
+    "input" : "We recieved the keys on 12 May.",
+    "output" : "We received the keys on 12 May.",
+    "reference" : "We received the keys on 12 May."
+  },
+  {
+    "id" : "en4",
+    "input" : "The list of changes are in build 2.7.1.",
+    "output" : "The list of changes is in build 2.7.1.",
+    "reference" : "The list of changes is in build 2.7.1."
+  },
+  {
+    "id" : "en5",
+    "input" : "Please send the invoice to Kai and I.",
+    "output" : "Please send the invoice to Kai and me.",
+    "reference" : "Please send the invoice to Kai and me."
+  },
+  {
+    "id" : "en6",
+    "input" : "Its important to keep its original name.",
+    "output" : "It's important to keep its original name.",
+    "reference" : "It’s important to keep its original name."
+  },
+  {
+    "id" : "en7",
+    "input" : "Each of the reports need a signature.",
+    "output" : "Each of the reports needs a signature.",
+    "reference" : "Each of the reports needs a signature."
+  },
+  {
+    "id" : "en8",
+    "input" : "Please check https://example.org/a-b?x=2 before you replies.",
+    "output" : "Please check https://example.org/a-b?x=2 before you reply.",
+    "reference" : "Please check https://example.org/a-b?x=2 before you reply."
+  },
+  {
+    "id" : "en9",
+    "input" : "The refund has not been approved yet.",
+    "output" : "The refund has not been approved yet.",
+    "reference" : "The refund has not been approved yet."
+  },
+  {
+    "id" : "en10",
+    "input" : "Thanks, Sam. I'll call you at 4:30 pm.",
+    "output" : "Thanks, Sam. I'll call you at 4:30 pm.",
+    "reference" : "Thanks, Sam. I'll call you at 4:30 pm."
+  },
+  {
+    "id" : "fr1",
+    "input" : "Les documents sont prêt pour lundi.",
+    "output" : "Les documents sont prêts pour lundi.",
+    "reference" : "Les documents sont prêts pour lundi."
+  },
+  {
+    "id" : "fr2",
+    "input" : "Je vous envoi le devis avant 14 h.",
+    "output" : "Je vous envoie le devis avant 14 h.",
+    "reference" : "Je vous envoie le devis avant 14 h."
+  },
+  {
+    "id" : "fr3",
+    "input" : "On a oublier le fichier joint.",
+    "output" : "On a oublié le fichier joint.",
+    "reference" : "On a oublié le fichier joint."
+  },
+  {
+    "id" : "fr4",
+    "input" : "Les photos que j’ai envoyé hier sont floues.",
+    "output" : "Les photos que j’ai envoyées hier sont floues.",
+    "reference" : "Les photos que j’ai envoyées hier sont floues."
+  },
+  {
+    "id" : "fr5",
+    "input" : "Il faut que tu viens demain.",
+    "output" : "Il faut que tu viennes demain.",
+    "reference" : "Il faut que tu viennes demain."
+  },
+  {
+    "id" : "fr6",
+    "input" : "Ce sont les facture de Zoé.",
+    "output" : "Ce sont les factures de Zoé.",
+    "reference" : "Ce sont les factures de Zoé."
+  },
+  {
+    "id" : "fr7",
+    "input" : "Tu peut me rappeler à 9 h 15 ?",
+    "output" : "Tu peux me rappeler à 9 h 15 ?",
+    "reference" : "Tu peux me rappeler à 9 h 15 ?"
+  },
+  {
+    "id" : "fr8",
+    "input" : "La réunion aura lieu a Genève le 3 mai.",
+    "output" : "La réunion aura lieu à Genève le 3 mai.",
+    "reference" : "La réunion aura lieu à Genève le 3 mai."
+  },
+  {
+    "id" : "fr9",
+    "input" : "Nous n’avons pas encore signé le contrat.",
+    "output" : "Nous n'avons pas encore signé le contrat.",
+    "reference" : "Nous n’avons pas encore signé le contrat."
+  },
+  {
+    "id" : "fr10",
+    "input" : "Le colis n° 482 part vendredi.",
+    "output" : "Le colis n° 482 part vendredi.",
+    "reference" : "Le colis n° 482 part vendredi."
+  },
+  {
+    "id" : "mix1",
+    "input" : "Les clés sont arrivé. Please check the door.",
+    "output" : "Les clés sont arrivées. Veuillez vérifier la porte.",
+    "reference" : "Les clés sont arrivées. Please check the door."
+  },
+  {
+    "id" : "mix2",
+    "input" : "Merci pour ton aide. The train leave at 6 pm.",
+    "output" : "Merci pour ton aide. The train leaves at 6 pm.",
+    "reference" : "Merci pour ton aide. The train leaves at 6 pm."
+  },
+  {
+    "id" : "mix3",
+    "input" : "Les fichiers sont prêt.\nThe link work now.",
+    "output" : "Les fichiers sont prêts.\nThe link works now.",
+    "reference" : "Les fichiers sont prêts.\nThe link works now."
+  },
+  {
+    "id" : "mix4",
+    "input" : "Hello, Léa!\n\nJe garde le ticket #204 ouvert.",
+    "output" : "Hello, Léa!\n\nJe garde le ticket #204 ouvert.",
+    "reference" : "Hello, Léa!\n\nJe garde le ticket #204 ouvert."
+  },
+  {
+    "id" : "tr1",
+    "input" : "Could you send two signed copies by Friday?",
+    "output" : "Pourriez-vous m'envoyer deux exemplaires signés d'ici vendredi ?",
+    "translateTo" : "french"
+  },
+  {
+    "id" : "tr2",
+    "input" : "Do not close #481 until Maya confirms.",
+    "output" : "Ne fermez pas #481 jusqu'à ce que Maya le confirme.",
+    "translateTo" : "french"
+  },
+  {
+    "id" : "tr3",
+    "input" : "Le colis ne sera pas livré avant mardi.",
+    "output" : "The package will not be delivered before Tuesday.",
+    "translateTo" : "english"
+  },
+  {
+    "id" : "tr4",
+    "input" : "Tu peux relire la version 2.4 avant 17 h ?",
+    "output" : "Can you review version 2.4 before 5 PM?",
+    "translateTo" : "english"
+  }
+]

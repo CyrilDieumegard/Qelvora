@@ -1,17 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Use local AI to edit GitHub issues and fix notes | Qelvora</title>
-  <meta name="description" content="Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report.">
+  <title>Write a reproducible GitHub issue with local AI | Qelvora</title>
+  <meta name="description" content="Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#e6f4ff">
   <link rel="canonical" href="https://qelvora.app/blog/github-issues-release-notes-ai-writing/">
+  <link rel="alternate" hreflang="en" href="https://qelvora.app/blog/github-issues-release-notes-ai-writing/">
+  <link rel="alternate" hreflang="fr" href="https://qelvora.app/fr/guides/rediger-issue-github/">
+  <link rel="alternate" hreflang="x-default" href="https://qelvora.app/blog/github-issues-release-notes-ai-writing/">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="article:published_time" content="2026-07-02">
+  <meta property="article:modified_time" content="2026-12-26">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Qelvora">
-  <meta property="og:title" content="Use local AI to edit GitHub issues and fix notes | Qelvora">
-  <meta property="og:description" content="Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report.">
+  <meta property="og:title" content="Write a reproducible GitHub issue with local AI | Qelvora">
+  <meta property="og:description" content="Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://qelvora.app/blog/github-issues-release-notes-ai-writing/">
   <meta property="og:image" content="https://qelvora.app/assets/qelvora-preview.png">
@@ -19,15 +25,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Use local AI to edit GitHub issues and fix notes | Qelvora">
-  <meta name="twitter:description" content="Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report.">
+  <meta name="twitter:title" content="Write a reproducible GitHub issue with local AI | Qelvora">
+  <meta name="twitter:description" content="Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.">
   <meta name="twitter:image" content="https://qelvora.app/assets/qelvora-preview.png">
+  <meta name="twitter:image:alt" content="Qelvora correcting the verb in a meeting reminder on Mac">
   <link rel="icon" href="/assets/feather.webp">
   <link rel="apple-touch-icon" href="/assets/qelvora-logo.png">
-  <link rel="stylesheet" href="/styles.css?v=0.1.28">
-  <script src="/site.js?v=0.1.28" defer></script>
-  <script src="/analytics.js?v=0.1.28" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Write a GitHub issue someone can reproduce","description":"Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report.","image":"https://qelvora.app/assets/qelvora-preview.png","datePublished":"2026-07-02","dateModified":"2026-12-25","author":{"@type":"Person","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","name":"Qelvora","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"}},"mainEntityOfPage":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/","inLanguage":"en","isPartOf":{"@type":"Blog","name":"Qelvora guides","url":"https://qelvora.app/blog/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Write a GitHub issue someone can reproduce","item":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css?v=81a0f4729f">
+  <script src="/site.js?v=7f1510428d" defer></script>
+  <script src="/analytics.js?v=79477ba606" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/#article","headline":"Write a GitHub issue someone can reproduce","description":"Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.","url":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/","image":["https://qelvora.app/assets/qelvora-preview.png"],"datePublished":"2026-07-02","dateModified":"2026-12-26","author":{"@type":"Person","@id":"https://qelvora.app/#developer","name":"Cyril Dieumegard","url":"https://github.com/CyrilDieumegard"},"publisher":{"@type":"Organization","@id":"https://qelvora.app/#organization","name":"Qelvora","url":"https://qelvora.app/","logo":{"@type":"ImageObject","url":"https://qelvora.app/assets/qelvora-logo.png"},"sameAs":["https://github.com/CyrilDieumegard/Qelvora"]},"articleSection":"Development","mainEntityOfPage":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/","inLanguage":"en","isPartOf":{"@type":"CollectionPage","@id":"https://qelvora.app/blog/#guides","name":"Qelvora guides","url":"https://qelvora.app/blog/"},"about":{"@id":"https://qelvora.app/#software"},"citation":["https://github.com/CyrilDieumegard/Qelvora/issues"]},{"@type":"BreadcrumbList","@id":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Qelvora","item":"https://qelvora.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://qelvora.app/blog/"},{"@type":"ListItem","position":3,"name":"Write a GitHub issue someone can reproduce","item":"https://qelvora.app/blog/github-issues-release-notes-ai-writing/"}]}]}</script>
 </head>
 <body class="article">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +45,7 @@
         <a href="/#workflow">How it works</a>
         <a href="/#privacy">Privacy</a>
         <a href="/blog/" aria-current="location">Guides</a>
+        <a class="switch" href="/fr/guides/rediger-issue-github/" lang="fr" aria-label="FR · Français">FR</a>
       </nav>
       <a class="setup-link" href="/#download">Set up on Mac <svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
@@ -46,16 +54,26 @@
     <article class="article-body" data-placement="article">
       <a class="text-link back" href="/blog/"><svg class="icon icon-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>All guides</a>
       <h1>Write a GitHub issue someone can reproduce</h1>
-      <p class="article-lead">Keep the observed failure, the intended result and the proposed fix separate so a maintainer can test the report.</p>
+      <p class="article-lead">Record the environment, steps, actual result and expected behavior first. Edit the explanation separately so a local model cannot silently change the evidence.</p>
+      <p class="byline"><a href="https://github.com/CyrilDieumegard">Cyril Dieumegard</a> · Updated <time datetime="2026-12-26">December 26, 2026</time> · <a href="https://github.com/CyrilDieumegard/Qelvora/releases/tag/v0.1.28">v0.1.28</a></p>
+      <details class="contents"><summary>On this page <svg class="icon icon-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ol><li><a href="#record-the-smallest-reproduction">Record the smallest reproduction</a></li><li><a href="#edit-just-the-explanation">Edit just the explanation</a></li><li><a href="#after-a-fix-is-verified">After a fix is verified</a></li><li><a href="#paste-a-structure-into-your-issue-draft">Paste a structure into your issue draft</a></li></ol>
+      </details>
 
-      <h2>Record the smallest reproduction</h2>
+      <h2 id="record-the-smallest-reproduction">Record the smallest reproduction</h2>
       <p>Write the app version, operating system, starting state and exact steps. Copy the error message separately from your own explanation. Remove personal file paths and private data before preparing a public issue.</p>
       <dl class="sample"><dt>Draft</dt><dd>When I switch the example to French and press Copy, the clipboard still contains the English text.</dd><dt>Check for</dt><dd>The report names the starting action and observable result. Add the version and whether it happens every time.</dd></dl>
       <p>This is a fictional example of an issue report. “The language selector is broken” gives a maintainer much less to test.</p>
-      <h2>Edit just the explanation</h2>
+      <h2 id="edit-just-the-explanation">Edit just the explanation</h2>
       <p>Use Correct in Qelvora, then compare the sequence of steps with the original. Preserve menu labels exactly. Put any guessed cause under a separate heading and label it as a hypothesis.</p>
-      <h2>After a fix is verified</h2>
+      <h2 id="after-a-fix-is-verified">After a fix is verified</h2>
       <p>Use the same steps to check the patch. A release note for the example could say “Copy now uses the currently displayed translation.” Publish a fix note only after you can reproduce the corrected behavior in the version you are describing.</p>
+      <h2 id="paste-a-structure-into-your-issue-draft">Paste a structure into your issue draft</h2>
+      <ul><li><strong>Environment.</strong> App build, OS version and relevant settings.</li>
+      <li><strong>Steps.</strong> One action per line, starting with a known state.</li>
+      <li><strong>Observed.</strong> The visible result, with exact labels where needed.</li>
+      <li><strong>Expected.</strong> What a working build would show.</li></ul>
+      <p>In the fictional clipboard example, paste into a blank document to verify which language was copied. For an actual Qelvora problem, check <a href="https://github.com/CyrilDieumegard/Qelvora/issues">existing issues</a> and use a synthetic input that is safe to share.</p>
     </article>
     <aside class="guide-rail" data-placement="article_cta" aria-label="Get Qelvora">
     <div class="rail-contents">
@@ -69,9 +87,9 @@
       <a class="text-link" href="/#download">Setup guide <svg class="icon icon-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       <nav class="related" data-placement="related" aria-label="Related guides">
         <h3>Related guides</h3>
-        <a href="/blog/local-ai-for-release-notes-changelogs/" lang="en">Turn verified changes into release notes</a>
-        <a href="/blog/private-ai-writing-for-developers/" lang="en">Proofread technical writing without changing identifiers</a>
-        <a href="/blog/polish-coding-assistant-prompts-local-ai/" lang="en">Make a coding request easier to verify</a>
+        <a href="/blog/local-ai-for-release-notes-changelogs/">Turn verified changes into release notes</a>
+        <a href="/blog/private-ai-writing-for-developers/">Proofread technical writing without changing identifiers</a>
+        <a href="/blog/polish-coding-assistant-prompts-local-ai/">Make a coding request easier to verify</a>
       </nav>
     </div>
   </aside>
@@ -82,7 +100,8 @@
       <nav aria-label="Footer">
         <a href="https://github.com/CyrilDieumegard/Qelvora">GitHub <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="https://github.com/CyrilDieumegard/Qelvora/issues">Report an issue <svg class="icon icon-external" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a href="/blog/correcteur-orthographique-local-llm/" lang="fr">Français</a>
+        <a href="/blog/">Guides</a>
+        <a href="/fr/guides/rediger-issue-github/" lang="fr">Français</a>
       </nav>
     </div>
   </footer>

@@ -15,13 +15,14 @@
 
   const platform = document.documentElement.dataset.platform || 'other';
   const page = new URL(document.querySelector('link[rel="canonical"]').href).pathname;
-  const guidePath = /^\/blog\/[a-z0-9-]{1,100}\/$/;
+  const guidePath = /^\/(?:blog|fr\/guides)\/[a-z0-9-]{1,100}\/$/;
+  const isHome = path => path === '/' || path === '/fr/';
   const releasePath = /^\/CyrilDieumegard\/Qelvora\/releases\/(?:download\/v([\d.]+)|latest\/download)\/Qelvora-([\d.]+)\.dmg$/;
   const placement = node => node.closest('[data-placement]')?.dataset.placement || 'other';
   const context = { page_path: page, platform };
   // Retain the referring guide for the common guide → setup → DMG route.
   // No persistent identifier, input value, full referrer or URL query is added.
-  if (document.referrer && page === '/') {
+  if (document.referrer && isHome(page)) {
     try {
       const referrer = new URL(document.referrer);
       if (referrer.origin === location.origin && guidePath.test(referrer.pathname)) {
@@ -54,7 +55,7 @@
     } else if (target.origin === location.origin) {
       // The French guide has its own installation section in the same article.
       const localSetup = target.pathname === page && target.hash === '#installation';
-      if ((target.pathname === '/' && target.hash === '#download') || localSetup) {
+      if ((isHome(target.pathname) && target.hash === '#download') || localSetup) {
         goal('setup_opened', fields);
       } else if (target.pathname !== page && guidePath.test(target.pathname)) {
         goal('blog_article_clicked', { ...fields, href: target.pathname });

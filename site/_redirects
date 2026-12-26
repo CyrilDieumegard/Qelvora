@@ -1,1 +1,2 @@
 https://www.qelvora.app/* https://qelvora.app/:splat 301
+https://qelvora.pages.dev/* https://qelvora.app/:splat 301
