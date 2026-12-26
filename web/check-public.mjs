@@ -1,6 +1,6 @@
 // Read-only production check. Run after deploying the same commit to Cloudflare Pages.
 // No tracking script runs, and no AI crawler or human browser is impersonated.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { origin, release } from './shell.mjs';
@@ -27,6 +27,9 @@ for(const path of urls){
   }
 }
 for(const [,path] of local('/styles.css').toString().matchAll(/url\("(\/assets\/[^"]+)"\)/g)) put(path,'image/');
+const googleProofs = readdirSync(root).filter(name => /^google[a-f0-9]{16}\.html$/.test(name));
+assert(googleProofs.length > 0, 'Missing Google verification');
+for (const name of googleProofs) put('/'+name,'text/html');
 put('/assets/qelvora-preview.png','image/png');
 for(const file of ['sitemap.xml','appcast.xml','llms.txt','robots.txt']) put('/'+file,file.endsWith('.xml')?'application/xml':'text/plain');
 
@@ -49,6 +52,10 @@ for (const [path,{filename,contentType}] of files) checks.push([path,async()=>{
     assert(txt.includes('Sitemap: '+origin+'/sitemap.xml'),'sitemap missing in robots.txt');
     assert(!/^Disallow:\s*\/\s*$/mi.test(txt),'crawler blocked in robots.txt');
   }else assert.equal(digest(body),digest(local(filename)),'content differs from the local build');
+  if(googleProofs.includes(path.slice(1))){
+    assert.match(headers.get('x-robots-tag')||'',/noindex/i);
+    assert.equal(body.toString(), 'google-site-verification: ' + path.slice(1));
+  }
   if(urls.includes(path)){
     assert.doesNotMatch(headers.get('x-robots-tag')||'',/noindex/i);
     assert(body.toString('utf8').includes(`rel="canonical" href="${origin+path}"`));

@@ -416,6 +416,22 @@ test('French guide referrals survive setup without including searches or fragmen
   assert(!JSON.stringify([guide.goals,setup.goals]).match(/secret|private/));
 });
 
+test('Google ownership proof is served byte for byte without an HTML redirect or index entry', () => {
+  const proofs = readdirSync(root).filter(name=>/^google[a-f0-9]{16}\.html$/.test(name));
+  assert(proofs.length > 0);
+  for(const name of proofs){
+    const path = '/' + name;
+    const stem = path.slice(0, -5);
+    assert.equal(read(name), 'google-site-verification: ' + name);
+    // Pages would otherwise redirect the .html path to the extensionless version.
+    assert(read('_redirects').split('\n').includes(`${path} ${stem} 200`));
+    assert(JSON.parse(read('_routes.json')).exclude.includes(stem+'*'));
+    assert(read('_headers').includes(stem+'*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex'));
+    for(const file of ['sitemap.xml','robots.txt','llms.txt']) assert(!read(file).includes(stem));
+    for(const html of pages.values()) assert(!html.includes(stem));
+  }
+});
+
 test('Heavy decoration is deferred and site-verification files remain outside discovery', () => {
   const rules=JSON.parse(read('_routes.json'));
   assert(rules.exclude.includes('/indexnow-*'));
