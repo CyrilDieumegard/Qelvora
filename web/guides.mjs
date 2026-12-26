@@ -1,4 +1,4 @@
-import { release, guideRevision } from './shell.mjs';
+import { release, guideRevision, editingRevision } from './shell.mjs';
 
 // Every article has one public slug. Short, stable keys connect the reading paths.
 // Content is authored here, never loaded from a visitor or a remote CMS.
@@ -45,6 +45,7 @@ export const guides = {
       <p>If you are choosing by hardware, use the <a href="/blog/best-ollama-models-for-mac-writing/#selector">Mac memory selector</a>. To compare how two models edit with the same constraints, use the <a href="/blog/best-prompts-local-llm-text-correction/">three editing instructions</a>.</p>`
   },
   grammar: {
+    modified:editingRevision,
     slug: 'local-grammar-checker-macos', date: '2026-07-03T13:53:33+02:00', group: 'Proofreading',
     title: "Check grammar offline on your Mac",
     search: "Offline grammar checker for Mac with Ollama",
@@ -61,8 +62,8 @@ export const guides = {
       <p>Try “Neither of the proposed times works for me.” The negative is easy to miss. If the result accepts either time or adds a suggestion, discard it. A fluent sentence can still tell the recipient the wrong thing.</p>
       <p>For an email with several paragraphs, keep the subject with its verb. Include the sentence before a pronoun when its meaning depends on that sentence. Leave signatures and quoted conversations outside the draft.</p>
       <h2>Choose when to edit in place</h2>
-      <p>${selection}</p>
-      ${hiddenSelection}
+      ${release.reviewBeforeReplace ? `<p>In an editable draft, highlight “The meeting start at 2 pm.” Include the subject and time. Choose <strong>Correct selection</strong> from the feather menu and compare the highlighted change with the draft. If “starts” is the only change, use <strong>Replace selection</strong> when available.</p>
+      <p>Some editors let Accessibility read the sentence but cannot replace it. Review the suggestion and fix the verb by hand. If Qelvora cannot read the selection at all, try <strong>Services → Correct with Qelvora</strong> where supported. Leave <strong>Settings → Capture → Allow temporary Copy</strong> off if a clipboard manager could store the sentence.</p>` : `<p>${selection}</p>`}
       <p>If the text is in an image, press <kbd>⌥</kbd> <kbd>Space</kbd> and select the relevant lines. Compare the recognized text with the image before judging the grammar. Copy the result after review.</p>
       <p>For tone, paste the original into <strong>${editor}</strong> and choose <strong>More natural</strong>. Compare the rewrite with the smaller grammar edit.</p>
       <h2>Do you need a local model for this?</h2>
@@ -180,7 +181,7 @@ export const guides = {
       <p>For a scanned document, <a href="/blog/translate-screenshot-mac-offline/">translate a single column</a>. Check order numbers against the image before relying on the result.</p>`
   },
   privacy: {
-    modified:guideRevision,
+    modified:editingRevision,
     slug: 'private-ai-writing-assistant-macos', date: '2026-07-01T16:58:06+02:00', group: 'Privacy',
     title: "What stays on your Mac with Qelvora?",
     search: "Private AI writing on Mac with a local model",
@@ -194,10 +195,10 @@ export const guides = {
       <h2>What you allow</h2>
       <ul>
         <li><strong>${editor}</strong> uses the text you type or paste. No capture permission is required.</li>
-        <li>${selection}</li>
+        <li>${release.reviewBeforeReplace ? '<strong>Correct selection</strong> asks Accessibility for the highlighted text. Reading a passage can work even when the editor refuses a replacement. Choose <strong>Replace selection</strong> only after reviewing the edit.' : selection}</li>
         <li><strong>Select screen area</strong> requires Screen Recording. ${release.reviewBeforeReplace ? 'Qelvora captures a rectangle only when you ask. Review the recognized words and copy the result yourself.' : 'Qelvora uses macOS text recognition in the area you choose. Review the recognized text for anything unintended.'}</li>
       </ul>
-      ${hiddenSelection}
+      ${release.reviewBeforeReplace ? `<p>For a draft that should stay off your clipboard, leave <strong>Settings → Capture → Allow temporary Copy</strong> off. This is the default. When enabled, the fallback tries the active app’s Copy command and a clipboard manager may retain the text. If your editor hides the selection, type the relevant words in Qelvora or try <strong>Services → Correct with Qelvora</strong> in the source app where available.</p>` : ''}
       <h2>What may remain</h2>
       <p>${history}</p>
       ${release.reviewBeforeReplace ? '<p>Saved entries include the original text, the result and the source app when available. Translations and setup samples are excluded. If you upgraded, earlier entries can still be there even with history off.</p>' : ''}
@@ -331,6 +332,7 @@ export const guides = {
       <p>In the <a href="${resultsPath(false)}#split">follow-up on the same four messages</a>, all eight sentences kept their language when we submitted them separately. Select the French paragraph, check it, then return to the English paragraph. Use <a href="/blog/local-ai-translation-macos/">Translate original</a> only when switching languages is the goal.</p>`
   },
   translationPrivacy: {
+    modified:editingRevision,
     slug: 'local-ai-translation-privacy-guide', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Keep a translation local from draft to paste',
     search: "What stays on your Mac during local translation?",
@@ -345,7 +347,7 @@ export const guides = {
       <h2>Choose the model deliberately</h2>
       <p>Use a downloaded text model with Ollama. A <a href="https://docs.ollama.com/cloud">cloud model</a> can be accessible through a local Ollama app. ${release.reviewBeforeReplace ? 'Qelvora blocks models it identifies as remote or cannot verify. In Write or translate, choose <strong>Translate original</strong> to translate the draft directly.' : 'Verify the exact tag and run a harmless offline test first.'}</p>
       <h2>Check the copies left behind</h2>
-      <p>${release.reviewBeforeReplace ? 'Translations are excluded from Qelvora history. If you correct first, that correction can be saved when history is on. ' : ''}${history}</p>
+      <p>${release.reviewBeforeReplace ? 'Qelvora excludes translations from History. If you correct the delivery question first, that earlier step can leave both the draft and the edited question in History. To skip it, choose <strong>Translate original</strong>. In Settings → History, check for earlier corrections even if saving is off.' : history}</p>
       <p>${release.reviewBeforeReplace ? 'Correct selection reads via Accessibility without the clipboard by default. Leave <a href="/blog/macos-text-correction-workflow-any-app/">Allow temporary Copy</a> off for sensitive text. ' : ''}If a clipboard manager records copied translations, it may hold a second copy. Check whether the destination editor syncs drafts automatically before pasting anything private.</p>
       <p>For an important message, ask someone fluent in both languages to review a version with the personal details removed.</p>
       <h2>What if the source is an image?</h2>
@@ -381,6 +383,7 @@ export const guides = {
       <p>${release.reviewBeforeReplace ? 'Qelvora captures a screen area only on request. Selections and screen areas default to correction. Review the screen result and choose <strong>Copy</strong>. For a different writing style, type or paste the text in <strong>Write or translate</strong> and select a writing mode. For <a href="/blog/local-ai-translation-macos/">direct translation</a>, choose <strong>Translate original</strong> in the feather menu.' : 'Screen recognition gives you text to copy. It cannot change the words in an image.'}</p>`
   },
   discord: {
+    modified:editingRevision,
     slug: 'local-discord-spell-checker-macos', date: '2026-07-16T15:12:00+02:00', group: 'Proofreading',
     title: 'Proofread Discord text on your Mac',
     search: "Discord spell checker and screen OCR for Mac",
@@ -400,12 +403,13 @@ export const guides = {
       <p>Mentions can look like normal words after text recognition. A copied handle may be plain text when pasted. Check who will be notified in Discord. For code blocks, copy the text directly so indentation and punctuation survive.</p>
       <h2>Check a reply you’re still writing</h2>
       <p>Open <strong>${editor}</strong>, paste your unsent draft and use <strong>Correct</strong>. Copy it back after review. Nothing in this flow sends a message to the channel.</p>
-      <p>${history}</p>
+      <p>${release.reviewBeforeReplace ? 'If you enabled History, a saved correction can contain the handle and channel name even if you discard the reply in Discord. Check Settings → History to remove the saved draft and edit together. New installations leave saving off.' : history}</p>
       <h2>Translate a message without correcting it first</h2>
       <p>Open <strong>Translate original → Screen area</strong> in the feather menu. Choose the target language and draw a box around the message. This is helpful when an informal expression would lose meaning if the model first rewrote it as a formal sentence.</p>
       <p>Check the time and channel against Discord before replying. The <a href="/blog/translate-screenshot-mac-offline/">screenshot translation guide</a> shows how to spot a letter mistaken for a number.</p>`
   },
   menu: {
+    modified:editingRevision,
     slug: 'macos-ai-writing-menu-bar-app', date: '2026-07-03T14:10:06+02:00', group: 'Setup',
     title: 'Find Qelvora in the Mac menu bar',
     search: 'Use the Qelvora AI writing menu bar app on macOS',
@@ -418,11 +422,11 @@ export const guides = {
       <h2>Pick an entry point</h2>
       <ul>
         <li><strong>${editor}</strong> lets you type or paste a draft and choose a writing mode.</li>
-        <li>${selection}</li>
+        <li>${release.reviewBeforeReplace ? '<strong>Correct selection</strong> uses the words you highlighted in the other app. “Set up” opens the Capture settings for Accessibility. “Review first” means you can request a correction and read it before deciding whether to use it.' : selection}</li>
         <li><strong>Select screen area</strong> starts a rectangular capture on request. Its default shortcut is <kbd>⌥</kbd> <kbd>Space</kbd>. Review and copy the result.</li>
         ${release.reviewBeforeReplace ? '<li><strong>Translate original</strong> lets you choose Selected text or Screen area and a language to translate without correcting first.</li>' : ''}
       </ul>
-      ${hiddenSelection}
+      ${release.reviewBeforeReplace ? `<p><strong>Services → Correct with Qelvora</strong> belongs to the app containing your selection. Look in that app’s Services menu if it supports sharing text. The optional Copy fallback lives in the feather menu under <strong>Settings → Capture → Allow temporary Copy</strong>. It is disabled by default. Clipboard tools may retain a copy.</p>` : ''}
       <h2>Check the active model</h2>
       <p>If you see an Ollama warning, open Ollama and refresh Qelvora. A model name can be a saved preference even if its files are missing. Check Settings → Model for an installed tag and run a test on a single line.</p>
       <p>Closing the editor leaves the menu bar utility available. To exit the app, choose Quit in the Qelvora menu.</p>
@@ -461,6 +465,7 @@ export const guides = {
       <p>See <a href="/blog/private-ai-writing-assistant-macos/">the data flow and history settings</a> for stored copies. If you prefer feedback while typing, compare <a href="/blog/offline-grammar-checkers-mac/">other offline Mac tools</a>.</p>`
   },
   checklist: {
+    modified:editingRevision,
     slug: 'local-ai-writing-security-checklist', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Before you proofread a confidential draft',
     search: "Local AI writing privacy checklist for Mac",
@@ -479,13 +484,14 @@ export const guides = {
       <p>Remove individual names, account numbers and unrelated quoted text. If you need a structure for a reply, a sentence like the one below may be sufficient.</p>
       ${sample('We received [DOCUMENT] on [DATE]. The next review is scheduled for [DAY].', 'Keep both dates distinct. Avoid adding a decision or an expected outcome.')}
       <h2>After copying the result</h2>
-      <p>Check the destination, including any recipients on the thread. Review the clipboard history settings on shared devices. ${history}</p>
+      <p>Check the recipients in the thread before pasting. Review any clipboard history on shared devices. ${release.reviewBeforeReplace ? 'In Settings → History, check whether Qelvora kept both versions of your draft. Saving is off by default, but someone may have enabled it on this Mac.' : history}</p>
       <p>Local processing is one property of the workflow. Whether a particular draft belongs in it depends on its contents and the rules that apply to your team.</p>
       <h2>Rehearse the deletion step</h2>
       <p>Use a made-up phrase you can recognize. If saving is enabled, find the resulting correction in History, remove that entry and reopen the list. Turning off the switch alone preserves earlier entries. Check any independent clipboard manager if you copied the result.</p>
       <p>For the app’s storage rules, read the <a href="/blog/private-ai-writing-assistant-macos/">privacy guide</a>. For team use, <a href="/blog/local-llm-writing-workflow-small-teams/">agree which drafts are eligible</a> before anyone uses a real example.</p>`
   },
   copy: {
+    modified:editingRevision,
     slug: 'ai-writing-without-copy-paste-cloud', date: '2026-07-03T14:10:06+02:00', group: 'Privacy',
     title: 'Edit a paragraph without opening a cloud chat',
     search: "Edit selected Mac text without a cloud chat",
@@ -497,14 +503,15 @@ export const guides = {
       <p>A request for a meeting usually needs the question and the proposed time. It rarely needs the previous ten emails, signatures or attachment names. Type or paste those two lines in <strong>${editor}</strong> and select a downloaded model.</p>
       ${sample('Wednesday morning work for me. Would 10:30 suit you?', 'Wednesday morning works for me. Would 10:30 suit you?', 'Possible edit')}
       <h2>When you want to skip a manual copy</h2>
-      <p>${selection}</p>
-      ${hiddenSelection}
+      ${release.reviewBeforeReplace ? `<p>Highlight the two sentences in your editor. Choose <strong>Correct selection</strong> and leave that text selected. If the meeting time changes while the model is working, select the updated passage and start again. Check both the verb and the time before you accept the edit.</p>
+      <p>Leave <strong>Settings → Capture → Allow temporary Copy</strong> off. Switching it on lets Qelvora try the source app’s Copy command when Accessibility cannot read the selection. The copied text may reach your clipboard manager and that route requires a manual edit.</p>` : `<p>${selection}</p>`}
       <p>To read a screenshot, choose Select screen area and draw a rectangle around the words. Leave contact names and notifications outside. Check the recognized text against the image, then copy the result.</p>
       <h2>Consider the destination too</h2>
       <p>An email client can save a draft remotely while you are typing. An independent clipboard tool can store copied text. Review where those copies go if you are trying to keep a draft within one device.</p>
-      <p>${history}</p>
+      <p>${release.reviewBeforeReplace ? 'Open Settings → History before using a shared Mac. Saving is off by default, yet previous corrections may still show both the invitation and your edit. Remove any saved copy of the invitation that you no longer need.' : history}</p>
       <h2>Can you avoid the clipboard completely?</h2>
-      <p>For an editable selection that Qelvora can read and verify, you can review the result and choose Replace selection. If the app hides the selection, try <strong>Services → Correct with Qelvora</strong> where available. When pasting is unsuitable, type a shorter anonymized version in the editor.</p>
+      <p>You can skip the clipboard when the editor exposes a writable selection through Accessibility. Choose <strong>Replace selection</strong> after review. Qelvora checks the <a href="https://github.com/CyrilDieumegard/Qelvora/blob/v0.1.28/Qelvora/TextCapture/SelectedTextReader.swift">field, position and original text</a> again before writing. Even an identical sentence elsewhere in the draft has a different position.</p>
+      <p>If the editor hides your selection, look for <strong>Services → Correct with Qelvora</strong> in that app. You can also type an anonymized version in the editor and apply the one-word fix yourself.</p>
       <p>Read the <a href="/blog/macos-text-correction-workflow-any-app/#choices">permissions table</a> before switching capture methods. A screen capture gives you a result to copy, so it may be the wrong choice for a clipboard-free workflow.</p>`
   },
   compare: {
@@ -533,6 +540,7 @@ export const guides = {
       <p class="source-note">Feature comparison based on the linked documentation as of December 26, 2026. We haven’t measured Grammarly’s accuracy against a local model.</p>`
   },
   alternative: {
+    modified:editingRevision,
     slug: 'private-chatgpt-alternative-mac', date: '2026-07-02T07:56:13+02:00', group: 'Privacy',
     title: 'When a local editor is enough',
     search: "Local alternative to ChatGPT for editing on Mac",
@@ -546,7 +554,7 @@ export const guides = {
       <h2>Know when the task is bigger</h2>
       <p>Qelvora has no browser research step, conversation thread or access to your project files. If you need sources, a factual answer or a decision about missing information, work that out first. Bring the resulting draft back for a language pass.</p>
       <h2>Check the local part</h2>
-      <p>Use a downloaded Ollama model, try a fresh sentence offline and review the history settings. ${history}</p>
+      <p>Try the sentence about Jo with a downloaded Ollama model and the Mac offline. ${release.reviewBeforeReplace ? 'If History is enabled, you may find the original and shorter version under Settings → History. You can consult that record later. Write the next draft so it makes sense on its own.' : history}</p>
       <h2>Can you keep the same instructions?</h2>
       <p>Qelvora’s editor has built-in modes. Paste only the paragraph, choose the closest mode, then compare the proposed edit with the original. For a custom instruction, try the <a href="/blog/best-prompts-local-llm-text-correction/">direct Ollama prompts</a> with a downloaded model.</p>
       <p>If your draft combines a question and an answer, check that the model corrected the question instead of answering it. For a real example of an unintended transformation, inspect the <a href="${resultsPath(false)}#bilingual">language switch in our test</a>.</p>`
@@ -637,7 +645,7 @@ export const guides = {
       <p>The last sentence would be appropriate only if the group agreed how to decide. Otherwise replace it with “When should we confirm the pilot date?” Leave the question open in the <a href="/blog/local-llm-email-assistant-mac/">follow-up email</a>. Qelvora edits the text you provide and has no independent record of the meeting.</p>`
   },
   teams: {
-    modified:guideRevision,
+    modified:editingRevision,
     slug: 'local-llm-writing-workflow-small-teams', date: '2026-07-03T14:10:06+02:00', group: 'Writing',
     title: 'Agree on a writing workflow for a small team',
     search: "Local AI editing workflow for small Mac teams",
@@ -656,7 +664,7 @@ export const guides = {
       </ul>
       <h2>Agree on exceptions</h2>
       <p>Choose who reviews unusual cases and which material must stay out of editing tools. Qelvora is a utility on each Mac. It has no shared approval queue. Keep your team’s policy, sample set and approval record in the tools you already use.</p>
-      <p>${history} On a shared workstation, also <a href="/blog/local-ai-writing-security-checklist/">check clipboard history and where the reply will be pasted</a>.</p>
+      <p>${release.reviewBeforeReplace ? 'Decide which examples may remain on a shared Mac. History is disabled by default. If enabled, it keeps up to 20 corrections locally. Anyone using the same Mac account could see earlier drafts, including entries saved before you disabled it.' : history} On a shared workstation, also <a href="/blog/local-ai-writing-security-checklist/">check clipboard history and where the reply will be pasted</a>.</p>
       <h2>Keep a small record of exceptions</h2>
       <p>For each rejected edit, write down the model tag, writing mode, fictional input and reason for rejecting the result. “Changed may to will” is easier to reproduce than “bad tone”. Keep private client material out of the examples.</p>
       <p>When someone installs a new model, repeat the <a href="${resultsPath(false)}#results">English, French and mixed-language checks</a>. For customer messages, include a case where the <a href="/blog/local-ai-proofreading-for-customer-support/">ticket is still under review</a>.</p>`

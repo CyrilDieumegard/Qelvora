@@ -230,11 +230,25 @@ test('Guide search matches model tags and Mac controls without sending the query
   ]) assert(matches(query).some(g => g.slug === guide.slug), query);
   assert.equal(matches('Allow temporary Copy').some(g=>g.key==='capture'&&!g.fr), release.reviewBeforeReplace);
   assert.equal(matches('Translate corrected text').some(g=>g.key==='translation'&&!g.fr), release.reviewBeforeReplace);
+  assert.equal(matches('Apple Pages').filter(g=>g.key==='macSpelling').length,2);
   assert.equal(matches('no-such-guide').length,0);
   assert.equal(empty.hidden,false);
   reset.click();
   assert.equal(empty.hidden,true);
   assert(rows.every(row => !row.hidden));
+});
+
+test('Both Pages walkthroughs have an addressable answer and a localized Apple reference', () => {
+  const spelling = articles.filter(g => g.key === 'macSpelling');
+  assert.equal(spelling.length, 2);
+  for (const guide of spelling) {
+    const answer = guide.body.split('<h2 id="pages">')[1]?.split('<h2')[0];
+    assert.ok(answer, guide.slug);
+    assert.match(answer, guide.fr ? /Vérifier le document maintenant/ : /Check Document Now/);
+    assert.match(answer, guide.fr ? /Mots ignorés/ : /Ignored Words/);
+    const appleGuide = guide.fr ? 'fr-fr/guide/pages/tanf3d8c3e49/mac' : 'guide/pages/check-spelling-tanf3d8c3e49/mac';
+    assert.ok(answer.includes('href="https://support.apple.com/'+appleGuide+'"'));
+  }
 });
 
 test('Guides describe only controls available in this release', () => {

@@ -11,6 +11,8 @@ export const bilingualEdition = '2026-12-26T01:03:25+01:00';
 export const writingStudy = '2026-12-26T01:36:16+01:00';
 // Contextual guide links and precautions for the French writing modes.
 export const guideRevision = '2026-12-26T13:58:27+01:00';
+// Task-specific selection and history examples, plus the Pages spelling workflow.
+export const editingRevision = '2026-12-26T14:17:10+01:00';
 // Home FAQs and the two guide lists now include the December model comparison.
 export const updated = '2026-12-26T13:37:21+01:00';
 export const homeFor = fr => fr ? '/fr/' : '/';
